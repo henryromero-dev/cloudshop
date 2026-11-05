@@ -1,0 +1,234 @@
+@use 'styles/index' as *;
+
+.checkout {
+  max-width: $content-max-width;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: $spacing-xl $spacing-md;
+
+  @include respond-below($breakpoint-md) {
+    padding-top: $spacing-lg;
+  }
+
+  &__header {
+    @include flex-row($spacing-md);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: $spacing-xl;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-black;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: $color-ink;
+
+    @include respond-below($breakpoint-md) {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__empty {
+    @include flex-column($spacing-md);
+    align-items: center;
+    padding: $spacing-3xl 0;
+    color: $color-text-muted;
+  }
+
+  &__empty-icon {
+    width: 64px;
+    height: 64px;
+    font-size: 64px;
+    color: $color-input-border;
+  }
+
+  &__main {
+    min-width: 0;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: $spacing-xl;
+    align-items: start;
+
+    @include respond-below($breakpoint-lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__summary {
+    position: sticky;
+    top: 96px;
+    min-width: 0;
+
+    @include respond-below($breakpoint-lg) {
+      position: static;
+      order: -1;
+    }
+  }
+
+  &__notice {
+    margin: 0 0 $spacing-lg;
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    background: $color-primary-soft;
+    border-radius: $radius-md;
+  }
+
+  &__notice-link {
+    margin-left: $spacing-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-primary-dark;
+  }
+
+  &__methods {
+    @include flex-column($spacing-xs);
+    margin-bottom: $spacing-md;
+  }
+
+  &__method {
+    padding: $spacing-xs $spacing-sm;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+  }
+
+  &__method-title {
+    display: block;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__method-hint {
+    display: block;
+    font-size: $font-size-sm;
+    color: $color-text-light;
+  }
+
+  &__paypal {
+    @include flex-column($spacing-sm);
+    padding-top: $spacing-sm;
+  }
+
+  &__paypal-host {
+    min-height: 48px;
+  }
+
+  &__status {
+    margin: 0;
+    color: $color-text-muted;
+
+    &--error {
+      padding: $spacing-sm $spacing-md;
+      color: $color-error;
+      background: rgba($color-error, 0.08);
+      border-radius: $radius-md;
+    }
+  }
+
+  &__secure {
+    @include flex-row($spacing-xs);
+    margin: 0;
+    font-size: $font-size-xs;
+    color: $color-text-light;
+  }
+
+  &__contact {
+    @include flex-column($spacing-xs);
+    padding-top: $spacing-sm;
+  }
+
+  &__contact-text {
+    margin: 0 0 $spacing-sm;
+    line-height: 1.6;
+    color: $color-text-muted;
+  }
+
+  &__place {
+    height: 48px;
+  }
+
+  &__items {
+    @include flex-column($spacing-sm);
+    margin: 0 0 $spacing-md;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: $spacing-sm;
+    align-items: center;
+  }
+
+  &__item-image {
+    width: 56px;
+    height: 68px;
+    object-fit: cover;
+    background: $color-bg-brand;
+    border-radius: $radius-sm;
+  }
+
+  &__item-name {
+    margin: 0;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-ink;
+  }
+
+  &__item-meta {
+    margin: 0;
+    font-size: $font-size-xs;
+    color: $color-text-light;
+  }
+
+  &__item-total {
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+  }
+
+  &__totals {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: $spacing-xs $spacing-md;
+    margin: 0;
+    padding-top: $spacing-md;
+    border-top: 1px solid $color-border;
+  }
+
+  &__totals-label {
+    color: $color-text-muted;
+
+    &--final {
+      font-family: $font-family-display;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-black;
+      color: $color-ink;
+    }
+  }
+
+  &__totals-value {
+    margin: 0;
+    text-align: right;
+
+    &--final {
+      font-family: $font-family-display;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-black;
+    }
+  }
+
+  &__hint {
+    margin: $spacing-sm 0 0;
+    font-size: $font-size-xs;
+    color: $color-text-light;
+  }
+}
+
+.checkout__item-remove {
+  flex-shrink: 0;
+}

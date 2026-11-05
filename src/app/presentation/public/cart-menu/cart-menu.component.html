@@ -1,0 +1,47 @@
+<div class="cart-menu">
+  <button
+    type="button"
+    class="cart-menu__trigger"
+    aria-haspopup="dialog"
+    [attr.aria-label]="'public.navbar.cart' | transloco"
+    (click)="openDrawer()"
+  >
+    <span class="cart-menu__total">{{ total() | localizedCurrency: lang() }}</span>
+    <mat-icon [matBadge]="count()" [matBadgeHidden]="count() === 0">shopping_bag</mat-icon>
+  </button>
+
+  <div class="cart-menu__popover">
+    <section class="cart-menu__panel" [attr.aria-label]="'public.cart.preview' | transloco">
+      @if (isEmpty()) {
+        <p class="cart-menu__empty">{{ 'public.cart.empty' | transloco }}</p>
+      } @else {
+        <ul class="cart-menu__list">
+          @for (line of preview(); track line.variantId) {
+            <li class="cart-menu__item">
+              <img class="cart-menu__image" [src]="line.image" [alt]="line.name" />
+              <div class="cart-menu__details">
+                <p class="cart-menu__name">{{ line.name }}</p>
+                <p class="cart-menu__meta">
+                  {{ line.quantity }} × {{ line.unitPrice | localizedCurrency: lang() }}
+                </p>
+              </div>
+              <span class="cart-menu__line-total">
+                {{ line.unitPrice * line.quantity | localizedCurrency: lang() }}
+              </span>
+            </li>
+          }
+        </ul>
+        @if (hiddenCount() > 0) {
+          <p class="cart-menu__more">{{ 'public.cart.more_items' | transloco: { count: hiddenCount() } }}</p>
+        }
+        <div class="cart-menu__subtotal">
+          <span>{{ 'public.cart.subtotal' | transloco }}</span>
+          <span class="cart-menu__subtotal-value">{{ total() | localizedCurrency: lang() }}</span>
+        </div>
+        <button type="button" mat-flat-button class="cart-menu__view tone--dark" (click)="openDrawer()">
+          {{ 'public.cart.view_bag' | transloco }}
+        </button>
+      }
+    </section>
+  </div>
+</div>

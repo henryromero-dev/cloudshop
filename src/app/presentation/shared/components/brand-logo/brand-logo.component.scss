@@ -1,0 +1,71 @@
+@use 'styles/index' as *;
+
+.brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  padding-top: 0.34em;
+  font-family: $font-family-display;
+  font-weight: $font-weight-black;
+  line-height: 1;
+  user-select: none;
+
+  &--sm {
+    font-size: 20px;
+  }
+
+  &--md {
+    font-size: 28px;
+  }
+
+  &--lg {
+    font-size: 44px;
+  }
+
+  &--dark {
+    --brand-logo-ink: #{$color-ink};
+    --brand-logo-spark: #{$color-primary};
+  }
+
+  &--light {
+    --brand-logo-ink: #{$color-white};
+    --brand-logo-spark: #{$color-accent};
+  }
+
+  &__word {
+    display: inline-flex;
+    align-items: baseline;
+    color: var(--brand-logo-ink);
+    letter-spacing: -0.045em;
+    transform: skewX(-9deg);
+    transform-origin: bottom left;
+  }
+
+  &__i {
+    position: relative;
+    display: inline-block;
+    width: 0.17em;
+    height: 0.715em;
+    margin: 0 0.07em 0 0.04em;
+    background: var(--brand-logo-ink);
+    border-radius: 0.03em;
+  }
+
+  &__spark {
+    position: absolute;
+    bottom: calc(100% + 0.07em);
+    left: 50%;
+    width: 0.44em;
+    height: 0.44em;
+    fill: var(--brand-logo-spark);
+    transform: translateX(-50%) rotate(8deg);
+  }
+
+  &__stroke {
+    align-self: stretch;
+    height: 0.12em;
+    margin: 0.1em 0.05em 0 0.12em;
+    background: linear-gradient(90deg, $color-primary 0%, $color-primary 55%, $color-accent 100%);
+    border-radius: $radius-pill;
+    transform: rotate(-1.5deg) skewX(-24deg);
+  }
+}

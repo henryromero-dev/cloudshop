@@ -1,0 +1,26 @@
+<section class="profile">
+  <cs-loading-overlay [visible]="isBusy()" />
+
+  <header class="profile__header">
+    <div>
+      <h1 class="profile__title">{{ 'public.profile.title' | transloco }}</h1>
+      <p class="profile__subtitle">{{ 'public.profile.subtitle' | transloco }}</p>
+    </div>
+    @if (user(); as current) {
+      <p class="profile__account">
+        <mat-icon>account_circle</mat-icon>
+        <span class="profile__account-name">{{ current.displayName }}</span>
+        <span class="badge">{{ 'public.profile.role.' + current.role | transloco }}</span>
+      </p>
+    }
+  </header>
+
+  <form class="profile__form" (ngSubmit)="save()" novalidate>
+    <cs-customer-details-form [group]="details" />
+
+    <div class="profile__actions">
+      <a mat-stroked-button routerLink="/shop">{{ 'public.checkout.back_to_shop' | transloco }}</a>
+      <button type="submit" mat-flat-button>{{ 'common.save_changes' | transloco }}</button>
+    </div>
+  </form>
+</section>

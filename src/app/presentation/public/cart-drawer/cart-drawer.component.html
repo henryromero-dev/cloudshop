@@ -1,0 +1,80 @@
+<header class="cart-drawer__header">
+  <h2 mat-dialog-title class="cart-drawer__title">
+    {{ 'public.cart.title' | transloco: { count: count() } }}
+  </h2>
+  <button type="button" mat-icon-button mat-dialog-close [attr.aria-label]="'public.cart.close' | transloco">
+    <mat-icon>close</mat-icon>
+  </button>
+</header>
+
+<div class="cart-drawer__body">
+  @if (rows().length === 0) {
+    <div class="cart-drawer__empty">
+      <mat-icon class="cart-drawer__empty-icon">shopping_bag</mat-icon>
+      <p class="cart-drawer__empty-text">{{ 'public.cart.empty' | transloco }}</p>
+      <a mat-flat-button routerLink="/shop" mat-dialog-close>{{ 'public.cart.start_shopping' | transloco }}</a>
+    </div>
+  } @else {
+    <ul class="cart-drawer__list">
+      @for (row of rows(); track row.line.variantId) {
+        <li class="cart-drawer__item">
+          <img class="cart-drawer__image" [src]="row.line.image" [alt]="row.line.name" />
+          <div class="cart-drawer__details">
+            <p class="cart-drawer__name">{{ row.line.name }}</p>
+            <p class="cart-drawer__price">{{ row.line.unitPrice | localizedCurrency: lang() }}</p>
+            <div class="cart-drawer__quantity" role="group" [attr.aria-label]="'public.cart.quantity' | transloco">
+              <button
+                type="button"
+                mat-icon-button
+                class="cart-drawer__step"
+                [attr.aria-label]="'public.cart.decrease' | transloco"
+                (click)="setQuantity(row.line.variantId, row.line.quantity - 1)"
+              >
+                <mat-icon>remove</mat-icon>
+              </button>
+              <span class="cart-drawer__quantity-value">{{ row.line.quantity }}</span>
+              <button
+                type="button"
+                mat-icon-button
+                class="cart-drawer__step"
+                [attr.aria-label]="'public.cart.increase' | transloco"
+                (click)="setQuantity(row.line.variantId, row.line.quantity + 1)"
+              >
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+          </div>
+          <div class="cart-drawer__side">
+            <span class="cart-drawer__line-total">{{ row.lineTotal | localizedCurrency: lang() }}</span>
+            <button
+              type="button"
+              mat-icon-button
+              class="tone--danger"
+              [attr.aria-label]="'public.cart.remove' | transloco: { name: row.line.name }"
+              (click)="remove(row.line.variantId)"
+            >
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>
+
+@if (rows().length > 0) {
+  <footer class="cart-drawer__footer">
+    <div class="cart-drawer__subtotal">
+      <span>{{ 'public.cart.subtotal' | transloco }}</span>
+      <span class="cart-drawer__subtotal-value">{{ total() | localizedCurrency: lang() }}</span>
+    </div>
+    <p class="cart-drawer__note">{{ 'public.cart.note' | transloco }}</p>
+    <a mat-flat-button class="cart-drawer__checkout" routerLink="/checkout" mat-dialog-close>
+      {{ 'public.cart.checkout' | transloco }}
+    </a>
+    <div class="cart-drawer__secondary">
+      <button type="button" mat-button mat-dialog-close>{{ 'public.cart.continue' | transloco }}</button>
+      <button type="button" mat-button class="tone--danger" (click)="clear()">{{ 'public.cart.clear' | transloco }}</button>
+    </div>
+  </footer>
+}

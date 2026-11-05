@@ -1,0 +1,342 @@
+@use '../index' as *;
+
+.panel {
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  margin-bottom: $spacing-lg;
+  overflow: hidden;
+
+  &__header {
+    @include flex-row($spacing-sm);
+    margin: 0;
+    padding: $spacing-md $spacing-lg;
+    font-family: $font-family-display;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.01em;
+    color: $color-ink;
+    background: $color-white;
+    border-bottom: 1px solid $color-border;
+
+    &::before {
+      content: '';
+      flex-shrink: 0;
+      width: 4px;
+      height: 18px;
+      background: $color-primary;
+      border-radius: $radius-pill;
+    }
+
+    @include respond-below($breakpoint-sm) {
+      padding: $spacing-sm $spacing-md;
+    }
+  }
+
+  &__body {
+    padding: $spacing-lg;
+
+    @include respond-below($breakpoint-sm) {
+      padding: $spacing-md;
+    }
+  }
+}
+
+.page {
+  position: relative;
+  padding: $spacing-xl $spacing-lg;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @include respond-below($breakpoint-md) {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  &__header {
+    @include flex-row($spacing-md);
+    flex-wrap: wrap;
+    margin-bottom: $spacing-lg;
+
+    @include respond-below($breakpoint-md) {
+      gap: $spacing-sm;
+    }
+
+    > .mat-mdc-button-base,
+    > .mat-mdc-slide-toggle {
+      @include respond-below($breakpoint-md) {
+        flex: 1 1 auto;
+      }
+    }
+
+    &--sticky {
+      @include respond-above($breakpoint-md) {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        margin: (-$spacing-xl) (-$spacing-lg) $spacing-lg;
+        padding: $spacing-sm $spacing-lg;
+        background: rgba($color-bg-secondary, 0.94);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 1px 0 $color-border;
+      }
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-black;
+    letter-spacing: -0.01em;
+    color: $color-ink;
+
+    @include respond-below($breakpoint-md) {
+      flex: 1 1 100%;
+    }
+
+    @include respond-below($breakpoint-sm) {
+      font-size: $font-size-xl;
+    }
+  }
+
+  &__spacer {
+    flex: 1;
+
+    @include respond-below($breakpoint-md) {
+      display: none;
+    }
+  }
+
+  &__error {
+    margin: 0 0 $spacing-md;
+    padding: $spacing-sm $spacing-md;
+    color: $color-error;
+    background: rgba($color-error, 0.08);
+    border-radius: $radius-md;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 $spacing-md;
+
+  @include respond-above($breakpoint-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &--3 {
+    @include respond-above($breakpoint-lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.data-table {
+  &__wrapper {
+    overflow-x: auto;
+    background: $color-bg-card;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-sm;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  &__head {
+    padding: $spacing-sm $spacing-md;
+    text-align: left;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $color-text-light;
+    background: $color-bg-secondary;
+    border-bottom: 1px solid $color-border;
+    white-space: nowrap;
+
+    &:last-child {
+      text-align: right;
+    }
+  }
+
+  &__row {
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: rgba($color-primary-soft, 0.45);
+    }
+
+    &:last-child > .data-table__cell {
+      border-bottom: 0;
+    }
+  }
+
+  &__cell {
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-base;
+    border-bottom: 1px solid $color-border;
+    vertical-align: middle;
+
+    &:first-child {
+      font-weight: $font-weight-semibold;
+    }
+
+    &--actions {
+      width: 120px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    &--numeric {
+      width: 128px;
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+  }
+
+  &__empty {
+    @include empty-state;
+  }
+
+  @include respond-below($breakpoint-md) {
+    &__table,
+    &__table tbody,
+    &__row,
+    &__cell {
+      display: block;
+    }
+
+    &__table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    &__row {
+      padding: $spacing-sm $spacing-md;
+      border-bottom: 1px solid $color-border;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      &:hover {
+        background: none;
+      }
+    }
+
+    &__cell {
+      @include flex-row($spacing-md);
+      padding: $spacing-2xs 0;
+      font-weight: $font-weight-regular;
+      text-align: right;
+      border-bottom: 0;
+      overflow-wrap: anywhere;
+
+      &:first-child {
+        font-weight: $font-weight-semibold;
+      }
+
+      &[data-label] {
+        justify-content: space-between;
+
+        &::before {
+          content: attr(data-label);
+          flex-shrink: 0;
+          font-size: $font-size-xs;
+          font-weight: $font-weight-bold;
+          letter-spacing: 0.06em;
+          text-align: left;
+          text-transform: uppercase;
+          color: $color-text-light;
+        }
+      }
+
+      &--actions {
+        justify-content: flex-end;
+        width: auto;
+        padding-top: $spacing-xs;
+      }
+
+      &--numeric {
+        width: auto;
+
+        .compact-field {
+          width: 120px;
+        }
+      }
+    }
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px $spacing-sm;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-pill;
+  background: $color-bg-tertiary;
+  color: $color-text-muted;
+
+  &--success {
+    background: rgba($color-success, 0.12);
+    color: $color-success;
+  }
+
+  &--warning {
+    background: $color-primary-soft;
+    color: $color-primary-dark;
+  }
+
+  &--danger {
+    background: rgba($color-error, 0.12);
+    color: $color-error;
+  }
+}
+
+.filters {
+  @include flex-row($spacing-md, flex-start);
+  flex-wrap: wrap;
+  margin-bottom: $spacing-lg;
+  padding: $spacing-md;
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+
+  &__item {
+    flex: 1 1 200px;
+    min-width: 200px;
+
+    @include respond-below($breakpoint-sm) {
+      flex-basis: 100%;
+      min-width: 0;
+    }
+  }
+
+  &__submit {
+    height: 40px;
+
+    @include respond-below($breakpoint-sm) {
+      width: 100%;
+    }
+  }
+}

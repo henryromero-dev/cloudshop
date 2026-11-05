@@ -1,0 +1,60 @@
+<div class="variants-list">
+  <div class="page__header">
+    <span class="page__spacer"></span>
+    <button type="button" mat-flat-button (click)="create.emit()">
+      <mat-icon>add</mat-icon>
+      {{ 'backoffice.variant.add' | transloco }}
+    </button>
+  </div>
+
+  <div class="data-table__wrapper">
+    <table class="data-table__table">
+      <thead>
+        <tr>
+          <th class="data-table__head"></th>
+          <th class="data-table__head">{{ 'backoffice.variant.name' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.variant.sku' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.variant.color' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.variant.size' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.variant.stock' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.variant.price' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.variant.active' | transloco }}</th>
+          <th class="data-table__head">{{ 'common.actions' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track $index) {
+          <tr class="data-table__row" (dblclick)="edit.emit(row.index)">
+            <td class="data-table__cell">
+              @if (row.variant.image) {
+                <img class="data-table__image" [src]="row.variant.image" [alt]="row.variant.name" />
+              }
+            </td>
+            <td [attr.data-label]="'backoffice.variant.name' | transloco" class="data-table__cell">{{ row.variant.name }}</td>
+            <td [attr.data-label]="'backoffice.variant.sku' | transloco" class="data-table__cell">{{ row.variant.sku }}</td>
+            <td [attr.data-label]="'backoffice.variant.color' | transloco" class="data-table__cell">{{ row.variant.color?.name }}</td>
+            <td [attr.data-label]="'backoffice.variant.size' | transloco" class="data-table__cell">{{ row.variant.size?.code }}</td>
+            <td [attr.data-label]="'backoffice.variant.stock' | transloco" class="data-table__cell">{{ row.variant.stock }}</td>
+            <td [attr.data-label]="'backoffice.variant.price' | transloco" class="data-table__cell">{{ row.price | localizedCurrency: lang() }}</td>
+            <td [attr.data-label]="'backoffice.variant.active' | transloco" class="data-table__cell">
+              <span class="badge" [class.badge--success]="row.variant.active">
+                {{ (row.variant.active ? 'common.yes' : 'common.no') | transloco }}
+              </span>
+            </td>
+            <td class="data-table__cell data-table__cell--actions">
+              <button type="button" mat-icon-button class="tone--info" [attr.aria-label]="'common.edit' | transloco" (click)="edit.emit(row.index)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button type="button" mat-icon-button class="tone--danger" [attr.aria-label]="'common.delete' | transloco" (click)="remove.emit(row.index)">
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (rows().length === 0) {
+      <p class="data-table__empty">{{ 'backoffice.variant.empty' | transloco }}</p>
+    }
+  </div>
+</div>

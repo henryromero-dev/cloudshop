@@ -1,0 +1,117 @@
+@use 'styles/index' as *;
+
+.confirmation {
+  display: flex;
+  justify-content: center;
+  min-height: 70vh;
+  padding: $spacing-3xl $spacing-md;
+
+  @include respond-below($breakpoint-md) {
+    padding-top: $spacing-lg;
+    padding-bottom: $spacing-lg;
+  }
+
+  &__card {
+    @include flex-column($spacing-md);
+    align-items: center;
+    width: 100%;
+    max-width: 620px;
+    height: fit-content;
+    padding: $spacing-2xl;
+    text-align: center;
+
+    @include respond-below($breakpoint-sm) {
+      padding: $spacing-lg $spacing-md;
+    }
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-md;
+  }
+
+  &__icon {
+    width: 72px;
+    height: 72px;
+    font-size: 72px;
+    color: $color-primary;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-black;
+    text-transform: uppercase;
+    color: $color-ink;
+  }
+
+  &__subtitle {
+    margin: 0;
+    line-height: 1.6;
+    color: $color-text-muted;
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: $spacing-xs $spacing-lg;
+    width: 100%;
+    margin: 0;
+    padding: $spacing-md 0;
+    text-align: left;
+    border-top: 1px solid $color-border;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__term {
+    color: $color-text-light;
+  }
+
+  &__value {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-weight: $font-weight-semibold;
+
+    &--total {
+      font-family: $font-family-display;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-black;
+      color: $color-primary;
+    }
+  }
+
+  &__items {
+    @include flex-column($spacing-sm);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: $spacing-sm;
+    align-items: center;
+    text-align: left;
+  }
+
+  &__image {
+    width: 48px;
+    height: 58px;
+    object-fit: cover;
+    background: $color-bg-brand;
+    border-radius: $radius-sm;
+  }
+
+  &__name {
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.confirmation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}

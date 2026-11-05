@@ -1,0 +1,64 @@
+<section class="page">
+  <cs-loading-overlay [visible]="isBusy()" />
+  <header class="page__header">
+    <h1 class="page__title">{{ 'backoffice.categories.list_title' | transloco }}</h1>
+    <span class="page__spacer"></span>
+    <a mat-flat-button routerLink="/backoffice/category">
+      <mat-icon>add</mat-icon>
+      {{ 'backoffice.categories.add' | transloco }}
+    </a>
+  </header>
+
+  <div class="data-table__wrapper">
+    <table class="data-table__table">
+      <thead>
+        <tr>
+          <th class="data-table__head"></th>
+          <th class="data-table__head">{{ 'backoffice.categories.name' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.categories.code' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.categories.description' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.categories.featured' | transloco }}</th>
+          <th class="data-table__head">{{ 'common.actions' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (category of rows(); track category.id) {
+          <tr class="data-table__row" (dblclick)="edit(category)">
+            <td class="data-table__cell">
+              @if (category.image) {
+                <img class="data-table__image" [src]="category.image" [alt]="category.name" />
+              }
+            </td>
+            <td [attr.data-label]="'backoffice.categories.name' | transloco" class="data-table__cell">{{ category.name }}</td>
+            <td [attr.data-label]="'backoffice.categories.code' | transloco" class="data-table__cell">{{ category.code }}</td>
+            <td [attr.data-label]="'backoffice.categories.description' | transloco" class="data-table__cell">{{ category.description }}</td>
+            <td [attr.data-label]="'backoffice.categories.featured' | transloco" class="data-table__cell">
+              <span class="badge" [class.badge--success]="category.featured">
+                {{ (category.featured ? 'common.yes' : 'common.no') | transloco }}
+              </span>
+            </td>
+            <td class="data-table__cell data-table__cell--actions">
+              <button type="button" mat-icon-button class="tone--info" [attr.aria-label]="'common.edit' | transloco" (click)="edit(category)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button type="button" mat-icon-button class="tone--danger" [attr.aria-label]="'common.delete' | transloco" (click)="remove(category)">
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (rows().length === 0 && !categories.isLoading()) {
+      <p class="data-table__empty">{{ 'common.no_results' | transloco }}</p>
+    }
+  </div>
+
+  <cs-pagination
+    [total]="total()"
+    [page]="page()"
+    [pageSize]="pageSize()"
+    (pageChange)="page.set($event)"
+    (pageSizeChange)="changePageSize($event)"
+  />
+</section>

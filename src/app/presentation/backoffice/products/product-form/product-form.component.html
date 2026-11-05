@@ -1,0 +1,107 @@
+<section class="page">
+  <cs-loading-overlay [visible]="isBusy()" />
+  <header class="page__header page__header--sticky" [formGroup]="form">
+    <h1 class="page__title">
+      {{ (isEditing() ? 'backoffice.product.edit_title' : 'backoffice.product.add_title') | transloco }}
+    </h1>
+    <span class="page__spacer"></span>
+    <mat-slide-toggle formControlName="featured">{{ 'backoffice.product.featured' | transloco }}</mat-slide-toggle>
+    <mat-slide-toggle formControlName="published">{{ 'backoffice.products.published' | transloco }}</mat-slide-toggle>
+    @if (!variantEditor()) {
+      <a mat-stroked-button routerLink="/backoffice/products">{{ 'common.cancel' | transloco }}</a>
+      <button type="button" mat-flat-button (click)="save()">{{ 'common.save_changes' | transloco }}</button>
+    }
+  </header>
+
+  @if (validationKey(); as key) {
+    <p class="page__error" role="alert">{{ key | transloco }}</p>
+  }
+
+  <div class="product-form" [class.product-form--split]="isEditing()">
+    @if (current(); as loaded) {
+      <cs-product-summary-card
+        [product]="loaded"
+        [variants]="variants()"
+        [mainImage]="mainImage()"
+        (back)="goBack()"
+        (remove)="remove()"
+      />
+    }
+
+    <div class="product-form__main">
+      <section class="panel">
+        <h2 class="panel__header">{{ 'backoffice.product.general' | transloco }}</h2>
+        <form class="panel__body form-grid" [formGroup]="form" novalidate>
+          <mat-form-field>
+            <mat-label>{{ 'backoffice.products.name' | transloco }}</mat-label>
+            <input matInput type="text" formControlName="name" />
+            <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>{{ 'backoffice.products.brand' | transloco }}</mat-label>
+            <input matInput type="text" formControlName="brand" />
+          </mat-form-field>
+          <mat-form-field class="form-grid__wide">
+            <mat-label>{{ 'backoffice.products.categories' | transloco }}</mat-label>
+            <mat-select multiple [value]="categoryIds()" (selectionChange)="categoryIds.set($event.value)">
+              @for (category of categories.value() ?? []; track category.id) {
+                <mat-option [value]="category.id">{{ category.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field class="form-grid__wide">
+            <mat-label>{{ 'backoffice.categories.description' | transloco }}</mat-label>
+            <textarea matInput rows="4" formControlName="description"></textarea>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>{{ 'backoffice.product.weight' | transloco }}</mat-label>
+            <input matInput type="number" min="0" step="0.01" formControlName="weight" />
+            <mat-error>{{ 'validation.min_zero' | transloco }}</mat-error>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>{{ 'backoffice.product.keywords' | transloco }}</mat-label>
+            <input matInput type="text" formControlName="keywords" />
+          </mat-form-field>
+          <mat-slide-toggle class="form-grid__wide" formControlName="isNew">
+            {{ 'backoffice.product.is_new' | transloco }}
+          </mat-slide-toggle>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__header">{{ 'backoffice.product.main_image' | transloco }}</h2>
+        <div class="panel__body">
+          <cs-image-upload
+            [src]="mainImage() || null"
+            labelKey="backoffice.product.upload_main_image"
+            (imageSelected)="mainImage.set($event)"
+            (imageRemoved)="mainImage.set('')"
+          />
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__header">{{ 'backoffice.product.variants' | transloco }}</h2>
+        <div class="panel__body">
+          @if (variantEditor()) {
+            <cs-variant-form
+              [variant]="editorVariant()"
+              [colors]="colors.value() ?? []"
+              [sizes]="sizes.value() ?? []"
+              [genders]="genders.value() ?? []"
+              (saved)="saveVariant($event)"
+              (cancelled)="cancelVariant()"
+            />
+          } @else {
+            <cs-variants-list
+              [variants]="variants()"
+              (create)="startVariant()"
+              (edit)="editVariant($event)"
+              (remove)="removeVariant($event)"
+            />
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</section>

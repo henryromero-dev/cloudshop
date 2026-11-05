@@ -1,0 +1,26 @@
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <cs-brand-logo tone="light" size="lg" />
+      <p class="footer__tagline">{{ 'public.footer.tagline' | transloco }}</p>
+    </div>
+    <nav class="footer__column" [attr.aria-label]="'public.footer.shop_links' | transloco">
+      <h2 class="footer__heading">{{ 'public.navbar.shop' | transloco }}</h2>
+      <a class="footer__link" routerLink="/shop" [queryParams]="{ g: 'F' }">{{ 'public.shop.gender_women' | transloco }}</a>
+      <a class="footer__link" routerLink="/shop" [queryParams]="{ g: 'M' }">{{ 'public.shop.gender_men' | transloco }}</a>
+      <a class="footer__link" routerLink="/shop">{{ 'public.footer.all_products' | transloco }}</a>
+    </nav>
+    <div class="footer__column">
+      <h2 class="footer__heading">{{ 'public.footer.follow_us' | transloco }}</h2>
+      @for (link of socialLinks; track link.name) {
+        <a class="footer__link" [href]="link.url" target="_blank" rel="noopener noreferrer">
+          {{ link.name }}
+        </a>
+      }
+    </div>
+  </div>
+  <div class="footer__legal">
+    <span>{{ 'public.footer.rights' | transloco: { year } }}</span>
+    <cs-language-switcher />
+  </div>
+</footer>

@@ -1,0 +1,11 @@
+@use 'styles/index' as *;
+
+.variant-form {
+  &__grid {
+    margin: $spacing-md 0;
+  }
+
+  &__actions {
+    margin: $spacing-md 0 0;
+  }
+}

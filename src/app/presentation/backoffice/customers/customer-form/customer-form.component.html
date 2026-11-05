@@ -1,0 +1,44 @@
+<form class="page" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <cs-loading-overlay [visible]="isBusy()" />
+  <header class="page__header page__header--sticky">
+    <h1 class="page__title">
+      {{ (isEditing() ? 'backoffice.customer.edit_title' : 'backoffice.customer.add_title') | transloco }}
+    </h1>
+    <span class="page__spacer"></span>
+    <a mat-stroked-button routerLink="/backoffice/customers">{{ 'common.cancel' | transloco }}</a>
+    <button type="submit" mat-flat-button>{{ 'common.save_changes' | transloco }}</button>
+  </header>
+
+  <section class="panel">
+    <h2 class="panel__header">{{ 'backoffice.customer.details' | transloco }}</h2>
+    <div class="panel__body form-grid">
+      <mat-form-field>
+        <mat-label>{{ 'backoffice.customers.first_name' | transloco }}</mat-label>
+        <input matInput type="text" formControlName="firstName" />
+        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'backoffice.customers.last_name' | transloco }}</mat-label>
+        <input matInput type="text" formControlName="lastName" />
+        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'backoffice.customers.email' | transloco }}</mat-label>
+        <input matInput type="email" formControlName="email" />
+        @if (form.controls.email.hasError('required')) {
+          <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+        } @else {
+          <mat-error>{{ 'validation.email' | transloco }}</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'backoffice.customers.phone' | transloco }}</mat-label>
+        <input matInput type="tel" formControlName="phone" />
+      </mat-form-field>
+      <mat-form-field class="form-grid__wide">
+        <mat-label>{{ 'backoffice.customers.address' | transloco }}</mat-label>
+        <input matInput type="text" formControlName="address" />
+      </mat-form-field>
+    </div>
+  </section>
+</form>

@@ -1,0 +1,140 @@
+@use 'styles/index' as *;
+
+.cart-menu {
+  position: relative;
+
+  &__trigger {
+    @include button-reset;
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-pill;
+
+    &:hover,
+    &:focus-visible {
+      background: $color-bg-tertiary;
+    }
+  }
+
+  &__total {
+    font-family: $font-family-display;
+    font-weight: $font-weight-bold;
+
+    @include respond-below($breakpoint-sm) {
+      display: none;
+    }
+  }
+
+  &__popover {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 30;
+    padding-top: $spacing-sm;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.2s;
+
+    @media (hover: none) {
+      display: none;
+    }
+  }
+
+  &:hover &__popover,
+  &:focus-within &__popover {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+
+  &__panel {
+    width: 340px;
+    padding: $spacing-md;
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-md;
+  }
+
+  &__empty {
+    margin: 0;
+    padding: $spacing-md 0;
+    text-align: center;
+    color: $color-text-muted;
+  }
+
+  &__list {
+    @include flex-column($spacing-sm);
+    margin: 0 0 $spacing-sm;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: $spacing-sm;
+    align-items: center;
+  }
+
+  &__image {
+    width: 48px;
+    height: 56px;
+    object-fit: cover;
+    background: $color-bg-brand;
+    border-radius: $radius-sm;
+  }
+
+  &__details {
+    min-width: 0;
+  }
+
+  &__name {
+    margin: 0;
+    overflow: hidden;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: $color-ink;
+  }
+
+  &__meta {
+    margin: 0;
+    font-size: $font-size-xs;
+    color: $color-text-light;
+  }
+
+  &__line-total {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+  }
+
+  &__more {
+    margin: 0 0 $spacing-sm;
+    font-size: $font-size-xs;
+    color: $color-text-light;
+  }
+
+  &__subtotal {
+    @include flex-row($spacing-md);
+    justify-content: space-between;
+    padding: $spacing-sm 0;
+    margin-bottom: $spacing-sm;
+    font-weight: $font-weight-semibold;
+    border-top: 1px solid $color-border;
+  }
+
+  &__subtotal-value {
+    font-family: $font-family-display;
+    font-weight: $font-weight-black;
+  }
+
+  &__view {
+    width: 100%;
+  }
+}

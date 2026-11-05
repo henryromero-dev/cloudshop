@@ -1,0 +1,55 @@
+<section class="page">
+  <cs-loading-overlay [visible]="orders.isLoading()" />
+  <header class="page__header">
+    <h1 class="page__title">{{ 'backoffice.orders.list_title' | transloco }}</h1>
+    <span class="page__spacer"></span>
+    <a mat-flat-button routerLink="/backoffice/order">
+      <mat-icon>add</mat-icon>
+      {{ 'backoffice.orders.add' | transloco }}
+    </a>
+  </header>
+
+  <div class="data-table__wrapper">
+    <table class="data-table__table">
+      <thead>
+        <tr>
+          <th class="data-table__head">{{ 'backoffice.orders.number' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.orders.customer' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.orders.status' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.orders.date' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.orders.total' | transloco }}</th>
+          <th class="data-table__head">{{ 'common.actions' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of rows(); track order.id) {
+          <tr class="data-table__row" (dblclick)="edit(order)">
+            <td [attr.data-label]="'backoffice.orders.number' | transloco" class="data-table__cell">{{ order.number }}</td>
+            <td [attr.data-label]="'backoffice.orders.customer' | transloco" class="data-table__cell">{{ order.customerName }}</td>
+            <td [attr.data-label]="'backoffice.orders.status' | transloco" class="data-table__cell">
+              <span [class]="order.badgeClass">{{ 'backoffice.order_status.' + order.status | transloco }}</span>
+            </td>
+            <td [attr.data-label]="'backoffice.orders.date' | transloco" class="data-table__cell">{{ order.createdAt | localizedDate: lang() }}</td>
+            <td [attr.data-label]="'backoffice.orders.total' | transloco" class="data-table__cell">{{ order.total | localizedCurrency: lang() }}</td>
+            <td class="data-table__cell data-table__cell--actions">
+              <button type="button" mat-icon-button class="tone--info" [attr.aria-label]="'common.edit' | transloco" (click)="edit(order)">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (rows().length === 0 && !orders.isLoading()) {
+      <p class="data-table__empty">{{ 'common.no_results' | transloco }}</p>
+    }
+  </div>
+
+  <cs-pagination
+    [total]="total()"
+    [page]="page()"
+    [pageSize]="pageSize()"
+    (pageChange)="page.set($event)"
+    (pageSizeChange)="changePageSize($event)"
+  />
+</section>

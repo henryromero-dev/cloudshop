@@ -1,0 +1,145 @@
+@use 'styles/index' as *;
+
+.shop {
+  max-width: $content-max-width;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: $spacing-xl $spacing-md;
+
+  @include respond-below($breakpoint-md) {
+    padding-top: $spacing-lg;
+  }
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: $spacing-lg;
+    margin-bottom: $spacing-xl;
+
+    @include respond-below($breakpoint-md) {
+      gap: $spacing-sm;
+      margin-bottom: $spacing-lg;
+    }
+  }
+
+  &__breadcrumb {
+    margin: 0 0 $spacing-2xs;
+    font-size: $font-size-sm;
+    color: $color-text-light;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-black;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: $color-ink;
+
+    @include respond-below($breakpoint-md) {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__summary {
+    flex: 1;
+    margin: 0;
+    color: $color-text-muted;
+  }
+
+  &__order {
+    width: 240px;
+
+    @include respond-below($breakpoint-md) {
+      width: 100%;
+    }
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: $spacing-xl;
+    align-items: start;
+
+    @include respond-below($breakpoint-md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__filters {
+    @include flex-column($spacing-md);
+    padding: $spacing-lg;
+    background: $color-bg-card;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+
+    @include respond-below($breakpoint-md) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $spacing-sm;
+      padding: $spacing-md;
+    }
+
+    @include respond-below($breakpoint-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__gender {
+    @include flex-column($spacing-2xs);
+
+    @include respond-below($breakpoint-md) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__gender-label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-light;
+  }
+
+  &__results {
+    min-width: 0;
+    min-height: 400px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+    gap: $spacing-lg;
+  }
+
+  &__grid-item {
+    opacity: 0;
+
+    &--visible {
+      opacity: 1;
+      animation: shop-pop-in 0.3s ease both;
+    }
+  }
+
+  &__loading {
+    display: flex;
+    justify-content: center;
+    padding: $spacing-3xl;
+  }
+
+  &__empty {
+    @include empty-state;
+  }
+}
+
+@keyframes shop-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

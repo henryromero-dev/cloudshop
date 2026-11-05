@@ -1,0 +1,152 @@
+@use 'styles/index' as *;
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: $spacing-md;
+  overflow-y: auto;
+  color: $color-nav-item;
+  background: $color-nav-bg;
+
+  @include respond-below($breakpoint-md) {
+    position: static;
+    height: auto;
+    max-height: 100vh;
+    padding: $spacing-xs $spacing-md;
+  }
+
+  &__bar {
+    @include flex-row($spacing-md);
+    justify-content: space-between;
+    display: contents;
+
+    @include respond-below($breakpoint-md) {
+      display: flex;
+    }
+  }
+
+  &__toggle {
+    display: none;
+    --mat-icon-button-icon-color: #{$color-white};
+
+    @include respond-below($breakpoint-md) {
+      display: inline-flex;
+    }
+  }
+
+  &__panel {
+    @include flex-column(0);
+    flex: 1;
+    min-height: 0;
+
+    @include respond-below($breakpoint-md) {
+      display: none;
+      overflow-y: auto;
+      padding-bottom: $spacing-md;
+    }
+  }
+
+  &--open &__panel {
+    @include respond-below($breakpoint-md) {
+      display: flex;
+    }
+  }
+
+  &__brand {
+    display: block;
+    padding: $spacing-md 0 $spacing-lg;
+    text-align: center;
+
+    @include respond-below($breakpoint-md) {
+      padding: $spacing-xs 0;
+    }
+  }
+
+  &__nav {
+    @include flex-column($spacing-2xs);
+    flex: 1;
+  }
+
+  &__group {
+    margin-top: $spacing-sm;
+  }
+
+  &__group-title {
+    @include flex-row($spacing-sm);
+    padding: $spacing-xs $spacing-sm;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      color: $color-nav-item-hover;
+    }
+  }
+
+  &__chevron {
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+
+  &__group[open] &__chevron {
+    transform: rotate(180deg);
+  }
+
+  &__link {
+    @include flex-row($spacing-sm);
+    min-height: 40px;
+    padding: $spacing-xs $spacing-sm;
+    color: $color-nav-item;
+    text-decoration: none;
+    border-radius: $radius-md;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      color: $color-nav-item-hover;
+      background: rgba($color-white, 0.06);
+    }
+
+    &--nested {
+      padding-left: $spacing-xl;
+      font-size: $font-size-sm;
+    }
+
+    &--active {
+      color: $color-white;
+      background: rgba($color-primary, 0.9);
+    }
+  }
+
+  &__footer {
+    @include flex-column($spacing-sm);
+    padding-top: $spacing-md;
+    border-top: 1px solid rgba($color-white, 0.1);
+  }
+
+  &__footer-row {
+    @include flex-row($spacing-sm);
+    justify-content: space-between;
+  }
+
+  &__footer-link {
+    font-size: $font-size-sm;
+    color: $color-nav-item;
+  }
+
+  &__user {
+    margin: 0;
+    font-weight: $font-weight-semibold;
+    color: $color-nav-item-hover;
+  }
+
+  &__logout {
+    width: 100%;
+  }
+}

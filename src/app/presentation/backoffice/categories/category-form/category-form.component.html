@@ -1,0 +1,89 @@
+<form class="page" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <cs-loading-overlay [visible]="isBusy()" />
+  <header class="page__header page__header--sticky">
+    <h1 class="page__title">
+      {{ (isEditing() ? 'backoffice.category.edit_title' : 'backoffice.category.add_title') | transloco }}
+    </h1>
+    <span class="page__spacer"></span>
+    <mat-slide-toggle formControlName="featured">{{ 'backoffice.categories.featured' | transloco }}</mat-slide-toggle>
+    <a mat-stroked-button routerLink="/backoffice/categories">{{ 'common.cancel' | transloco }}</a>
+    <button type="submit" mat-flat-button>{{ 'common.save_changes' | transloco }}</button>
+  </header>
+
+  <div class="category-form" [class.category-form--split]="isEditing()">
+    @if (current(); as loaded) {
+      <aside class="panel category-form__summary">
+        <h2 class="panel__header">{{ loaded.name }}</h2>
+        <dl class="panel__body category-form__details">
+          <dt class="category-form__term">{{ 'common.created_by' | transloco }}</dt>
+          <dd class="category-form__value">{{ loaded.createdBy }}</dd>
+          <dt class="category-form__term">{{ 'common.created_at' | transloco }}</dt>
+          <dd class="category-form__value">{{ loaded.createdAt | localizedDate: lang() }}</dd>
+          <dt class="category-form__term">{{ 'common.updated_by' | transloco }}</dt>
+          <dd class="category-form__value">{{ loaded.updatedBy }}</dd>
+          <dt class="category-form__term">{{ 'common.updated_at' | transloco }}</dt>
+          <dd class="category-form__value">{{ loaded.updatedAt | localizedDate: lang() }}</dd>
+          <dt class="category-form__term">{{ 'backoffice.categories.code' | transloco }}</dt>
+          <dd class="category-form__value">{{ loaded.code }}</dd>
+        </dl>
+        <div class="panel__body category-form__actions">
+          <a mat-stroked-button class="full-width" routerLink="/backoffice/categories">
+            <mat-icon>arrow_back</mat-icon>
+            {{ 'common.back' | transloco }}
+          </a>
+          <button type="button" mat-flat-button class="full-width tone--danger" (click)="remove()">
+            <mat-icon>delete_outline</mat-icon>
+            {{ 'common.delete' | transloco }}
+          </button>
+        </div>
+      </aside>
+    }
+
+    <div class="category-form__main">
+      <section class="panel">
+        <h2 class="panel__header">{{ 'backoffice.category.image' | transloco }}</h2>
+        <div class="panel__body">
+          <cs-image-upload [src]="image()" (imageSelected)="image.set($event)" (imageRemoved)="image.set(null)" />
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__header">{{ 'backoffice.category.general' | transloco }}</h2>
+        <div class="panel__body form-grid">
+          <mat-form-field>
+            <mat-label>{{ 'backoffice.categories.name' | transloco }}</mat-label>
+            <input matInput type="text" formControlName="name" />
+            <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>{{ 'backoffice.categories.code' | transloco }}</mat-label>
+            <input matInput type="text" formControlName="code" />
+            <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+          </mat-form-field>
+          <mat-form-field class="form-grid__wide">
+            <mat-label>{{ 'backoffice.categories.description' | transloco }}</mat-label>
+            <textarea matInput rows="4" formControlName="description"></textarea>
+          </mat-form-field>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__header">{{ 'backoffice.category.meta' | transloco }}</h2>
+        <div class="panel__body form-grid">
+          <mat-form-field>
+            <mat-label>{{ 'backoffice.category.meta_title' | transloco }}</mat-label>
+            <input matInput type="text" formControlName="metaTitle" />
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>{{ 'backoffice.category.meta_keywords' | transloco }}</mat-label>
+            <input matInput type="text" formControlName="metaKeywords" />
+          </mat-form-field>
+          <mat-form-field class="form-grid__wide">
+            <mat-label>{{ 'backoffice.category.meta_description' | transloco }}</mat-label>
+            <textarea matInput rows="4" formControlName="metaDescription"></textarea>
+          </mat-form-field>
+        </div>
+      </section>
+    </div>
+  </div>
+</form>

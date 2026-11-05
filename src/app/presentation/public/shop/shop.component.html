@@ -1,0 +1,105 @@
+<div class="shop" csInView #productsView="csInView">
+  <header class="shop__header">
+    <div>
+      <p class="shop__breadcrumb">{{ 'public.shop.breadcrumb' | transloco }}</p>
+      <h1 class="shop__title">{{ 'public.navbar.shop' | transloco }}</h1>
+    </div>
+    <p class="shop__summary">
+      {{ 'public.shop.showing' | transloco: { from: rangeStart(), to: rangeEnd(), total: total() } }}
+    </p>
+    <mat-form-field class="shop__order compact-field" subscriptSizing="dynamic">
+      <mat-label>{{ 'public.shop.order_by' | transloco }}</mat-label>
+      <mat-select [value]="filter().orderBy ?? ''" (selectionChange)="selectOrder($event.value)">
+        <mat-option value="">{{ 'public.shop.order.default' | transloco }}</mat-option>
+        @for (option of orderOptions; track option) {
+          <mat-option [value]="option">{{ 'public.shop.order.' + option | transloco }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </header>
+
+  <div class="shop__layout">
+    <aside class="shop__filters">
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'public.shop.product_name' | transloco }}</mat-label>
+        <input matInput type="search" autocomplete="off" [value]="filter().productName ?? ''" (change)="search($event)" />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'public.shop.category' | transloco }}</mat-label>
+        <mat-select [value]="filter().categoryId ?? ''" (selectionChange)="selectCategory($event.value)">
+          <mat-option value="">{{ 'common.all' | transloco }}</mat-option>
+          @for (category of categories.value() ?? []; track category.id) {
+            <mat-option [value]="category.id">{{ category.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'public.shop.color' | transloco }}</mat-label>
+        <mat-select [value]="filter().colorId ?? ''" (selectionChange)="selectColor($event.value)">
+          <mat-option value="">{{ 'common.all' | transloco }}</mat-option>
+          @for (color of colors.value() ?? []; track color.id) {
+            <mat-option [value]="color.id">{{ color.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'public.shop.size' | transloco }}</mat-label>
+        <mat-select [value]="filter().sizeId ?? ''" (selectionChange)="selectSize($event.value)">
+          <mat-option value="">{{ 'common.all' | transloco }}</mat-option>
+          @for (size of sizes.value() ?? []; track size.id) {
+            <mat-option [value]="size.id">{{ size.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <div class="shop__gender">
+        <span class="shop__gender-label">{{ 'public.shop.gender' | transloco }}</span>
+        <mat-radio-group [value]="filter().genderCode ?? ''" [attr.aria-label]="'public.shop.gender' | transloco" (change)="selectGender($event.value)">
+          <mat-radio-button value="">{{ 'public.shop.gender_any' | transloco }}</mat-radio-button>
+          <mat-radio-button value="M">{{ 'public.shop.gender_men' | transloco }}</mat-radio-button>
+          <mat-radio-button value="F">{{ 'public.shop.gender_women' | transloco }}</mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      @if (hasActiveFilters()) {
+        <button type="button" mat-stroked-button class="tone--dark" (click)="clearFilters()">
+          <mat-icon>close</mat-icon>
+          {{ 'public.shop.clear_filters' | transloco }}
+        </button>
+      }
+    </aside>
+
+    <section class="shop__results">
+      @if (results.isLoading()) {
+        <div class="shop__loading" role="status">
+          <mat-progress-spinner mode="indeterminate" [diameter]="44" />
+        </div>
+      } @else if (products().length === 0) {
+        <p class="shop__empty">{{ 'public.shop.empty' | transloco }}</p>
+      } @else {
+        <div class="shop__grid">
+          @for (product of products(); track product.id; let index = $index) {
+            <div
+              class="shop__grid-item"
+              [class.shop__grid-item--visible]="productsView.inView()"
+              [style.animation-delay.ms]="index * 150"
+            >
+              <cs-product-card [product]="product" />
+            </div>
+          }
+        </div>
+        <cs-pagination
+          [total]="total()"
+          [page]="filter().page"
+          [pageSize]="filter().pageSize"
+          [pageSizeOptions]="[filter().pageSize]"
+          (pageChange)="changePage($event)"
+        />
+      }
+    </section>
+  </div>
+</div>

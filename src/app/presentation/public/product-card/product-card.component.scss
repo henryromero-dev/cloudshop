@@ -1,0 +1,135 @@
+@use 'styles/index' as *;
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $shadow-pink;
+    }
+  }
+
+  &__media {
+    position: relative;
+    background: $color-bg-brand;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+
+    @include respond-below($breakpoint-sm) {
+      height: auto;
+      aspect-ratio: 4 / 5;
+    }
+  }
+
+  &__tag {
+    position: absolute;
+    top: $spacing-sm;
+    left: $spacing-sm;
+    padding: 3px $spacing-sm;
+    font-family: $font-family-display;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.04em;
+    color: $color-ink;
+    background: $color-accent;
+    border-radius: $radius-pill;
+
+    &--new {
+      top: auto;
+      left: auto;
+      right: $spacing-sm;
+      bottom: $spacing-sm;
+      color: $color-white;
+      background: $color-ink;
+    }
+  }
+
+  &__body {
+    @include flex-column($spacing-xs);
+    flex: 1;
+    padding: $spacing-md;
+  }
+
+  &__brand {
+    margin: 0;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $color-text-light;
+  }
+
+  &__name {
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-ink;
+  }
+
+  &__price {
+    @include flex-row($spacing-xs);
+    margin: 0 0 $spacing-xs;
+  }
+
+  &__price-current {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+  }
+
+  &__price-old {
+    font-size: $font-size-sm;
+    text-decoration: line-through;
+    color: $color-text-light;
+  }
+
+  &__options {
+    @include flex-column($spacing-sm);
+    flex: 1;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__colors {
+    @include flex-row($spacing-xs);
+    flex-wrap: wrap;
+  }
+
+  &__color {
+    @include button-reset;
+    width: 22px;
+    height: 22px;
+    border: 1px solid $color-input-border;
+    border-radius: $radius-round;
+
+    &:hover,
+    &--selected {
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
+    }
+  }
+
+  &__sizes {
+    --mat-button-toggle-height: 32px;
+    --mat-button-toggle-shape: #{$radius-pill};
+    align-self: flex-start;
+  }
+
+  &__add {
+    width: 100%;
+  }
+}

@@ -1,0 +1,111 @@
+import { AuditInfo } from './catalog.model';
+
+export interface Customer extends AuditInfo {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  address: string;
+  loyaltyPoints: number;
+}
+
+export type CustomerInput = Omit<Customer, keyof AuditInfo | 'id' | 'loyaltyPoints'> & {
+  id?: string;
+};
+
+export const OrderStatus = {
+  Pending: 'pending',
+  Paid: 'paid',
+  Shipped: 'shipped',
+  Delivered: 'delivered',
+  Cancelled: 'cancelled',
+} as const;
+export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
+
+export interface OrderItem {
+  variantId: string;
+  name: string;
+  sku: string;
+  image: string;
+  quantity: number;
+  price: number;
+  discount: number;
+  tax: number;
+  total: number;
+}
+
+export const PaymentMethod = {
+  PayPal: 'paypal',
+  Contact: 'contact',
+} as const;
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod];
+
+export const ContactChannel = {
+  Email: 'email',
+  Phone: 'phone',
+  Whatsapp: 'whatsapp',
+} as const;
+export type ContactChannel = (typeof ContactChannel)[keyof typeof ContactChannel];
+
+export interface ShippingDetails {
+  email: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  address: string;
+  city: string;
+  zip: string;
+  country: string;
+}
+
+export interface OrderShipping {
+  cost: number;
+  details: ShippingDetails;
+}
+
+export interface OrderPayment {
+  method: PaymentMethod;
+  transactionId: string | null;
+  payerEmail: string | null;
+  contactChannel: ContactChannel | null;
+}
+
+export interface OrderTotals {
+  subtotal: number;
+  discount: number;
+  tax: number;
+  total: number;
+}
+
+export interface Order extends AuditInfo, OrderTotals {
+  id: string;
+  number: string;
+  customerId: string;
+  status: OrderStatus;
+  items: OrderItem[];
+  shipping?: OrderShipping;
+  payment?: OrderPayment;
+  /** True while the order holds units of stock. "Contact to pay" orders only do once the admin takes them. */
+  stockReserved?: boolean;
+}
+
+export type OrderInput = Omit<Order, keyof AuditInfo | 'id' | 'number'> & { id?: string };
+
+export interface OrderSummary {
+  id: string;
+  number: string;
+  customerName: string;
+  status: OrderStatus;
+  total: number;
+  createdAt: string;
+}
+
+export interface CartLine {
+  productId: string;
+  variantId: string;
+  name: string;
+  image: string;
+  unitPrice: number;
+  quantity: number;
+}

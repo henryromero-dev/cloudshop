@@ -1,0 +1,28 @@
+@use 'styles/index' as *;
+
+.backoffice-layout {
+  display: flex;
+  min-height: 100vh;
+  background: $color-bg-secondary;
+
+  @include respond-below($breakpoint-md) {
+    flex-direction: column;
+  }
+
+  &__sidebar {
+    flex: 0 0 $sidebar-width;
+
+    @include respond-below($breakpoint-md) {
+      display: block;
+      flex: none;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+}

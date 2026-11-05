@@ -1,0 +1,60 @@
+<div [formGroup]="group()">
+  <section class="panel">
+    <h2 class="panel__header">{{ 'details.contact_section' | transloco }}</h2>
+    <div class="panel__body form-grid">
+      <mat-form-field class="form-grid__wide">
+        <mat-label>{{ 'details.email' | transloco }}</mat-label>
+        <input matInput type="email" autocomplete="email" formControlName="email" />
+        @if (group().controls.email.hasError('required')) {
+          <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+        } @else {
+          <mat-error>{{ 'validation.email' | transloco }}</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'details.first_name' | transloco }}</mat-label>
+        <input matInput type="text" autocomplete="given-name" formControlName="firstName" />
+        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'details.last_name' | transloco }}</mat-label>
+        <input matInput type="text" autocomplete="family-name" formControlName="lastName" />
+        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+      </mat-form-field>
+      <mat-form-field class="form-grid__wide">
+        <mat-label>{{ 'details.phone' | transloco }}</mat-label>
+        <input matInput type="tel" autocomplete="tel" formControlName="phone" />
+        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+      </mat-form-field>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel__header">{{ 'details.shipping_section' | transloco }}</h2>
+    <div class="panel__body form-grid">
+      <mat-form-field class="form-grid__wide">
+        <mat-label>{{ 'details.address' | transloco }}</mat-label>
+        <input matInput type="text" autocomplete="street-address" formControlName="address" />
+        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'details.city' | transloco }}</mat-label>
+        <input matInput type="text" autocomplete="address-level2" formControlName="city" />
+        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'details.zip' | transloco }}</mat-label>
+        <input matInput type="text" autocomplete="postal-code" formControlName="zip" />
+        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+      </mat-form-field>
+      <mat-form-field class="form-grid__wide">
+        <mat-label>{{ 'details.country' | transloco }}</mat-label>
+        <mat-select formControlName="country">
+          @for (country of countries(); track country.code) {
+            <mat-option [value]="country.code">{{ country.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </section>
+</div>

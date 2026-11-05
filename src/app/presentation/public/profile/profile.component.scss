@@ -1,0 +1,55 @@
+@use 'styles/index' as *;
+
+.profile {
+  max-width: 820px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: $spacing-xl $spacing-md;
+
+  &__header {
+    @include flex-row($spacing-md, flex-end);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: $spacing-xl;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-black;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: $color-ink;
+
+    @include respond-below($breakpoint-md) {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__subtitle {
+    margin: $spacing-xs 0 0;
+    color: $color-text-muted;
+  }
+
+  &__account {
+    @include flex-row($spacing-xs);
+    margin: 0;
+    color: $color-text-muted;
+  }
+
+  &__account-name {
+    font-weight: $font-weight-semibold;
+    color: $color-ink;
+  }
+
+  &__actions {
+    @include flex-row($spacing-sm);
+    justify-content: flex-end;
+
+    @include respond-below($breakpoint-sm) {
+      flex-wrap: wrap;
+      width: 100%;
+    }
+  }
+}

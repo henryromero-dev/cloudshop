@@ -1,0 +1,49 @@
+<div class="image-upload" [attr.aria-busy]="uploading()">
+  <div class="image-upload__frame">
+    @if (src()) {
+      <img class="image-upload__preview" [src]="src()" [alt]="'common.image_preview' | transloco" />
+    } @else {
+      <div class="image-upload__placeholder" aria-hidden="true">
+        <mat-icon>image</mat-icon>
+      </div>
+    }
+    @if (uploading()) {
+      <div
+        class="image-upload__loader"
+        role="status"
+        [attr.aria-label]="'common.uploading' | transloco"
+      >
+        <mat-spinner diameter="36" />
+      </div>
+    }
+  </div>
+  <div class="image-upload__actions">
+    <input
+      #fileInput
+      class="image-upload__input"
+      type="file"
+      accept="image/jpeg,image/png,image/webp,image/gif"
+      tabindex="-1"
+      (change)="onFileChange($event)"
+    />
+    <button type="button" mat-stroked-button [disabled]="uploading()" (click)="fileInput.click()">
+      <mat-icon>{{ uploading() ? 'hourglass_top' : 'upload' }}</mat-icon>
+      {{ (uploading() ? 'common.uploading' : labelKey()) | transloco }}
+    </button>
+    @if (problem(); as key) {
+      <p class="image-upload__problem" role="alert">{{ key | transloco }}</p>
+    }
+    @if (src()) {
+      <button
+        type="button"
+        mat-button
+        class="tone--danger"
+        [disabled]="uploading()"
+        (click)="imageRemoved.emit()"
+      >
+        <mat-icon>delete_outline</mat-icon>
+        {{ 'common.remove' | transloco }}
+      </button>
+    }
+  </div>
+</div>

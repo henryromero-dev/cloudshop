@@ -1,0 +1,58 @@
+@use '@angular/material' as mat;
+@use 'styles/index' as *;
+@use 'styles/blocks/layout';
+@use 'styles/blocks/material';
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$rose-palette,
+      theme-type: light,
+    ),
+    typography: (
+      plain-family: 'Open Sans',
+      brand-family: 'Poppins',
+    ),
+    density: 0,
+  ));
+
+  --mat-sys-primary: #{$color-primary};
+  --mat-sys-on-primary: #{$color-white};
+  --mat-sys-primary-container: #{$color-primary-soft};
+  --mat-sys-on-primary-container: #{$color-primary-dark};
+  --mat-sys-secondary-container: #{$color-primary-soft};
+  --mat-sys-on-secondary-container: #{$color-primary-dark};
+  --mat-sys-surface-tint: transparent;
+  --mat-sys-background: #{$color-bg};
+  --mat-sys-surface: #{$color-white};
+  --mat-sys-surface-bright: #{$color-white};
+  --mat-sys-surface-container-lowest: #{$color-white};
+  --mat-sys-surface-container-low: #{$color-white};
+  --mat-sys-surface-container: #{$color-white};
+  --mat-sys-surface-container-high: #{$color-bg-secondary};
+  --mat-sys-surface-container-highest: #{$color-bg-tertiary};
+  --mat-sys-surface-variant: #{$color-bg-tertiary};
+  --mat-sys-on-surface: #{$color-text};
+  --mat-sys-on-surface-variant: #{$color-text-muted};
+  --mat-sys-outline: #{$color-text-light};
+  --mat-sys-outline-variant: #{$color-input-border};
+  --mat-sys-corner-extra-small: #{$radius-md};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  color: $color-text;
+  background: $color-bg;
+}
+
+a {
+  color: inherit;
+}

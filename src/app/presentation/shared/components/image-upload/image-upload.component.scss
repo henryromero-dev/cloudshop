@@ -1,0 +1,77 @@
+@use 'styles/index' as *;
+
+.image-upload {
+  @include flex-row($spacing-lg);
+  flex-wrap: wrap;
+
+  @include respond-below($breakpoint-sm) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: $spacing-md;
+  }
+
+  &__frame {
+    position: relative;
+    flex-shrink: 0;
+
+    @include respond-below($breakpoint-sm) {
+      align-self: center;
+    }
+  }
+
+  &__loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius-md;
+    background: rgb(255 255 255 / 70%);
+  }
+
+  &__preview,
+  &__placeholder {
+    flex-shrink: 0;
+    width: 160px;
+    height: 160px;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+
+    @include respond-below($breakpoint-sm) {
+      align-self: center;
+    }
+  }
+
+  &__preview {
+    object-fit: contain;
+    background: $color-bg-secondary;
+  }
+
+  &__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-text-light;
+    background: $color-bg-secondary;
+    border-style: dashed;
+  }
+
+  &__actions {
+    @include flex-column($spacing-xs);
+    align-items: flex-start;
+
+    @include respond-below($breakpoint-sm) {
+      align-items: stretch;
+    }
+  }
+
+  &__input {
+    display: none;
+  }
+}
+
+.image-upload__problem {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-error;
+}

@@ -1,0 +1,78 @@
+@use 'styles/index' as *;
+
+.footer {
+  margin-top: $spacing-4xl;
+  color: $color-nav-item;
+  background: $color-ink;
+
+  @include respond-below($breakpoint-md) {
+    margin-top: $spacing-3xl;
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: $spacing-xl;
+    max-width: $content-max-width;
+    margin: 0 auto;
+    padding: $spacing-3xl $spacing-lg;
+
+    @include respond-below($breakpoint-md) {
+      grid-template-columns: 1fr 1fr;
+      padding: $spacing-2xl $spacing-md;
+    }
+
+    @include respond-below($breakpoint-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__brand {
+    @include flex-column($spacing-md);
+
+    @include respond-below($breakpoint-md) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__tagline {
+    margin: 0;
+    max-width: 320px;
+    line-height: 1.6;
+  }
+
+  &__column {
+    @include flex-column($spacing-xs);
+  }
+
+  &__heading {
+    margin: 0 0 $spacing-xs;
+    font-family: $font-family-display;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $color-white;
+  }
+
+  &__link {
+    text-decoration: none;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-md;
+    padding: $spacing-lg $spacing-md;
+    text-align: center;
+    font-size: $font-size-sm;
+    color: $color-text-light;
+    border-top: 1px solid rgba($color-white, 0.1);
+  }
+}

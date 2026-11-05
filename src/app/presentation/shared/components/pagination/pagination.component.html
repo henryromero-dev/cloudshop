@@ -1,0 +1,35 @@
+<nav class="pagination" [attr.aria-label]="'common.pagination.label' | transloco">
+  @if (canChangeSize()) {
+    <div class="pagination__size">
+      <span>{{ 'common.pagination.rows_per_page' | transloco }}</span>
+      <mat-form-field class="pagination__field compact-field" subscriptSizing="dynamic">
+        <mat-select [value]="pageSize()" [aria-label]="'common.pagination.rows_per_page' | transloco" (selectionChange)="pageSizeChange.emit($event.value)">
+          @for (option of pageSizeOptions(); track option) {
+            <mat-option [value]="option">{{ option }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  }
+  <span class="pagination__range">
+    {{ 'common.pagination.range' | transloco: { from: rangeStart(), to: rangeEnd(), total: total() } }}
+  </span>
+  <button
+    type="button"
+    mat-icon-button
+    [disabled]="!hasPrevious()"
+    [attr.aria-label]="'common.pagination.previous' | transloco"
+    (click)="pageChange.emit(page() - 1)"
+  >
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+  <button
+    type="button"
+    mat-icon-button
+    [disabled]="!hasNext()"
+    [attr.aria-label]="'common.pagination.next' | transloco"
+    (click)="pageChange.emit(page() + 1)"
+  >
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+</nav>

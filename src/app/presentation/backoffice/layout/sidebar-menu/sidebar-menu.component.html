@@ -1,0 +1,65 @@
+<aside class="sidebar-menu" [class.sidebar-menu--open]="menuOpen()">
+  <div class="sidebar-menu__bar">
+    <a class="sidebar-menu__brand" routerLink="/backoffice/dashboard">
+      <cs-brand-logo tone="light" size="md" />
+    </a>
+    <button
+      type="button"
+      mat-icon-button
+      class="sidebar-menu__toggle"
+      aria-controls="backoffice-menu"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="'backoffice.menu.navigation' | transloco"
+      (click)="toggleMenu()"
+    >
+      <mat-icon>{{ menuOpen() ? 'close' : 'menu' }}</mat-icon>
+    </button>
+  </div>
+
+  <div class="sidebar-menu__panel" id="backoffice-menu" (click)="closeOnNavigate($event)">
+  <nav class="sidebar-menu__nav" [attr.aria-label]="'backoffice.menu.navigation' | transloco">
+    <a
+      class="sidebar-menu__link"
+      routerLink="/backoffice/dashboard"
+      routerLinkActive="sidebar-menu__link--active"
+    >
+      <mat-icon>dashboard</mat-icon>
+      <span>{{ 'backoffice.menu.dashboard' | transloco }}</span>
+    </a>
+
+    @for (group of groups; track group.labelKey) {
+      <details class="sidebar-menu__group" open>
+        <summary class="sidebar-menu__group-title">
+          <mat-icon>{{ group.icon }}</mat-icon>
+          <span>{{ group.labelKey | transloco }}</span>
+          <mat-icon class="sidebar-menu__chevron">expand_more</mat-icon>
+        </summary>
+        @for (item of group.items; track item.route) {
+          <a
+            class="sidebar-menu__link sidebar-menu__link--nested"
+            [routerLink]="item.route"
+            routerLinkActive="sidebar-menu__link--active"
+            [routerLinkActiveOptions]="{ exact: item.exact }"
+          >
+            <mat-icon>{{ item.icon }}</mat-icon>
+            <span>{{ item.labelKey | transloco }}</span>
+          </a>
+        }
+      </details>
+    }
+  </nav>
+
+  <div class="sidebar-menu__footer">
+    @if (user(); as current) {
+      <p class="sidebar-menu__user">{{ current.displayName }}</p>
+    }
+    <div class="sidebar-menu__footer-row">
+      <a class="sidebar-menu__footer-link" routerLink="/">{{ 'backoffice.menu.view_shop' | transloco }}</a>
+    </div>
+    <button type="button" mat-stroked-button class="tone--inverse sidebar-menu__logout" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      {{ 'backoffice.menu.logout' | transloco }}
+    </button>
+  </div>
+  </div>
+</aside>

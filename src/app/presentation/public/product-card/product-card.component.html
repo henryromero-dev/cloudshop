@@ -1,0 +1,51 @@
+<article class="product-card">
+  <div class="product-card__media">
+    <img class="product-card__image" [src]="image()" [alt]="product().name" loading="lazy" />
+    @if (discount() > 0) {
+      <span class="product-card__tag">-{{ discount() }}%</span>
+    }
+    @if (product().isNew) {
+      <span class="product-card__tag product-card__tag--new">{{ 'public.product.new' | transloco }}</span>
+    }
+  </div>
+  <div class="product-card__body">
+    <p class="product-card__brand">{{ product().brand }}</p>
+    <h3 class="product-card__name">{{ product().name }}</h3>
+    <p class="product-card__price">
+      <span class="product-card__price-current">{{ price() | localizedCurrency: lang() }}</span>
+      @if (discount() > 0) {
+        <span class="product-card__price-old">{{ originalPrice() | localizedCurrency: lang() }}</span>
+      }
+    </p>
+    <div class="product-card__options">
+      <div class="product-card__colors">
+        @for (color of colorOptions(); track color.id) {
+          <button
+            type="button"
+            class="product-card__color"
+            [class.product-card__color--selected]="color.id === selectedColorId()"
+            [style.background-color]="color.hex"
+            [attr.aria-label]="color.name"
+            [attr.aria-pressed]="color.id === selectedColorId()"
+            (click)="selectedColorId.set(color.id)"
+          ></button>
+        }
+      </div>
+      <mat-button-toggle-group
+        class="product-card__sizes"
+        hideSingleSelectionIndicator
+        [value]="selectedSizeId()"
+        [aria-label]="'public.shop.size' | transloco"
+        (change)="selectedSizeId.set($event.value)"
+      >
+        @for (size of sizeOptions(); track size.id) {
+          <mat-button-toggle [value]="size.id">{{ size.code }}</mat-button-toggle>
+        }
+      </mat-button-toggle-group>
+    </div>
+    <button type="button" mat-flat-button class="product-card__add tone--dark" [disabled]="!inStock()" (click)="addToCart()">
+      <mat-icon>add_shopping_cart</mat-icon>
+      {{ (inStock() ? 'public.product.add_to_cart' : 'public.product.out_of_stock') | transloco }}
+    </button>
+  </div>
+</article>

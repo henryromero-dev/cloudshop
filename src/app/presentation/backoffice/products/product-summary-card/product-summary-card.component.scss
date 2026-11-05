@@ -1,0 +1,65 @@
+@use 'styles/index' as *;
+
+:host {
+  display: block;
+
+  @include respond-above($breakpoint-md) {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+.product-summary-card {
+  overflow: hidden;
+
+  &__image {
+    display: block;
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+  }
+
+  &__title {
+    margin: 0 0 $spacing-sm;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-primary-dark;
+  }
+
+  &__price {
+    @include flex-row($spacing-xs);
+    flex-wrap: wrap;
+    margin-bottom: $spacing-md;
+  }
+
+  &__price-old {
+    text-decoration: line-through;
+    color: $color-text-light;
+  }
+
+  &__price-current {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-primary-dark;
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: $spacing-xs $spacing-md;
+    margin: 0 0 $spacing-md;
+  }
+
+  &__term {
+    color: $color-text-light;
+  }
+
+  &__value {
+    margin: 0;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__actions {
+    @include flex-column($spacing-xs);
+  }
+}

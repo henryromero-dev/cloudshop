@@ -1,0 +1,16 @@
+<section class="page">
+  <header class="page__header">
+    <h1 class="page__title">{{ 'backoffice.dashboard.title' | transloco }}</h1>
+  </header>
+  <p class="dashboard__welcome">{{ 'backoffice.dashboard.welcome' | transloco }}</p>
+
+  <div class="dashboard__grid">
+    @for (card of cards(); track card.labelKey) {
+      <a class="dashboard__card" [routerLink]="card.route">
+        <mat-icon class="dashboard__card-icon">{{ card.icon }}</mat-icon>
+        <span class="dashboard__card-value">{{ card.value }}</span>
+        <span class="dashboard__card-label">{{ card.labelKey | transloco }}</span>
+      </a>
+    }
+  </div>
+</section>

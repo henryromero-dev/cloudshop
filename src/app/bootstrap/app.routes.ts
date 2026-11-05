@@ -1,0 +1,169 @@
+import { Routes } from '@angular/router';
+import { accountGuard, adminGuard, guestGuard } from '../presentation/guards/auth.guard';
+
+export const routes: Routes = [
+  {
+    path: 'login',
+    canActivate: [guestGuard],
+    loadComponent: () =>
+      import('../presentation/auth/login/login.component').then((m) => m.LoginComponent),
+  },
+  {
+    path: 'register',
+    canActivate: [guestGuard],
+    loadComponent: () =>
+      import('../presentation/auth/register/register.component').then((m) => m.RegisterComponent),
+  },
+  { path: 'backoffice/login', redirectTo: 'login' },
+  {
+    path: 'backoffice',
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('../presentation/backoffice/layout/backoffice-layout.component').then(
+        (m) => m.BackofficeLayoutComponent,
+      ),
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('../presentation/backoffice/dashboard/dashboard.component').then(
+            (m) => m.DashboardComponent,
+          ),
+      },
+      {
+        path: 'categories',
+        loadComponent: () =>
+          import('../presentation/backoffice/categories/categories-list/categories-list.component').then(
+            (m) => m.CategoriesListComponent,
+          ),
+      },
+      {
+        path: 'category',
+        loadComponent: () =>
+          import('../presentation/backoffice/categories/category-form/category-form.component').then(
+            (m) => m.CategoryFormComponent,
+          ),
+      },
+      {
+        path: 'category/:id',
+        loadComponent: () =>
+          import('../presentation/backoffice/categories/category-form/category-form.component').then(
+            (m) => m.CategoryFormComponent,
+          ),
+      },
+      {
+        path: 'products',
+        loadComponent: () =>
+          import('../presentation/backoffice/products/products-list/products-list.component').then(
+            (m) => m.ProductsListComponent,
+          ),
+      },
+      {
+        path: 'product',
+        loadComponent: () =>
+          import('../presentation/backoffice/products/product-form/product-form.component').then(
+            (m) => m.ProductFormComponent,
+          ),
+      },
+      {
+        path: 'product/:id',
+        loadComponent: () =>
+          import('../presentation/backoffice/products/product-form/product-form.component').then(
+            (m) => m.ProductFormComponent,
+          ),
+      },
+      {
+        path: 'orders',
+        loadComponent: () =>
+          import('../presentation/backoffice/orders/orders-list/orders-list.component').then(
+            (m) => m.OrdersListComponent,
+          ),
+      },
+      {
+        path: 'order',
+        loadComponent: () =>
+          import('../presentation/backoffice/orders/order-form/order-form.component').then(
+            (m) => m.OrderFormComponent,
+          ),
+      },
+      {
+        path: 'order/:id',
+        loadComponent: () =>
+          import('../presentation/backoffice/orders/order-form/order-form.component').then(
+            (m) => m.OrderFormComponent,
+          ),
+      },
+      {
+        path: 'content',
+        loadComponent: () =>
+          import('../presentation/backoffice/content/content-manager.component').then(
+            (m) => m.ContentManagerComponent,
+          ),
+      },
+      {
+        path: 'customers',
+        loadComponent: () =>
+          import('../presentation/backoffice/customers/customers-list/customers-list.component').then(
+            (m) => m.CustomersListComponent,
+          ),
+      },
+      {
+        path: 'customer',
+        loadComponent: () =>
+          import('../presentation/backoffice/customers/customer-form/customer-form.component').then(
+            (m) => m.CustomerFormComponent,
+          ),
+      },
+      {
+        path: 'customer/:id',
+        loadComponent: () =>
+          import('../presentation/backoffice/customers/customer-form/customer-form.component').then(
+            (m) => m.CustomerFormComponent,
+          ),
+      },
+    ],
+  },
+  {
+    path: '',
+    loadComponent: () =>
+      import('../presentation/public/layout/public-layout.component').then(
+        (m) => m.PublicLayoutComponent,
+      ),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () =>
+          import('../presentation/public/home/home.component').then((m) => m.HomeComponent),
+      },
+      {
+        path: 'profile',
+        canActivate: [accountGuard],
+        loadComponent: () =>
+          import('../presentation/public/profile/profile.component').then((m) => m.ProfileComponent),
+      },
+      {
+        path: 'checkout',
+        pathMatch: 'full',
+        loadComponent: () =>
+          import('../presentation/public/checkout/checkout.component').then(
+            (m) => m.CheckoutComponent,
+          ),
+      },
+      {
+        path: 'checkout/confirmation/:id',
+        loadComponent: () =>
+          import('../presentation/public/checkout-confirmation/checkout-confirmation.component').then(
+            (m) => m.CheckoutConfirmationComponent,
+          ),
+      },
+      {
+        path: 'shop',
+        loadComponent: () =>
+          import('../presentation/public/shop/shop.component').then((m) => m.ShopComponent),
+      },
+    ],
+  },
+  { path: '**', redirectTo: '' },
+];

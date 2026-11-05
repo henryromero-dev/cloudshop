@@ -1,0 +1,20 @@
+@use 'styles/index' as *;
+
+.language-switcher {
+  &__select {
+    --mat-select-enabled-trigger-text-color: currentColor;
+    --mat-select-enabled-arrow-color: currentColor;
+    width: 112px;
+    padding: $spacing-xs $spacing-md;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: $radius-pill;
+
+    @include respond-below($breakpoint-sm) {
+      width: 92px;
+      padding: $spacing-xs $spacing-sm;
+    }
+  }
+}

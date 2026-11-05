@@ -1,0 +1,25 @@
+@use 'styles/index' as *;
+
+.public-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: $color-bg;
+
+  &__announcement {
+    margin: 0;
+    padding: $spacing-xs $spacing-md;
+    text-align: center;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $color-ink;
+    background: $color-accent;
+  }
+
+  &__content {
+    flex: 1;
+    width: 100%;
+  }
+}

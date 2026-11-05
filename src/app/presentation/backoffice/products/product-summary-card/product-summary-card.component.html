@@ -1,0 +1,46 @@
+<section class="panel product-summary-card">
+  @if (image()) {
+    <img class="product-summary-card__image" [src]="image()" [alt]="title()" />
+  }
+  <div class="panel__body">
+    <h2 class="product-summary-card__title">{{ title() }}</h2>
+
+    @if (price() !== null) {
+      <div class="product-summary-card__price">
+        @if (originalPrice() !== null) {
+          <span class="product-summary-card__price-old">{{ originalPrice() | localizedCurrency: lang() }}</span>
+        }
+        <span class="product-summary-card__price-current">{{ price() | localizedCurrency: lang() }}</span>
+        @if (discount() > 0) {
+          <span class="badge badge--warning">-{{ discount() }}%</span>
+        }
+      </div>
+    }
+
+    <dl class="product-summary-card__details">
+      <dt class="product-summary-card__term">{{ 'backoffice.products.stock' | transloco }}</dt>
+      <dd class="product-summary-card__value">
+        {{ stock() > 0 ? stock() : ('backoffice.product.no_stock' | transloco) }}
+      </dd>
+      <dt class="product-summary-card__term">{{ 'common.created_by' | transloco }}</dt>
+      <dd class="product-summary-card__value">{{ product().createdBy }}</dd>
+      <dt class="product-summary-card__term">{{ 'common.created_at' | transloco }}</dt>
+      <dd class="product-summary-card__value">{{ product().createdAt | localizedDate: lang() }}</dd>
+      <dt class="product-summary-card__term">{{ 'common.updated_by' | transloco }}</dt>
+      <dd class="product-summary-card__value">{{ product().updatedBy }}</dd>
+      <dt class="product-summary-card__term">{{ 'common.updated_at' | transloco }}</dt>
+      <dd class="product-summary-card__value">{{ product().updatedAt | localizedDate: lang() }}</dd>
+    </dl>
+
+    <div class="product-summary-card__actions">
+      <button type="button" mat-stroked-button class="full-width" (click)="back.emit()">
+        <mat-icon>arrow_back</mat-icon>
+        {{ 'common.back' | transloco }}
+      </button>
+      <button type="button" mat-flat-button class="full-width tone--danger" (click)="remove.emit()">
+        <mat-icon>delete_outline</mat-icon>
+        {{ 'common.delete' | transloco }}
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,125 @@
+<div class="home">
+  <header class="home__hero">
+    <div class="home__hero-inner">
+      <div class="home__hero-text">
+        <p class="home__eyebrow">{{ 'public.home.hero_eyebrow' | transloco }}</p>
+        <h1 class="home__hero-title">
+          <span class="home__hero-line">{{ 'public.home.hero_line1' | transloco }}</span>
+          <span class="home__hero-line">{{ 'public.home.hero_line2' | transloco }}</span>
+          <span class="home__hero-line home__hero-line--accent">{{ 'public.home.hero_line3' | transloco }}</span>
+        </h1>
+        <p class="home__hero-subtitle">{{ 'public.home.hero_subtitle' | transloco }}</p>
+        <div class="home__hero-actions">
+          <a mat-flat-button routerLink="/shop">{{ 'public.home.hero_cta_shop' | transloco }}</a>
+          <a mat-stroked-button class="tone--dark" routerLink="/shop" [queryParams]="{ g: 'F' }">
+            {{ 'public.home.hero_cta_women' | transloco }}
+          </a>
+          <a mat-stroked-button class="tone--dark" routerLink="/shop" [queryParams]="{ g: 'M' }">
+            {{ 'public.home.hero_cta_men' | transloco }}
+          </a>
+        </div>
+      </div>
+      <div class="home__hero-media">
+        <span class="home__hero-blob"></span>
+        <img class="home__hero-image" src="assets/public/img/banner.png" [alt]="'public.home.hero_alt' | transloco" />
+        <img class="home__hero-photo" src="assets/public/img/men-collection01.jpg" [alt]="'public.home.men_title' | transloco" />
+      </div>
+    </div>
+  </header>
+
+  <div class="home__marquee" aria-hidden="true">
+    <div class="home__marquee-track">
+      @for (item of marqueeItems; track $index) {
+        <span class="home__marquee-item">{{ 'public.home.marquee' | transloco }}</span>
+        <span class="home__marquee-star">✦</span>
+      }
+    </div>
+  </div>
+
+  <div class="home__container">
+    <section class="home__section" csInView #categoriesView="csInView">
+      <div class="home__section-header">
+        <h2 class="home__section-title">{{ 'public.home.categories_title' | transloco }}</h2>
+        <p class="home__section-subtitle">{{ 'public.home.categories_subtitle' | transloco }}</p>
+      </div>
+      <div class="home__grid home__grid--categories">
+        @for (category of popularCategories.value() ?? []; track category.id; let index = $index) {
+          <a
+            class="home__category home__grid-item"
+            [class.home__grid-item--visible]="categoriesView.inView()"
+            [style.animation-delay.ms]="index * 150"
+            routerLink="/shop"
+            [queryParams]="{ categoryId: category.id }"
+          >
+            @if (category.image) {
+              <img class="home__category-image" [src]="category.image" [alt]="category.name" />
+            }
+            <span class="home__category-name">{{ category.name }}</span>
+          </a>
+        }
+      </div>
+    </section>
+
+    <section class="home__section" csInView #featuredView="csInView">
+      <div class="home__section-header">
+        <h2 class="home__section-title">{{ 'public.home.featured_title' | transloco }}</h2>
+        <p class="home__section-subtitle">{{ 'public.home.featured_subtitle' | transloco }}</p>
+      </div>
+      <div class="home__grid">
+        @for (product of featured.value() ?? []; track product.id; let index = $index) {
+          <div
+            class="home__grid-item"
+            [class.home__grid-item--visible]="featuredView.inView()"
+            [style.animation-delay.ms]="index * 150"
+          >
+            <cs-product-card [product]="product" />
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="home__collection home__collection--women">
+      <div class="home__collection-media">
+        <img class="home__collection-image" src="assets/public/img/women-collection.jpg" [alt]="'public.home.women_title' | transloco" />
+      </div>
+      <div class="home__collection-text">
+        <h2 class="home__section-title">{{ 'public.home.women_title' | transloco }}</h2>
+        <p class="home__collection-description">{{ 'public.home.women_description' | transloco }}</p>
+        <a mat-flat-button routerLink="/shop" [queryParams]="{ g: 'F' }">
+          {{ 'public.home.see_collection' | transloco }}
+        </a>
+      </div>
+    </section>
+
+    <section class="home__collection home__collection--men">
+      <div class="home__collection-text">
+        <h2 class="home__section-title">{{ 'public.home.men_title' | transloco }}</h2>
+        <p class="home__collection-description">{{ 'public.home.men_description' | transloco }}</p>
+        <a mat-flat-button class="tone--dark" routerLink="/shop" [queryParams]="{ g: 'M' }">
+          {{ 'public.home.see_collection' | transloco }}
+        </a>
+      </div>
+      <div class="home__collection-media">
+        <img class="home__collection-image" src="assets/public/img/men-collection.jpg" [alt]="'public.home.men_title' | transloco" />
+      </div>
+    </section>
+
+    <section class="home__section" csInView #newView="csInView">
+      <div class="home__section-header">
+        <h2 class="home__section-title">{{ 'public.home.new_title' | transloco }}</h2>
+        <p class="home__section-subtitle">{{ 'public.home.new_subtitle' | transloco }}</p>
+      </div>
+      <div class="home__grid">
+        @for (product of newest.value() ?? []; track product.id; let index = $index) {
+          <div
+            class="home__grid-item"
+            [class.home__grid-item--visible]="newView.inView()"
+            [style.animation-delay.ms]="index * 150"
+          >
+            <cs-product-card [product]="product" />
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+</div>

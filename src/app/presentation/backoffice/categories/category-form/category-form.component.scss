@@ -1,0 +1,47 @@
+@use 'styles/index' as *;
+
+.category-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-lg;
+  align-items: start;
+
+  &--split {
+    grid-template-columns: 320px minmax(0, 1fr);
+
+    @include respond-below($breakpoint-md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__summary {
+    @include respond-above($breakpoint-md) {
+      position: sticky;
+      top: 84px;
+    }
+  }
+
+  &__main {
+    min-width: 0;
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: $spacing-xs $spacing-md;
+    margin: 0;
+  }
+
+  &__term {
+    color: $color-text-light;
+  }
+
+  &__value {
+    margin: 0;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__actions {
+    @include flex-column($spacing-xs);
+  }
+}

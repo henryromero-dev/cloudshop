@@ -1,0 +1,44 @@
+@use 'styles/index' as *;
+
+.content-manager {
+  &__intro {
+    margin: 0 0 $spacing-lg;
+    color: $color-text-light;
+  }
+
+  &__language {
+    @include flex-row($spacing-md);
+    flex-wrap: wrap;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__language-label {
+    font-weight: $font-weight-semibold;
+  }
+
+  &__fields {
+    display: grid;
+    gap: $spacing-lg;
+  }
+
+  &__field {
+    display: grid;
+    gap: $spacing-xs;
+  }
+
+  &__input {
+    width: 100%;
+  }
+
+  &__actions {
+    @include flex-row($spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  &__default {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-text-light;
+    overflow-wrap: anywhere;
+  }
+}

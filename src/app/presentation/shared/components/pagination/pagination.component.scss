@@ -1,0 +1,23 @@
+@use 'styles/index' as *;
+
+.pagination {
+  @include flex-row($spacing-md);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding: $spacing-md 0;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  @include respond-below($breakpoint-sm) {
+    justify-content: center;
+    gap: $spacing-sm;
+  }
+
+  &__size {
+    @include flex-row($spacing-xs);
+  }
+
+  &__field {
+    width: 84px;
+  }
+}

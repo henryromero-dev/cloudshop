@@ -1,0 +1,16 @@
+@use 'styles/index' as *;
+
+.confirm-dialog {
+  &__title {
+    font-weight: $font-weight-semibold;
+  }
+
+  &__message {
+    color: $color-text-muted;
+  }
+
+  &__actions {
+    padding: $spacing-md $spacing-lg;
+    gap: $spacing-xs;
+  }
+}

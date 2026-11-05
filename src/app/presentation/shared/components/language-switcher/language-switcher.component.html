@@ -1,0 +1,10 @@
+<mat-select
+  class="language-switcher__select"
+  [value]="active()"
+  [aria-label]="'common.language' | transloco"
+  (selectionChange)="select($event.value)"
+>
+  @for (lang of languages; track lang) {
+    <mat-option [value]="lang">{{ 'languages.' + lang | transloco }}</mat-option>
+  }
+</mat-select>

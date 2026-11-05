@@ -1,0 +1,36 @@
+<main class="auth-page">
+  <form class="auth-page__card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="auth-page__brand">
+      <cs-brand-logo size="lg" />
+    </div>
+    <h1 class="auth-page__title">{{ 'auth.login.title' | transloco }}</h1>
+
+    <mat-form-field>
+      <mat-label>{{ 'auth.login.username' | transloco }}</mat-label>
+      <input matInput type="text" autocomplete="username" formControlName="username" />
+      <mat-icon matSuffix>person_outline</mat-icon>
+      <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>{{ 'auth.login.password' | transloco }}</mat-label>
+      <input matInput type="password" autocomplete="current-password" formControlName="password" />
+      <mat-icon matSuffix>lock_outline</mat-icon>
+      <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+    </mat-form-field>
+
+    @if (errorKey(); as key) {
+      <p class="auth-page__error" role="alert">{{ key | transloco }}</p>
+    }
+
+    <button type="submit" mat-flat-button class="auth-page__submit" [disabled]="isSubmitting()">
+      {{ (isSubmitting() ? 'auth.login.signing_in' : 'auth.login.submit') | transloco }}
+    </button>
+
+    <p class="auth-page__hint">
+      {{ 'auth.login.no_account' | transloco }}
+      <a class="auth-page__link" routerLink="/register" [queryParams]="returnUrlParams()">{{ 'auth.login.create_account' | transloco }}</a>
+    </p>
+    <a class="auth-page__back" routerLink="/">{{ 'auth.login.back_to_shop' | transloco }}</a>
+  </form>
+</main>

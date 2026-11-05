@@ -1,0 +1,91 @@
+<section class="page">
+  <cs-loading-overlay [visible]="isBusy()" />
+  <header class="page__header">
+    <h1 class="page__title">{{ 'backoffice.products.list_title' | transloco }}</h1>
+    <span class="page__spacer"></span>
+    <a mat-flat-button routerLink="/backoffice/product">
+      <mat-icon>add</mat-icon>
+      {{ 'backoffice.products.add' | transloco }}
+    </a>
+  </header>
+
+  <form class="filters" (submit)="$event.preventDefault(); applyFilters()">
+    <mat-form-field class="filters__item compact-field" subscriptSizing="dynamic">
+      <mat-label>{{ 'backoffice.products.name' | transloco }}</mat-label>
+      <input matInput type="text" autocomplete="off" [value]="draftName()" (input)="updateName($event)" />
+    </mat-form-field>
+    <mat-form-field class="filters__item compact-field" subscriptSizing="dynamic">
+      <mat-label>{{ 'backoffice.products.brand' | transloco }}</mat-label>
+      <input matInput type="text" autocomplete="off" [value]="draftBrand()" (input)="updateBrand($event)" />
+    </mat-form-field>
+    <mat-form-field class="filters__item compact-field" subscriptSizing="dynamic">
+      <mat-label>{{ 'backoffice.products.published' | transloco }}</mat-label>
+      <mat-select [value]="draftPublished()" (selectionChange)="draftPublished.set($event.value)">
+        <mat-option [value]="null">{{ 'common.all' | transloco }}</mat-option>
+        <mat-option [value]="true">{{ 'common.yes' | transloco }}</mat-option>
+        <mat-option [value]="false">{{ 'common.no' | transloco }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <button type="submit" mat-stroked-button class="tone--dark filters__submit">
+      <mat-icon>search</mat-icon>
+      {{ 'common.search' | transloco }}
+    </button>
+  </form>
+
+  <div class="data-table__wrapper">
+    <table class="data-table__table">
+      <thead>
+        <tr>
+          <th class="data-table__head"></th>
+          <th class="data-table__head">{{ 'backoffice.products.name' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.products.brand' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.products.categories' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.products.stock' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.products.price_from' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.products.published' | transloco }}</th>
+          <th class="data-table__head">{{ 'common.actions' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.product.id) {
+          <tr class="data-table__row" (dblclick)="edit(row.product)">
+            <td class="data-table__cell">
+              @if (row.image) {
+                <img class="data-table__image" [src]="row.image" [alt]="row.product.name" />
+              }
+            </td>
+            <td [attr.data-label]="'backoffice.products.name' | transloco" class="data-table__cell">{{ row.product.name }}</td>
+            <td [attr.data-label]="'backoffice.products.brand' | transloco" class="data-table__cell">{{ row.product.brand }}</td>
+            <td [attr.data-label]="'backoffice.products.categories' | transloco" class="data-table__cell">{{ row.categories }}</td>
+            <td [attr.data-label]="'backoffice.products.stock' | transloco" class="data-table__cell">{{ row.stock }}</td>
+            <td [attr.data-label]="'backoffice.products.price_from' | transloco" class="data-table__cell">{{ row.price | localizedCurrency: lang() }}</td>
+            <td [attr.data-label]="'backoffice.products.published' | transloco" class="data-table__cell">
+              <span class="badge" [class.badge--success]="row.product.published">
+                {{ (row.product.published ? 'common.yes' : 'common.no') | transloco }}
+              </span>
+            </td>
+            <td class="data-table__cell data-table__cell--actions">
+              <button type="button" mat-icon-button class="tone--info" [attr.aria-label]="'common.edit' | transloco" (click)="edit(row.product)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button type="button" mat-icon-button class="tone--danger" [attr.aria-label]="'common.delete' | transloco" (click)="remove(row.product)">
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (rows().length === 0 && !products.isLoading()) {
+      <p class="data-table__empty">{{ 'common.no_results' | transloco }}</p>
+    }
+  </div>
+
+  <cs-pagination
+    [total]="total()"
+    [page]="page()"
+    [pageSize]="pageSize()"
+    (pageChange)="page.set($event)"
+    (pageSizeChange)="changePageSize($event)"
+  />
+</section>

@@ -1,0 +1,150 @@
+<section class="checkout">
+  <cs-loading-overlay [visible]="isProcessing()" />
+
+  <header class="checkout__header">
+    <h1 class="checkout__title">{{ 'public.checkout.title' | transloco }}</h1>
+    <a mat-button routerLink="/shop">
+      <mat-icon>arrow_back</mat-icon>
+      {{ 'public.checkout.back_to_shop' | transloco }}
+    </a>
+  </header>
+
+  @if (isEmpty()) {
+    <div class="checkout__empty">
+      <mat-icon class="checkout__empty-icon">shopping_bag</mat-icon>
+      <p>{{ 'public.cart.empty' | transloco }}</p>
+      <a mat-flat-button routerLink="/shop">{{ 'public.cart.start_shopping' | transloco }}</a>
+    </div>
+  } @else {
+    <div class="checkout__layout">
+      <form class="checkout__main" [formGroup]="details" novalidate>
+        @if (user(); as signedIn) {
+          @if (isUsingProfile()) {
+            <p class="checkout__notice">
+              {{ 'public.checkout.using_profile' | transloco: { name: signedIn.displayName } }}
+              <a class="checkout__notice-link" routerLink="/profile">{{ 'public.checkout.edit_profile' | transloco }}</a>
+            </p>
+          } @else {
+            <p class="checkout__notice">
+              {{ 'public.checkout.empty_profile' | transloco }}
+              <a class="checkout__notice-link" routerLink="/profile">{{ 'public.checkout.edit_profile' | transloco }}</a>
+            </p>
+          }
+        } @else {
+          <p class="checkout__notice">
+            {{ 'public.checkout.guest_hint' | transloco }}
+            <a class="checkout__notice-link" routerLink="/login" [queryParams]="{ returnUrl: '/checkout' }">{{ 'public.checkout.login' | transloco }}</a>
+          </p>
+        }
+
+        <cs-customer-details-form [group]="details" />
+
+        <section class="panel">
+          <h2 class="panel__header">{{ 'public.checkout.payment_section' | transloco }}</h2>
+          <div class="panel__body">
+            <mat-radio-group
+              class="checkout__methods"
+              [value]="method()"
+              [attr.aria-label]="'public.checkout.payment_section' | transloco"
+              (change)="method.set($event.value)"
+            >
+              <mat-radio-button class="checkout__method" [value]="methods.PayPal">
+                <span class="checkout__method-title">{{ 'public.checkout.method_paypal' | transloco }}</span>
+                <span class="checkout__method-hint">{{ 'public.checkout.method_paypal_hint' | transloco }}</span>
+              </mat-radio-button>
+              <mat-radio-button class="checkout__method" [value]="methods.Contact">
+                <span class="checkout__method-title">{{ 'public.checkout.method_contact' | transloco }}</span>
+                <span class="checkout__method-hint">{{ 'public.checkout.method_contact_hint' | transloco }}</span>
+              </mat-radio-button>
+            </mat-radio-group>
+
+            @if (method() === methods.PayPal) {
+              <div class="checkout__paypal">
+                @switch (paypalState()) {
+                  @case ('loading') {
+                    <p class="checkout__status" role="status">{{ 'public.checkout.paypal_loading' | transloco }}</p>
+                  }
+                  @case ('unavailable') {
+                    <p class="checkout__status checkout__status--error" role="alert">
+                      {{ 'public.checkout.paypal_not_configured' | transloco }}
+                    </p>
+                  }
+                  @case ('error') {
+                    <p class="checkout__status checkout__status--error" role="alert">
+                      {{ 'public.checkout.paypal_unavailable' | transloco }}
+                    </p>
+                  }
+                }
+                <div #paypalHost class="checkout__paypal-host"></div>
+                <p class="checkout__secure">
+                  <mat-icon>lock</mat-icon>
+                  {{ 'public.checkout.secure_note' | transloco }}
+                </p>
+              </div>
+            } @else {
+              <div class="checkout__contact">
+                <p class="checkout__contact-text">{{ 'public.checkout.contact_explainer' | transloco }}</p>
+                <mat-form-field>
+                  <mat-label>{{ 'public.checkout.contact_channel' | transloco }}</mat-label>
+                  <mat-select [formControl]="contactChannel">
+                    @for (channel of channels; track channel) {
+                      <mat-option [value]="channel">{{ 'public.checkout.channel.' + channel | transloco }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                <button type="button" mat-flat-button class="checkout__place" [disabled]="!canPay()" (click)="submitContactOrder()">
+                  {{ 'public.checkout.place_order' | transloco }}
+                </button>
+              </div>
+            }
+          </div>
+        </section>
+      </form>
+
+      <aside class="panel checkout__summary">
+        <h2 class="panel__header">{{ 'public.checkout.summary' | transloco }}</h2>
+        <div class="panel__body">
+          <ul class="checkout__items">
+            @for (row of rows(); track row.line.variantId) {
+              <li class="checkout__item">
+                <img class="checkout__item-image" [src]="row.line.image" [alt]="row.line.name" />
+                <div class="checkout__item-details">
+                  <p class="checkout__item-name">{{ row.line.name }}</p>
+                  <p class="checkout__item-meta">{{ row.line.quantity }} × {{ row.line.unitPrice | localizedCurrency: lang() }}</p>
+                </div>
+                <span class="checkout__item-total">{{ row.total | localizedCurrency: lang() }}</span>
+                <button type="button" mat-icon-button class="checkout__item-remove" [attr.aria-label]="'common.remove' | transloco" (click)="removeLine(row.line.variantId)">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </li>
+            }
+          </ul>
+
+          @if (summary(); as quoted) {
+            <dl class="checkout__totals">
+              <dt class="checkout__totals-label">{{ 'public.cart.subtotal' | transloco }}</dt>
+              <dd class="checkout__totals-value">{{ quoted.itemTotal | localizedCurrency: lang() }}</dd>
+              <dt class="checkout__totals-label">{{ 'public.checkout.shipping' | transloco }}</dt>
+              <dd class="checkout__totals-value">
+                {{ isFreeShipping() ? ('public.checkout.shipping_free' | transloco) : (quoted.shippingCost | localizedCurrency: lang()) }}
+              </dd>
+              <dt class="checkout__totals-label checkout__totals-label--final">{{ 'backoffice.orders.total' | transloco }}</dt>
+              <dd class="checkout__totals-value checkout__totals-value--final">{{ quoted.total | localizedCurrency: lang() }}</dd>
+            </dl>
+
+            @if (!isFreeShipping()) {
+              <p class="checkout__hint">
+                {{ 'public.checkout.free_shipping_hint' | transloco: { amount: (freeShippingRemaining() | localizedCurrency: lang()) } }}
+              </p>
+            }
+          } @else if (quoteErrorKey(); as errorKey) {
+            <p class="checkout__status checkout__status--error" role="alert">{{ errorKey | transloco }}</p>
+          } @else {
+            <p class="checkout__status" role="status">{{ 'public.checkout.quote_pending' | transloco }}</p>
+          }
+          <p class="checkout__hint">{{ 'public.checkout.taxes_included' | transloco }}</p>
+        </div>
+      </aside>
+    </div>
+  }
+</section>

@@ -1,0 +1,76 @@
+<section class="page">
+  <cs-loading-overlay [visible]="isLoading() || savingKey() !== null" />
+
+  <header class="page__header page__header--sticky">
+    <h1 class="page__title">{{ 'backoffice.content.title' | transloco }}</h1>
+    <span class="page__spacer"></span>
+    <a mat-stroked-button href="/" target="_blank" rel="noopener">
+      <mat-icon>open_in_new</mat-icon>
+      {{ 'backoffice.content.view_home' | transloco }}
+    </a>
+  </header>
+
+  <p class="content-manager__intro">{{ 'backoffice.content.intro' | transloco }}</p>
+
+  <div class="content-manager__language">
+    <span class="content-manager__language-label">{{ 'backoffice.content.language' | transloco }}</span>
+    <mat-button-toggle-group
+      [value]="lang()"
+      [attr.aria-label]="'backoffice.content.language' | transloco"
+      (change)="lang.set($event.value)"
+    >
+      @for (code of languages; track code) {
+        <mat-button-toggle [value]="code">{{ 'languages.' + code | transloco }}</mat-button-toggle>
+      }
+    </mat-button-toggle-group>
+  </div>
+
+  @for (section of sections; track section.id) {
+    <section class="panel">
+      <h2 class="panel__header">{{ 'backoffice.content.sections.' + section.id | transloco }}</h2>
+      <div class="panel__body content-manager__fields">
+        @for (key of section.keys; track key) {
+          <div class="content-manager__field">
+            <mat-form-field class="content-manager__input" subscriptSizing="dynamic">
+              <mat-label>{{ 'backoffice.content.fields.' + key.replaceAll('.', '_') | transloco }}</mat-label>
+              <textarea
+                matInput
+                rows="2"
+                [attr.maxlength]="maxLength"
+                [value]="valueOf(key)"
+                (input)="edit(key, $any($event.target).value)"
+              ></textarea>
+              <mat-hint align="end">{{ valueOf(key).length }} / {{ maxLength }}</mat-hint>
+            </mat-form-field>
+
+            <div class="content-manager__actions">
+              @if (isCustomized(key)) {
+                <span class="badge badge--warning">{{ 'backoffice.content.customized' | transloco }}</span>
+              }
+              <button
+                type="button"
+                mat-flat-button
+                [disabled]="!isDirty(key) || savingKey() !== null"
+                (click)="save(key)"
+              >
+                {{ 'common.save_changes' | transloco }}
+              </button>
+              @if (isCustomized(key)) {
+                <button type="button" mat-button [disabled]="savingKey() !== null" (click)="restore(key)">
+                  <mat-icon>restart_alt</mat-icon>
+                  {{ 'backoffice.content.restore' | transloco }}
+                </button>
+              }
+            </div>
+
+            @if (isCustomized(key)) {
+              <p class="content-manager__default">
+                <strong>{{ 'backoffice.content.default_text' | transloco }}:</strong> {{ defaultOf(key) }}
+              </p>
+            }
+          </div>
+        }
+      </div>
+    </section>
+  }
+</section>

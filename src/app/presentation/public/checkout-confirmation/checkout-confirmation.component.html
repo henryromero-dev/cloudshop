@@ -1,0 +1,63 @@
+<section class="confirmation">
+  @if (current(); as order) {
+    <div class="confirmation__card">
+      <mat-icon class="confirmation__icon">{{ isContactOrder() ? 'support_agent' : 'check_circle' }}</mat-icon>
+      <h1 class="confirmation__title">{{ 'public.confirmation.title' | transloco }}</h1>
+      <p class="confirmation__subtitle">
+        {{ (isContactOrder() ? 'public.confirmation.subtitle_contact' : 'public.confirmation.subtitle_paid') | transloco }}
+      </p>
+
+      <dl class="confirmation__details">
+        <dt class="confirmation__term">{{ 'public.confirmation.order_number' | transloco }}</dt>
+        <dd class="confirmation__value">{{ order.number }}</dd>
+
+        @if (order.payment; as payment) {
+          <dt class="confirmation__term">{{ 'public.confirmation.payment' | transloco }}</dt>
+          <dd class="confirmation__value">{{ 'backoffice.payment_method.' + payment.method | transloco }}</dd>
+          @if (payment.transactionId) {
+            <dt class="confirmation__term">{{ 'public.confirmation.transaction' | transloco }}</dt>
+            <dd class="confirmation__value">{{ payment.transactionId }}</dd>
+          }
+          @if (payment.contactChannel) {
+            <dt class="confirmation__term">{{ 'public.confirmation.contact_via' | transloco }}</dt>
+            <dd class="confirmation__value">{{ 'public.checkout.channel.' + payment.contactChannel | transloco }}</dd>
+          }
+        }
+
+        @if (order.shipping; as shipping) {
+          <dt class="confirmation__term">{{ 'public.confirmation.ship_to' | transloco }}</dt>
+          <dd class="confirmation__value">
+            {{ shipping.details.firstName }} {{ shipping.details.lastName }}, {{ shipping.details.address }},
+            {{ shipping.details.city }} {{ shipping.details.zip }}
+          </dd>
+        }
+
+        <dt class="confirmation__term">{{ 'backoffice.orders.total' | transloco }}</dt>
+        <dd class="confirmation__value confirmation__value--total">{{ order.total | localizedCurrency: lang() }}</dd>
+      </dl>
+
+      <ul class="confirmation__items">
+        @for (item of order.items; track $index) {
+          <li class="confirmation__item">
+            <img class="confirmation__image" [src]="item.image" [alt]="item.name" />
+            <span class="confirmation__name">{{ item.name }}</span>
+            <span>{{ item.quantity }} × {{ item.price | localizedCurrency: lang() }}</span>
+          </li>
+        }
+      </ul>
+
+      <div class="confirmation__actions">
+        <button type="button" mat-stroked-button (click)="downloadPdf()">
+          <mat-icon>picture_as_pdf</mat-icon>
+          {{ 'common.download_pdf' | transloco }}
+        </button>
+        <a mat-flat-button routerLink="/shop">{{ 'public.cart.continue' | transloco }}</a>
+      </div>
+    </div>
+  } @else if (!order.isLoading()) {
+    <div class="confirmation__card">
+      <p class="confirmation__subtitle">{{ 'public.confirmation.not_found' | transloco }}</p>
+      <a mat-flat-button routerLink="/shop">{{ 'public.cart.start_shopping' | transloco }}</a>
+    </div>
+  }
+</section>

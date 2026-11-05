@@ -1,0 +1,51 @@
+<header class="navbar">
+  <nav class="navbar__links" [attr.aria-label]="'public.navbar.main_navigation' | transloco">
+    <a class="navbar__link" routerLink="/" routerLinkActive="navbar__link--active" [routerLinkActiveOptions]="{ exact: true }">
+      {{ 'public.navbar.home' | transloco }}
+    </a>
+    <a class="navbar__link" routerLink="/shop" routerLinkActive="navbar__link--active">
+      {{ 'public.navbar.shop' | transloco }}
+    </a>
+  </nav>
+
+  <a class="navbar__brand" routerLink="/" aria-label="Baddies">
+    <cs-brand-logo size="md" />
+  </a>
+
+  <div class="navbar__actions">
+    <a mat-icon-button class="navbar__search" routerLink="/shop" [attr.aria-label]="'public.navbar.search' | transloco">
+      <mat-icon>search</mat-icon>
+    </a>
+    <cs-cart-menu />
+    @if (user(); as current) {
+      <button type="button" mat-button class="navbar__user" [matMenuTriggerFor]="userMenu">
+        <span class="navbar__avatar" aria-hidden="true">{{ initial() }}</span>
+        <span class="navbar__user-name">{{ current.displayName }}</span>
+        <mat-icon class="navbar__user-arrow" iconPositionEnd>arrow_drop_down</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu" xPosition="before">
+        <a mat-menu-item routerLink="/profile">
+          <mat-icon>person_outline</mat-icon>
+          <span>{{ 'public.navbar.profile' | transloco }}</span>
+        </a>
+        @if (isAdmin()) {
+          <a mat-menu-item routerLink="/backoffice/dashboard">
+            <mat-icon>dashboard</mat-icon>
+            <span>{{ 'public.navbar.backoffice' | transloco }}</span>
+          </a>
+        }
+        <button type="button" mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>{{ 'backoffice.menu.logout' | transloco }}</span>
+        </button>
+      </mat-menu>
+    } @else {
+      <a mat-button class="navbar__register" routerLink="/register">
+        {{ 'public.navbar.register' | transloco }}
+      </a>
+      <a mat-flat-button class="tone--dark" routerLink="/login">
+        {{ 'public.navbar.login' | transloco }}
+      </a>
+    }
+  </div>
+</header>

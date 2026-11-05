@@ -1,0 +1,12 @@
+<h2 mat-dialog-title class="confirm-dialog__title">{{ data.titleKey | transloco }}</h2>
+<mat-dialog-content class="confirm-dialog__message">
+  {{ data.messageKey | transloco }}
+</mat-dialog-content>
+<mat-dialog-actions class="confirm-dialog__actions">
+  <button type="button" mat-stroked-button [mat-dialog-close]="false">
+    {{ 'common.cancel' | transloco }}
+  </button>
+  <button type="button" mat-flat-button [mat-dialog-close]="true">
+    {{ 'common.confirm' | transloco }}
+  </button>
+</mat-dialog-actions>

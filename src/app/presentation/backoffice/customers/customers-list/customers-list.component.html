@@ -1,0 +1,54 @@
+<section class="page">
+  <cs-loading-overlay [visible]="isBusy()" />
+  <header class="page__header">
+    <h1 class="page__title">{{ 'backoffice.customers.list_title' | transloco }}</h1>
+    <span class="page__spacer"></span>
+    <a mat-flat-button routerLink="/backoffice/customer">
+      <mat-icon>add</mat-icon>
+      {{ 'backoffice.customers.add' | transloco }}
+    </a>
+  </header>
+
+  <div class="data-table__wrapper">
+    <table class="data-table__table">
+      <thead>
+        <tr>
+          <th class="data-table__head">{{ 'backoffice.customers.first_name' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.customers.last_name' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.customers.email' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.customers.phone' | transloco }}</th>
+          <th class="data-table__head">{{ 'common.actions' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (customer of rows(); track customer.id) {
+          <tr class="data-table__row" (dblclick)="edit(customer)">
+            <td [attr.data-label]="'backoffice.customers.first_name' | transloco" class="data-table__cell">{{ customer.firstName }}</td>
+            <td [attr.data-label]="'backoffice.customers.last_name' | transloco" class="data-table__cell">{{ customer.lastName }}</td>
+            <td [attr.data-label]="'backoffice.customers.email' | transloco" class="data-table__cell">{{ customer.email }}</td>
+            <td [attr.data-label]="'backoffice.customers.phone' | transloco" class="data-table__cell">{{ customer.phone }}</td>
+            <td class="data-table__cell data-table__cell--actions">
+              <button type="button" mat-icon-button class="tone--info" [attr.aria-label]="'common.edit' | transloco" (click)="edit(customer)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button type="button" mat-icon-button class="tone--danger" [attr.aria-label]="'common.delete' | transloco" (click)="remove(customer)">
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (rows().length === 0 && !customers.isLoading()) {
+      <p class="data-table__empty">{{ 'common.no_results' | transloco }}</p>
+    }
+  </div>
+
+  <cs-pagination
+    [total]="total()"
+    [page]="page()"
+    [pageSize]="pageSize()"
+    (pageChange)="page.set($event)"
+    (pageSizeChange)="changePageSize($event)"
+  />
+</section>
