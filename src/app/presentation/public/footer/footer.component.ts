@@ -1,13 +1,10 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { ContentStore } from '../../../application/state/content.store';
+import { visibleSocialLinks } from '../../../core/model/content.model';
 import { LanguageSwitcherComponent } from '../../shared/components/language-switcher/language-switcher.component';
 import { BrandLogoComponent } from '../../shared/components/brand-logo/brand-logo.component';
-
-interface SocialLink {
-  name: string;
-  url: string;
-}
 
 @Component({
   selector: 'cs-footer',
@@ -19,10 +16,8 @@ interface SocialLink {
 })
 export class FooterComponent {
   public readonly year = new Date().getFullYear();
-  public readonly socialLinks: SocialLink[] = [
-    { name: 'Instagram', url: 'https://instagram.com' },
-    { name: 'TikTok', url: 'https://tiktok.com' },
-    { name: 'Facebook', url: 'https://facebook.com' },
-    { name: 'Pinterest', url: 'https://pinterest.com' },
-  ];
+  private readonly content = inject(ContentStore);
+
+  /** Only the networks the store filled in from the back office. With none, the whole section is left out. */
+  public readonly socialLinks = computed(() => visibleSocialLinks(this.content.socialLinks()));
 }

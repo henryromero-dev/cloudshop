@@ -32,6 +32,17 @@ export interface CheckoutConfig {
   flatShippingCost: number;
   /** Public PayPal client id, or `null` when PayPal is not configured on the server. */
   paypalClientId: string | null;
+  /** Whether the server has Binance Pay credentials, i.e. whether to offer it. */
+  binanceEnabled: boolean;
+}
+
+export interface BinancePayment {
+  /** Identifies the payment when the customer comes back from Binance. */
+  reference: string;
+  /** Binance's page where the customer pays. */
+  checkoutUrl: string;
+  amount: number;
+  currency: string;
 }
 
 export interface PaypalPayment {
@@ -45,6 +56,8 @@ export interface ContactOrderCommand {
   shipping: ShippingDetails;
   contactChannel: ContactChannel;
 }
+
+export type BinancePaymentCommand = PaypalPaymentCommand;
 
 export interface PaypalPaymentCommand {
   items: CartItem[];

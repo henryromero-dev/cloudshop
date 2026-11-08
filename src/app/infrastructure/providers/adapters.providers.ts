@@ -14,6 +14,7 @@ import { ProductRepository } from '../../core/ports/product.repository';
 import { ProfileRepository } from '../../core/ports/profile.repository';
 import { ReferenceDataRepository } from '../../core/ports/reference-data.repository';
 import { SessionStoragePort } from '../../core/ports/token-storage.port';
+import { SettingsRepository } from '../../core/ports/settings.repository';
 import { API_BASE_URL } from '../http/api-base-url';
 import { HttpAuthRepository } from '../http/http-auth.repository';
 import { HttpContentRepository } from '../http/http-content.repository';
@@ -27,6 +28,7 @@ import { HttpOrderRepository } from '../http/http-order.repository';
 import { HttpProductRepository } from '../http/http-product.repository';
 import { HttpProfileRepository } from '../http/http-profile.repository';
 import { HttpReferenceDataRepository } from '../http/http-reference-data.repository';
+import { HttpSettingsRepository } from '../http/http-settings.repository';
 import { PaypalPaymentGateway } from '../payments/paypal.payment-gateway';
 import { LocalCartStorage } from '../storage/local-cart.storage';
 import { LocalSessionStorage } from '../storage/local-session.storage';
@@ -50,6 +52,7 @@ export function provideAdapters(apiUrl: string): Provider[] {
     { provide: PaymentGateway, useClass: PaypalPaymentGateway },
     { provide: CartRepository, useClass: HttpCartRepository },
     { provide: ContentRepository, useClass: HttpContentRepository },
+    { provide: SettingsRepository, useClass: HttpSettingsRepository },
     { provide: CartStoragePort, useClass: LocalCartStorage },
     { provide: SessionStoragePort, useClass: LocalSessionStorage },
   ];

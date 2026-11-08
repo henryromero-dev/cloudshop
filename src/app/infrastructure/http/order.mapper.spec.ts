@@ -35,7 +35,7 @@ describe('order mapper', () => {
   it('keeps shipping and payment when present', () => {
     const order = toOrder(
       dto({
-        shipping: { cost: 5.99, details: { email: 'a@b.co', firstName: 'A', lastName: 'B', phone: '1', address: 'x', city: 'y', zip: 'z', country: 'US' } },
+        shipping: { cost: 5.99, details: { email: 'a@b.co', firstName: 'A', lastName: 'B', phone: '1', address: 'x', city: 'y', state: 'Zulia', zip: 'z', country: 'VE' } },
         payment: { method: 'paypal', transactionId: 'TX', payerEmail: 'p@b.co', contactChannel: null },
       }),
     );

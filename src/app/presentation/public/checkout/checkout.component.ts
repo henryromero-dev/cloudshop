@@ -10,8 +10,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { DOCUMENT } from '@angular/common';
 import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatRadioModule } from '@angular/material/radio';
@@ -33,7 +35,7 @@ import { LoadingOverlayComponent } from '../../shared/components/loading-overlay
 import { LocalizedCurrencyPipe } from '../../shared/pipes/localized-currency.pipe';
 import { LanguageService } from '../../shared/services/language.service';
 import { NotificationService } from '../../shared/services/notification.service';
-import { createCustomerDetailsForm } from '../../shared/utils/customer-details.form';
+import { createCustomerDetailsForm, toDetailsFormValue } from '../../shared/utils/customer-details.form';
 import { safeResource } from '../../../application/safe-resource';
 
 type PaypalState = 'loading' | 'ready' | 'unavailable' | 'error';
@@ -46,6 +48,7 @@ type PaypalState = 'loading' | 'ready' | 'unavailable' | 'error';
     ReactiveFormsModule,
     RouterLink,
     MatButtonModule,
+    MatCheckboxModule,
     MatFormFieldModule,
     MatIconModule,
     MatRadioModule,
@@ -77,8 +80,13 @@ export class CheckoutComponent {
     nonNullable: true,
   });
 
+  private readonly document = inject(DOCUMENT);
+
   public readonly method = signal<PaymentMethod>(PaymentMethod.PayPal);
   public readonly isProcessing = signal(false);
+  /** The customer has to accept the terms before any payment starts, whichever way they pay. */
+  public readonly termsAccepted = signal(false);
+  public readonly termsMissing = signal(false);
   public readonly paypalState = signal<PaypalState>('loading');
   public readonly paypalHost = viewChild<ElementRef<HTMLElement>>('paypalHost');
 
@@ -140,7 +148,7 @@ export class CheckoutComponent {
     effect(() => {
       const profile = this.profile.value();
       if (profile && this.details.pristine) {
-        this.details.reset(profile);
+        this.details.reset(toDetailsFormValue(profile));
         this.isUsingProfile.set(Boolean(profile.firstName || profile.address));
       } else if (!this.user() && this.isUsingProfile()) {
         this.details.reset(EMPTY_PROFILE);
@@ -209,6 +217,25 @@ export class CheckoutComponent {
     });
   }
 
+  public readonly binanceEnabled = computed(() => this.config.value()?.binanceEnabled ?? false);
+
+  /**
+   * Sends the customer to Binance to pay. The bag is kept until the payment is confirmed
+   * (on the page Binance sends them back to), so cancelling there loses nothing.
+   */
+  public payWithBinance(): void {
+    if (this.isProcessing() || !this.validate()) {
+      return;
+    }
+    this.isProcessing.set(true);
+    this.checkout
+      .createBinancePayment({ items: this.items(), shipping: this.details.getRawValue() })
+      .subscribe({
+        next: (payment) => this.document.location.assign(payment.checkoutUrl),
+        error: () => this.isProcessing.set(false),
+      });
+  }
+
   public removeLine(variantId: string): void {
     this.cart.remove(variantId);
   }
@@ -231,12 +258,24 @@ export class CheckoutComponent {
       this.notifications.error(this.quoteErrorKey() ?? 'public.checkout.quote_pending');
       return false;
     }
-    if (this.details.valid) {
-      return true;
+    if (!this.details.valid) {
+      this.details.markAllAsTouched();
+      this.notifications.error('public.checkout.fill_details');
+      return false;
     }
-    this.details.markAllAsTouched();
-    this.notifications.error('public.checkout.fill_details');
-    return false;
+    if (!this.termsAccepted()) {
+      this.termsMissing.set(true);
+      this.notifications.error('public.terms.accept_required');
+      return false;
+    }
+    return true;
+  }
+
+  public acceptTerms(accepted: boolean): void {
+    this.termsAccepted.set(accepted);
+    if (accepted) {
+      this.termsMissing.set(false);
+    }
   }
 
   /**

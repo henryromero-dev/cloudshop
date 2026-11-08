@@ -1,0 +1,19 @@
+<article class="terms">
+  <header class="terms__header">
+    <h1 class="terms__title">{{ 'public.terms.title' | transloco }}</h1>
+    <p class="terms__updated">{{ 'public.terms.updated' | transloco }}</p>
+  </header>
+
+  <p class="terms__intro">{{ 'public.terms.intro' | transloco }}</p>
+
+  @for (id of sections; track id) {
+    <section class="terms__section">
+      <h2 class="terms__heading">{{ 'public.terms.sections.' + id + '.title' | transloco }}</h2>
+      <p class="terms__text">{{ 'public.terms.sections.' + id + '.body' | transloco }}</p>
+    </section>
+  }
+
+  <a mat-flat-button class="tone--dark terms__back" routerLink="/shop">
+    {{ 'public.checkout.back_to_shop' | transloco }}
+  </a>
+</article>

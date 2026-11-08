@@ -1,5 +1,7 @@
 import { Observable } from 'rxjs';
 import {
+  BinancePayment,
+  BinancePaymentCommand,
   CartItem,
   CheckoutConfig,
   ContactOrderCommand,
@@ -15,6 +17,9 @@ export abstract class CheckoutRepository {
   abstract placeContactOrder(command: ContactOrderCommand): Observable<Order>;
   abstract createPaypalPayment(command: PaypalPaymentCommand): Observable<PaypalPayment>;
   abstract capturePaypalPayment(providerOrderId: string): Observable<Order>;
+  abstract createBinancePayment(command: BinancePaymentCommand): Observable<BinancePayment>;
+  abstract confirmBinancePayment(reference: string): Observable<Order>;
   abstract getOrder(id: string): Observable<Order | null>;
+  abstract listMine(): Observable<Order[]>;
   abstract downloadOrderPdf(id: string): Observable<Blob>;
 }

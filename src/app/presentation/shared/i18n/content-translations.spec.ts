@@ -3,7 +3,7 @@ import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { Observable, firstValueFrom, of, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ContentStore } from '../../../application/state/content.store';
-import { ContentLanguage, ContentOverrides } from '../../../core/model/content.model';
+import { ContentLanguage, ContentOverrides, NO_SOCIAL_LINKS, SocialLinks } from '../../../core/model/content.model';
 import { ContentRepository } from '../../../core/ports/content.repository';
 import { ContentTranslations } from './content-translations';
 
@@ -20,6 +20,14 @@ class FakeContentRepository extends ContentRepository {
     else delete forLang[key];
     this.saved = { ...this.saved, [lang]: forLang };
     return of(this.saved);
+  }
+
+  public getSocialLinks(): Observable<SocialLinks> {
+    return of(NO_SOCIAL_LINKS);
+  }
+
+  public saveSocialLinks(links: SocialLinks): Observable<SocialLinks> {
+    return of(links);
   }
 }
 

@@ -28,7 +28,7 @@
           <dt class="confirmation__term">{{ 'public.confirmation.ship_to' | transloco }}</dt>
           <dd class="confirmation__value">
             {{ shipping.details.firstName }} {{ shipping.details.lastName }}, {{ shipping.details.address }},
-            {{ shipping.details.city }} {{ shipping.details.zip }}
+            {{ shipping.details.city }}{{ shipping.details.state ? ', ' + shipping.details.state : '' }} {{ shipping.details.zip }}
           </dd>
         }
 
@@ -51,7 +51,7 @@
           <mat-icon>picture_as_pdf</mat-icon>
           {{ 'common.download_pdf' | transloco }}
         </button>
-        <a mat-flat-button routerLink="/shop">{{ 'public.cart.continue' | transloco }}</a>
+        <a mat-flat-button class="tone--dark" routerLink="/shop">{{ 'public.cart.continue' | transloco }}</a>
       </div>
     </div>
   } @else if (!order.isLoading()) {

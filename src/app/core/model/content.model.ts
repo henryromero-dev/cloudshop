@@ -56,3 +56,34 @@ export const CONTENT_SECTIONS: readonly ContentSection[] = [
 ];
 
 export const EDITABLE_CONTENT_KEYS: readonly string[] = CONTENT_SECTIONS.flatMap((section) => section.keys);
+
+/** The social networks the footer can link to, in the order they are shown. Same list as the API's. */
+export const SOCIAL_NETWORKS = ['instagram', 'tiktok', 'facebook', 'pinterest'] as const;
+export type SocialNetwork = (typeof SOCIAL_NETWORKS)[number];
+
+/** Brand names are written the same in every language, so they are not translated. */
+export const SOCIAL_LABELS: Record<SocialNetwork, string> = {
+  instagram: 'Instagram',
+  tiktok: 'TikTok',
+  facebook: 'Facebook',
+  pinterest: 'Pinterest',
+};
+
+/** Profile address of the store on each network; `null` means "not set", and the footer then shows no link. */
+export type SocialLinks = Record<SocialNetwork, string | null>;
+
+export const NO_SOCIAL_LINKS: SocialLinks = { instagram: null, tiktok: null, facebook: null, pinterest: null };
+
+export interface SocialLink {
+  network: SocialNetwork;
+  name: string;
+  url: string;
+}
+
+/** The links the footer draws: only the networks that have an address, in the usual order. */
+export function visibleSocialLinks(links: SocialLinks): SocialLink[] {
+  return SOCIAL_NETWORKS.flatMap((network) => {
+    const url = links[network]?.trim();
+    return url ? [{ network, name: SOCIAL_LABELS[network], url }] : [];
+  });
+}

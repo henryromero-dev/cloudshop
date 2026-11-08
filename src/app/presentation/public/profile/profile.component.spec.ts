@@ -1,0 +1,98 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { TranslocoTestingModule } from '@jsverse/transloco';
+import { of } from 'rxjs';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { Profile } from '../../../core/model/profile.model';
+import { AuthRepository } from '../../../core/ports/auth.repository';
+import { ProfileRepository } from '../../../core/ports/profile.repository';
+import { SessionStoragePort } from '../../../core/ports/token-storage.port';
+import { NotificationService } from '../../shared/services/notification.service';
+import { ProfileComponent } from './profile.component';
+
+const session = { accessToken: 't', user: { id: 'u1', username: 'ana', displayName: 'Ana', email: 'ana@example.com', role: 'customer' as const } };
+
+const typed: Profile = {
+  email: 'ana@example.com',
+  firstName: 'Ana',
+  lastName: 'Lopez',
+  phone: '555 1234',
+  address: 'Av. Principal 1',
+  city: 'Caracas',
+  state: 'Distrito Capital',
+  zip: '1010',
+  country: 'VE',
+};
+
+describe('ProfileComponent', () => {
+  let save: ReturnType<typeof vi.fn>;
+  let success: ReturnType<typeof vi.fn>;
+
+  let stored: Profile;
+
+  const open = async () => {
+    const fixture = TestBed.createComponent(ProfileComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return fixture;
+  };
+
+  beforeEach(() => {
+    stored = { ...typed, firstName: '', phone: '' };
+    save = vi.fn((profile: Profile) => of(profile));
+    success = vi.fn();
+    TestBed.configureTestingModule({
+      imports: [TranslocoTestingModule.forRoot({ langs: { en: {} }, translocoConfig: { availableLangs: ['en'], defaultLang: 'en' } })],
+      providers: [
+        provideRouter([]),
+        { provide: AuthRepository, useValue: {} },
+        { provide: SessionStoragePort, useValue: { read: () => session, write: () => undefined, clear: () => undefined, onExternalChange: () => () => undefined } },
+        { provide: ProfileRepository, useValue: { get: () => of(stored), save } },
+        { provide: NotificationService, useValue: { success, error: vi.fn() } },
+      ],
+    });
+  });
+
+  it('saves what the customer typed when the save button is pressed', async () => {
+    const fixture = await open();
+    fixture.componentInstance.details.setValue(typed);
+
+    (fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    expect(save).toHaveBeenCalledWith(typed);
+    expect(success).toHaveBeenCalledWith('public.profile.saved');
+  });
+
+  it('needs a state before it can be saved', async () => {
+    const fixture = await open();
+    fixture.componentInstance.details.setValue({ ...typed, state: '' });
+
+    (fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it('shows and saves Venezuela even for details saved when other countries were allowed', async () => {
+    stored = { ...typed, country: 'US', state: '' };
+    const fixture = await open();
+    expect(fixture.componentInstance.details.controls.country.value).toBe('VE');
+
+    fixture.componentInstance.details.patchValue({ state: 'Zulia' });
+    (fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    expect(save).toHaveBeenCalledWith({ ...typed, state: 'Zulia', country: 'VE' });
+  });
+
+  it('does not call the API while the form is incomplete', async () => {
+    const fixture = await open();
+
+    (fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    expect(save).not.toHaveBeenCalled();
+  });
+});

@@ -1,0 +1,41 @@
+<section class="binance-return">
+  <div class="binance-return__card" aria-live="polite">
+    @switch (state()) {
+      @case ('checking') {
+        <mat-spinner diameter="40" />
+        <h1 class="binance-return__title">{{ 'public.binance.checking' | transloco }}</h1>
+      }
+      @case ('waiting') {
+        <mat-spinner diameter="40" />
+        <h1 class="binance-return__title">{{ 'public.binance.waiting_title' | transloco }}</h1>
+        <p class="binance-return__text">{{ 'public.binance.waiting_text' | transloco }}</p>
+      }
+      @case ('timeout') {
+        <mat-icon class="binance-return__icon">hourglass_empty</mat-icon>
+        <h1 class="binance-return__title">{{ 'public.binance.timeout_title' | transloco }}</h1>
+        <p class="binance-return__text">{{ 'public.binance.timeout_text' | transloco }}</p>
+        <div class="binance-return__actions">
+          <button type="button" mat-flat-button (click)="retry()">{{ 'public.binance.retry' | transloco }}</button>
+          <a mat-stroked-button routerLink="/checkout">{{ 'public.binance.back_to_checkout' | transloco }}</a>
+        </div>
+      }
+      @case ('failed') {
+        <mat-icon class="binance-return__icon binance-return__icon--error">error_outline</mat-icon>
+        <h1 class="binance-return__title">{{ 'public.binance.failed_title' | transloco }}</h1>
+        @if (errorKey(); as key) {
+          <p class="binance-return__text" role="alert">{{ key | transloco }}</p>
+        }
+        <div class="binance-return__actions">
+          <a mat-flat-button routerLink="/checkout">{{ 'public.binance.back_to_checkout' | transloco }}</a>
+        </div>
+      }
+      @case ('missing') {
+        <mat-icon class="binance-return__icon">help_outline</mat-icon>
+        <h1 class="binance-return__title">{{ 'public.binance.missing' | transloco }}</h1>
+        <div class="binance-return__actions">
+          <a mat-flat-button routerLink="/shop">{{ 'public.cart.start_shopping' | transloco }}</a>
+        </div>
+      }
+    }
+  </div>
+</section>

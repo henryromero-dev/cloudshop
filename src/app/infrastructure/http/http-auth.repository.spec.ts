@@ -42,6 +42,22 @@ describe('HttpAuthRepository', () => {
     expect(error).toBeInstanceOf(InvalidCredentialsError);
   });
 
+  it('sends the bot-check token with the registration, and omits it when there is none', () => {
+    repository.register({ username: 'ana', password: 'secret-pass-1', captchaToken: 'tok' }).subscribe();
+    expect(http.expectOne('http://api.test/auth/register').request.body.captchaToken).toBe('tok');
+
+    repository.register({ username: 'bob', password: 'secret-pass-1' }).subscribe();
+    expect(http.expectOne('http://api.test/auth/register').request.body.captchaToken).toBeUndefined();
+  });
+
+  it('reads whether the API asks for a bot check', () => {
+    let result: unknown;
+    repository.getConfig().subscribe((value) => (result = value));
+
+    http.expectOne('http://api.test/auth/config').flush({ captchaSiteKey: 'site' });
+    expect(result).toEqual({ captchaSiteKey: 'site' });
+  });
+
   it('omits blank optional fields when registering', () => {
     repository.register({ username: 'ana', password: 'secret-pass-1', email: '', displayName: '' }).subscribe();
 

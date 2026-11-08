@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Observable, firstValueFrom, of, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Credentials, RegisterCommand, Session, UserRole } from '../../core/model/auth.model';
+import { AuthConfig, Credentials, RegisterCommand, Session, UserRole } from '../../core/model/auth.model';
 import { CartItem } from '../../core/model/checkout';
 import { CartLine } from '../../core/model/sales.model';
 import { AuthRepository } from '../../core/ports/auth.repository';
@@ -31,6 +31,9 @@ class FakeAuthRepository extends AuthRepository {
   }
   public register(command: RegisterCommand): Observable<Session> {
     return of(sessionFor(command.username));
+  }
+  public getConfig(): Observable<AuthConfig> {
+    return of({ captchaSiteKey: null });
   }
 }
 

@@ -2,6 +2,8 @@ import { HttpContext } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import {
+  BinancePayment,
+  BinancePaymentCommand,
   CartItem,
   CheckoutConfig,
   ContactOrderCommand,
@@ -49,8 +51,25 @@ export class HttpCheckoutRepository extends CheckoutRepository {
       .pipe(map(toOrder));
   }
 
+  public createBinancePayment(command: BinancePaymentCommand): Observable<BinancePayment> {
+    return this.api.post<BinancePayment>('/checkout/binance/orders', command);
+  }
+
+  public confirmBinancePayment(reference: string): Observable<Order> {
+    // "Not paid yet" is expected while waiting, so it is handled by the page instead of raising a message each time.
+    return this.api
+      .post<OrderDto>(`/checkout/binance/orders/${encodeURIComponent(reference)}/confirm`, undefined, {
+        context: new HttpContext().set(SKIP_ERROR_NOTIFICATION, true),
+      })
+      .pipe(map(toOrder));
+  }
+
   public downloadOrderPdf(id: string): Observable<Blob> {
     return this.api.getBlob(`/checkout/orders/${id}/pdf`);
+  }
+
+  public listMine(): Observable<Order[]> {
+    return this.api.get<OrderDto[]>('/orders/mine').pipe(map((orders) => orders.map(toOrder)));
   }
 
   public getOrder(id: string): Observable<Order | null> {

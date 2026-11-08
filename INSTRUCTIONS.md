@@ -68,6 +68,7 @@ Naming: `name.component.ts`, `name.service.ts`, `name.store.ts`, `name.pipe.ts`,
 - Accounts are real (API). `/login` signs in with username or email; `/register` creates a customer account and signs it in. Both live in `presentation/auth/` and share `styles/auth-page.scss`. After signing in: admins go to `/backoffice/dashboard`, customers to the `returnUrl` (validated as an in-app path by `resolveReturnUrl`, so the login cannot be used as an open redirect) or `/`.
 - The session (`accessToken` + `user` with `role`) is kept by `SessionStoragePort` (localStorage `baddies.session`). `authInterceptor` adds `Authorization: Bearer ...` to API requests only. When the API answers 401 to an authenticated request, `errorInterceptor` logs out and redirects to `/login?returnUrl=...`.
 - Guards (`presentation/guards/auth.guard.ts`) only steer navigation; **the API is the real authority** (admin routes answer 403 to customers). `adminGuard` (back office), `accountGuard` (any signed-in user, e.g. `/profile`), `guestGuard` (login/register for anonymous visitors). Buying never requires an account.
+- **Sign-up bot check.** `/register` asks the API (`GET /auth/config`) whether to show a Cloudflare Turnstile challenge. If `captchaSiteKey` is `null` nothing is drawn; otherwise `cs-turnstile` (`shared/components/turnstile`, script lazy-loaded in the browser only) renders it and the submit button stays disabled until it is solved. The token goes in `RegisterCommand.captchaToken`. A token works once, so the page resets the widget after every failed attempt. The keys live in the API's env, never in the frontend.
 - The navbar shows a Material user menu when signed in (profile, back office for admins, log out) and a "Log in" button otherwise.
 - `/profile` reads and saves the customer's contact and shipping details through `ProfileRepository` (`GET/PUT /profile`). The checkout reads the same profile and autofills the form for signed-in users; guests fill it in manually. Fields are shared through `cs-customer-details-form` + `createCustomerDetailsForm`.
 
@@ -245,6 +246,12 @@ The app is rendered on the server (`@angular/ssr`, Express in `src/server.ts`) s
 
 ---
 
+## Binance Pay
+
+Offered at the checkout only when `CheckoutConfig.binanceEnabled` is true. `payWithBinance()` asks the API for a payment and sends the browser to Binance (`checkoutUrl`); the bag is kept. Binance returns to `/checkout/binance?ref=...` (`CheckoutBinanceComponent`, client-rendered), which asks the server to confirm every 3 seconds (10 times) and only then empties the bag and shows the confirmation. Landing there proves nothing: the server decides.
+
+---
+
 ## Site texts (content manager)
 
 The back office page *Content → Site texts* (`/backoffice/content`) lets the store change the free-shipping bar of the header and the words of the home page (including the animated word), per language, without touching the design.
@@ -324,3 +331,19 @@ npm test          # unit tests
 - [ ] User-visible strings use `| transloco`; keys added to `en`, `es`, `pt`, `fr`
 - [ ] Specs added or updated; `npm test` and `npm run build` pass
 - [ ] No `console.log`, no unused imports
+
+## Settings (store-wide parameters)
+
+The back office page *Settings → Notifications* (`/backoffice/settings`) edits the store-wide parameters through `SettingsRepository` (`GET/PUT /api/admin/settings`). Today there is one: `orderNotificationEmail` (where the owner is told about each purchase; blank = none). The API keeps them in the `site_settings` key/value table. To add a parameter: a key and a field in the API's `modules/settings/domain/settings.ts` and `SettingsService`, the same field in `core/model/settings.model.ts`, the form control in `SettingsComponent`, and its labels under `backoffice.settings` in the four language files.
+
+## Shipping address (Venezuela only)
+
+The store ships within Venezuela, so the address form (`cs-customer-details-form`, shared by the checkout and the profile) asks for a **state** (dropdown with the 24 federal entities, static list in `core/model/venezuela.model.ts`), a **city** (free text) and a postal code. The country is not asked: the form control always holds `STORE_COUNTRY` (`VE`), and `toDetailsFormValue` forces it when saved details fill the form (profiles from before may carry another country). The API validates the state against its own copy of the list (`common/domain/venezuela.ts`); keep both lists in sync. Records from before the field existed have `state: ''`, so screens print the state only when present.
+
+## Footer social links
+
+The footer's *Follow us* section is edited in the back office, at the bottom of *Content → Site texts* (`/backoffice/content`). The addresses do not depend on the language, so they are not in the per-language texts: they are stored by the API as store-wide parameters (`site_settings`, keys `social.<network>`) and read by `ContentStore` together with the texts (`GET /api/content/social`, public, in the app initializer). The footer (`visibleSocialLinks` in `core/model/content.model.ts`) draws only the networks that have an address, and leaves the whole section out when none does. The list of networks (`SOCIAL_NETWORKS`) must match the API's.
+
+## Terms and conditions
+
+`/terms` (`TermsComponent`) shows the terms of sale; the text is in the four language files under `public.terms` (one entry per clause in `sections`, drawn in the order of `SECTIONS` in the component). It is a generic template for a clothing store: the 7-day return window and the other business rules must be reviewed by the owner and a lawyer. It is linked from the footer, and **accepting it is required** to register (`acceptTerms` in the register form, not sent to the API) and to pay at the checkout (`CheckoutComponent.validate()`, so PayPal, Binance Pay and "contact to pay" are all blocked). The acceptance is only checked in the browser: the API neither requires nor records it.

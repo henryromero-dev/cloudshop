@@ -72,7 +72,9 @@
       "invalid_status_transition": "Ce changement de statut n’est pas autorisé pour cette commande.",
       "order_locked": "Les articles d’une commande ne peuvent être modifiés que tant qu’elle est en attente.",
       "stale_stock": "Le stock a changé pendant votre modification. Rechargez le produit et réessayez.",
-      "payment_failed": "Ce paiement n’a pas pu être finalisé. Veuillez nous contacter."
+      "payment_failed": "Ce paiement n’a pas pu être finalisé. Veuillez nous contacter.",
+      "captcha_failed": "Nous n'avons pas pu vérifier que vous êtes une personne. Réessayez.",
+      "captcha_unavailable": "La vérification anti-robots est indisponible. Réessayez dans un instant."
     },
     "file_too_large": "L'image est trop volumineuse. Choisissez-en une plus petite.",
     "not_found": "Cet élément n’existe plus."
@@ -101,6 +103,7 @@
       "cart": "Panier",
       "login": "Se connecter",
       "profile": "Mon profil",
+      "orders": "Mes commandes",
       "backoffice": "Back-office",
       "register": "S'inscrire"
     },
@@ -144,7 +147,7 @@
         "name-asc": "Nom : de A à Z",
         "name-desc": "Nom : de Z à A"
       },
-      "product_name": "Nom du produit",
+      "product_name": "Produit",
       "category": "Catégorie",
       "color": "Couleur",
       "size": "Taille",
@@ -208,7 +211,11 @@
       "guest_hint": "Vous avez un compte ? Connectez-vous pour préremplir vos informations.",
       "login": "Se connecter",
       "paypal_not_configured": "PayPal n'est pas disponible pour le moment. Choisissez \"Me contacter pour payer\".",
-      "quote_pending": "Calcul de votre total..."
+      "quote_pending": "Calcul de votre total...",
+      "method_binance": "Binance Pay",
+      "method_binance_hint": "Payez en crypto depuis votre application Binance. Le total est prélevé en USDT, à parité avec le dollar.",
+      "binance_explainer": "Vous serez redirigé vers Binance pour payer. Ensuite vous revenez ici et votre commande est confirmée automatiquement.",
+      "pay_with_binance": "Payer avec Binance"
     },
     "confirmation": {
       "title": "Merci !",
@@ -228,6 +235,99 @@
       "role": {
         "admin": "Administrateur",
         "customer": "Client"
+      }
+    },
+    "binance": {
+      "checking": "Vérification de votre paiement…",
+      "waiting_title": "En attente de Binance",
+      "waiting_text": "Nous n’avons pas encore reçu la confirmation. Cela peut prendre un moment ; ne fermez pas cette page et ne payez pas à nouveau.",
+      "timeout_title": "Nous ne voyons pas encore votre paiement",
+      "timeout_text": "Si vous avez déjà payé, ne payez pas une seconde fois : les confirmations peuvent prendre quelques minutes. Revérifiez dans un instant ou contactez-nous avec les détails du paiement.",
+      "retry": "Vérifier à nouveau",
+      "back_to_checkout": "Retour au paiement",
+      "failed_title": "Nous n’avons pas pu confirmer votre paiement",
+      "missing": "Nous n’avons pas trouvé ce paiement."
+    },
+    "orders": {
+      "title": "Mes commandes",
+      "subtitle": "Consultez l'historique et le statut de vos achats.",
+      "empty": "Vous n'avez pas encore de commande.",
+      "units": "{{count}} articles",
+      "back": "Retour à mes commandes",
+      "order_title": "Commande {{number}}",
+      "progress": "Progression de la commande",
+      "cancelled_note": "Cette commande a été annulée.",
+      "items": "Articles ({{count}})",
+      "subtotal": "Sous-total",
+      "discount": "Remise",
+      "tax": "Taxes",
+      "shipping": "Livraison",
+      "free_shipping": "Gratuite"
+    },
+    "terms": {
+      "title": "Conditions générales",
+      "updated": "Dernière mise à jour : novembre 2026",
+      "intro": "Ces conditions générales régissent l'utilisation de la boutique en ligne Baddies et les achats que vous y effectuez. Lisez-les attentivement avant d'acheter.",
+      "accept_prefix": "J'accepte les",
+      "link": "conditions générales",
+      "accept_required": "Vous devez accepter les conditions générales pour continuer.",
+      "sections": {
+        "acceptance": {
+          "title": "1. Acceptation des conditions",
+          "body": "En naviguant sur cette boutique, en créant un compte ou en passant une commande, vous acceptez ces conditions générales. Si vous n'êtes pas d'accord avec l'une d'elles, merci de ne pas utiliser le site. Pour acheter, vous devez être majeur ou avoir l'autorisation d'un adulte responsable."
+        },
+        "platform": {
+          "title": "2. Nature du portail",
+          "body": "Ce portail n'est qu'une interface d'échange : il vous permet de consulter les produits, de passer commande et de convenir du paiement et de la livraison avec la boutique. Ce n'est ni un établissement financier ni un prestataire de paiement, et il ne reçoit ni ne conserve de fonds. Les paiements s'effectuent via PayPal, Binance Pay ou directement avec la boutique, selon la méthode choisie, et sont régis par les conditions de chacun."
+        },
+        "products": {
+          "title": "3. Produits et informations",
+          "body": "Nous faisons de notre mieux pour présenter nos vêtements le plus fidèlement possible. Les couleurs peuvent varier légèrement selon l'écran de votre appareil et les mesures des tailles peuvent présenter de petites différences. Consultez la description et les tailles disponibles avant d'acheter. Tous les produits sont soumis à disponibilité."
+        },
+        "prices": {
+          "title": "4. Prix",
+          "body": "Les prix sont exprimés en dollars au taux BCV, c'est-à-dire en prenant pour référence le taux de change officiel de la Banque centrale du Venezuela (BCV). Le total de votre commande, avec les taxes applicables et les frais de livraison, est affiché avant de confirmer l'achat. Nous pouvons modifier les prix à tout moment, mais votre commande est facturée au prix affiché au moment de la confirmation."
+        },
+        "orders": {
+          "title": "5. Commandes",
+          "body": "Passer une commande constitue une offre d'achat. La commande est confirmée lorsque nous recevons votre paiement ou, si vous choisissez de convenir du paiement avec nous, lorsque nous nous mettons d'accord avec vous. Nous pouvons annuler une commande si le produit n'est plus disponible, en cas d'erreur de prix évidente ou si nous ne pouvons pas vérifier le paiement. Nous vous en informerons alors et vous rembourserons tout montant déjà payé."
+        },
+        "payment": {
+          "title": "6. Moyens de paiement",
+          "body": "Nous acceptons PayPal, Binance Pay et le paiement convenu avec la boutique par le canal de contact de votre choix. Les paiements PayPal et Binance Pay sont traités par ces services : nous ne conservons pas les données de votre carte ni de votre compte. Avec un paiement convenu, la commande reste en attente jusqu'à ce que nous nous accordions et recevions le paiement."
+        },
+        "shipping": {
+          "title": "7. Livraison",
+          "body": "Nous livrons au Venezuela. Vous devez indiquer une adresse complète et correcte, avec l'État, et un numéro de téléphone. Les délais de livraison sont indicatifs et peuvent varier selon la zone et le transporteur. Nous ne sommes pas responsables des retards dus à des informations de livraison incorrectes ou à des événements indépendants de notre volonté. La livraison peut être gratuite à partir d'un montant d'achat minimum, indiqué dans la boutique."
+        },
+        "returns": {
+          "title": "8. Échanges et retours",
+          "body": "Vous pouvez demander l'échange ou le retour d'un vêtement dans les 7 jours suivant sa réception, à condition qu'il soit non porté, non lavé, avec ses étiquettes et dans son emballage d'origine. Si le vêtement arrive avec un défaut de fabrication ou diffère de votre commande, nous prenons en charge l'échange ou le remboursement. Les frais de retour pour une taille ou une préférence sont à la charge du client. Pour en faire la demande, contactez-nous en indiquant votre numéro de commande."
+        },
+        "account": {
+          "title": "9. Votre compte",
+          "body": "Vous pouvez acheter sans créer de compte. Si vous en créez un, vous êtes responsable de la confidentialité de votre mot de passe et de toute activité effectuée avec celui-ci, et vous devez nous fournir des informations exactes et les tenir à jour. Nous pouvons suspendre les comptes utilisés de manière frauduleuse ou abusive."
+        },
+        "privacy": {
+          "title": "10. Données personnelles",
+          "body": "Nous utilisons vos données uniquement pour gérer votre compte et vos commandes, vous livrer les produits et vous contacter à leur sujet. Nous ne les partageons qu'avec les services nécessaires pour finaliser votre achat, comme les prestataires de paiement et les transporteurs. Nous ne vendons pas vos données à des tiers."
+        },
+        "intellectual": {
+          "title": "11. Propriété intellectuelle",
+          "body": "Les marques, logos, images, créations et textes de ce site appartiennent à Baddies ou sont utilisés avec autorisation. Vous ne pouvez pas les copier, les reproduire ni les utiliser à des fins commerciales sans notre autorisation écrite."
+        },
+        "liability": {
+          "title": "12. Limitation de responsabilité",
+          "body": "Nous faisons de notre mieux pour que le site reste disponible et sans erreur, mais nous ne garantissons pas son fonctionnement sans interruption. Dans la mesure permise par la loi, notre responsabilité envers vous pour une commande est limitée au montant que vous avez payé."
+        },
+        "changes": {
+          "title": "13. Modification des conditions",
+          "body": "Nous pouvons mettre à jour ces conditions à tout moment. La version en vigueur est celle publiée sur cette page ; elle s'applique aux commandes passées depuis sa publication."
+        },
+        "law": {
+          "title": "14. Loi applicable et contact",
+          "body": "Ces conditions sont régies par les lois de la République bolivarienne du Venezuela. Pour toute question à leur sujet ou sur votre commande, écrivez-nous via les canaux de contact indiqués dans la boutique."
+        }
       }
     }
   },
@@ -251,7 +351,8 @@
       "submitting": "Création du compte...",
       "have_account": "Vous avez déjà un compte ?",
       "username_taken": "Ce nom d'utilisateur est déjà pris.",
-      "email_taken": "Cet e-mail est déjà enregistré."
+      "email_taken": "Cet e-mail est déjà enregistré.",
+      "captcha_load_error": "La vérification anti-robots n'a pas pu être chargée. Désactivez votre bloqueur de contenu et réessayez."
     }
   },
   "backoffice": {
@@ -269,7 +370,9 @@
       "view_shop": "Voir la boutique",
       "logout": "Se déconnecter",
       "content": "Contenu",
-      "texts": "Textes du site"
+      "texts": "Textes du site",
+      "settings": "Paramètres",
+      "notifications": "Notifications"
     },
     "dashboard": {
       "title": "Tableau de bord",
@@ -427,7 +530,8 @@
     },
     "payment_method": {
       "paypal": "PayPal",
-      "contact": "Contact pour payer"
+      "contact": "Contact pour payer",
+      "binance": "Binance Pay"
     },
     "content": {
       "title": "Textes du site",
@@ -444,7 +548,8 @@
         "hero": "Accueil · bannière principale",
         "marquee": "Accueil · mot animé",
         "sections": "Accueil · titres des sections",
-        "collections": "Accueil · collections femme et homme"
+        "collections": "Accueil · collections femme et homme",
+        "social": "Suivez-nous (pied de page)"
       },
       "fields": {
         "public_announcement": "Message de la barre supérieure (livraison offerte)",
@@ -468,7 +573,17 @@
         "public_home_men_title": "Homme · titre",
         "public_home_men_description": "Homme · description",
         "public_home_see_collection": "Bouton des collections"
-      }
+      },
+      "social_hint": "Collez l'adresse complète de chaque profil, en commençant par https://. Un champ vide n'apparaît pas dans le pied de page. C'est la même pour toutes les langues.",
+      "social_invalid": "Saisissez une adresse complète commençant par http:// ou https://",
+      "social_saved": "Réseaux enregistrés."
+    },
+    "settings": {
+      "title": "Paramètres",
+      "notifications": "Notifications",
+      "order_email": "E-mail pour les alertes d'achat",
+      "order_email_hint": "Reçoit un avis à chaque achat. Vide : aucun avis.",
+      "saved": "Paramètres enregistrés."
     }
   },
   "details": {
@@ -480,7 +595,7 @@
     "phone": "Téléphone",
     "address": "Adresse",
     "city": "Ville",
-    "zip": "Code postal",
-    "country": "Pays"
+    "state": "État",
+    "zip": "Code postal"
   }
 }

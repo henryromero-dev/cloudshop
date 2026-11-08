@@ -72,7 +72,9 @@
       "invalid_status_transition": "That status change is not allowed for this order.",
       "order_locked": "The items of an order can only be edited while it is pending.",
       "stale_stock": "The stock changed while you were editing. Reload the product and try again.",
-      "payment_failed": "This payment could not be completed. Please contact us."
+      "payment_failed": "This payment could not be completed. Please contact us.",
+      "captcha_failed": "We couldn't verify that you're human. Please try again.",
+      "captcha_unavailable": "The bot check is unavailable right now. Please try again in a moment."
     },
     "file_too_large": "The picture is too large. Choose a smaller one.",
     "not_found": "That record no longer exists."
@@ -101,6 +103,7 @@
       "cart": "Shopping cart",
       "login": "Log in",
       "profile": "My profile",
+      "orders": "My orders",
       "backoffice": "Back office",
       "register": "Sign up"
     },
@@ -144,7 +147,7 @@
         "name-asc": "Name: A to Z",
         "name-desc": "Name: Z to A"
       },
-      "product_name": "Product name",
+      "product_name": "Product",
       "category": "Category",
       "color": "Color",
       "size": "Size",
@@ -208,7 +211,11 @@
       "guest_hint": "Have an account? Log in to autofill your details.",
       "login": "Log in",
       "paypal_not_configured": "PayPal is not available right now. Please choose \"Contact me to pay\".",
-      "quote_pending": "Calculating your total..."
+      "quote_pending": "Calculating your total...",
+      "method_binance": "Binance Pay",
+      "method_binance_hint": "Pay with crypto from your Binance app. The total is charged in USDT, one to one with the dollar.",
+      "binance_explainer": "You will be taken to Binance to pay. When you finish, you come back here and your order is confirmed automatically.",
+      "pay_with_binance": "Pay with Binance"
     },
     "confirmation": {
       "title": "Thank you!",
@@ -228,6 +235,99 @@
       "role": {
         "admin": "Administrator",
         "customer": "Customer"
+      }
+    },
+    "binance": {
+      "checking": "Checking your payment…",
+      "waiting_title": "Waiting for Binance",
+      "waiting_text": "We have not received the confirmation yet. This can take a few moments; do not close this page and do not pay again.",
+      "timeout_title": "We have not seen your payment yet",
+      "timeout_text": "If you already paid, do not pay again: confirmations can take a few minutes. Check again in a moment, or contact us with your payment details.",
+      "retry": "Check again",
+      "back_to_checkout": "Back to checkout",
+      "failed_title": "We could not confirm your payment",
+      "missing": "We could not find that payment."
+    },
+    "orders": {
+      "title": "My orders",
+      "subtitle": "Review your purchase history and order status.",
+      "empty": "You don't have any orders yet.",
+      "units": "{{count}} units",
+      "back": "Back to my orders",
+      "order_title": "Order {{number}}",
+      "progress": "Order progress",
+      "cancelled_note": "This order was cancelled.",
+      "items": "Items ({{count}})",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "tax": "Tax",
+      "shipping": "Shipping",
+      "free_shipping": "Free"
+    },
+    "terms": {
+      "title": "Terms and conditions",
+      "updated": "Last updated: November 2026",
+      "intro": "These terms and conditions govern the use of the Baddies online store and the purchases you make in it. Please read them carefully before buying.",
+      "accept_prefix": "I accept the",
+      "link": "terms and conditions",
+      "accept_required": "You must accept the terms and conditions to continue.",
+      "sections": {
+        "acceptance": {
+          "title": "1. Acceptance of the terms",
+          "body": "By browsing this store, creating an account or placing an order, you accept these terms and conditions. If you do not agree with any of them, please do not use the site. To buy you must be of legal age or have the permission of a responsible adult."
+        },
+        "platform": {
+          "title": "2. Nature of the portal",
+          "body": "This portal is only an interface for the exchange: it lets you view the products, place orders and arrange the payment and delivery with the store. It is not a financial institution or a payment processor, and it does not receive or hold funds. Payments are made through PayPal, Binance Pay or directly with the store, depending on the method you choose, and are governed by the terms of each."
+        },
+        "products": {
+          "title": "3. Products and information",
+          "body": "We do our best to show our garments as faithfully as possible. Colors may vary slightly depending on your device screen, and size measurements may differ slightly. Check the description and the available sizes before buying. All products are subject to availability."
+        },
+        "prices": {
+          "title": "4. Prices",
+          "body": "Prices are expressed in dollars at the BCV rate, that is, using the official exchange rate of the Central Bank of Venezuela (BCV) as the reference. The total of your order, with any applicable taxes and the shipping cost, is shown before you confirm the purchase. We may change prices at any time, but your order is charged the price you see when you confirm it."
+        },
+        "orders": {
+          "title": "5. Orders",
+          "body": "Placing an order is an offer to buy. The order is confirmed when we receive your payment or, if you choose to arrange the payment with us, when we agree on it with you. We may cancel an order if the product is no longer available, if there is an obvious pricing error or if we cannot verify the payment. In that case we will let you know and refund any amount you have already paid."
+        },
+        "payment": {
+          "title": "6. Payment methods",
+          "body": "We accept PayPal, Binance Pay and payment arranged with the store through the contact channel you choose. PayPal and Binance Pay payments are processed by those services: we do not store your card or account details. With an arranged payment, the order stays pending until we agree on the payment and receive it."
+        },
+        "shipping": {
+          "title": "7. Shipping",
+          "body": "We ship within Venezuela. You must give a complete and correct address, including the state, and a contact phone number. Delivery times are estimates and may vary by area and carrier. We are not responsible for delays caused by incorrect delivery details or by events beyond our control. Shipping may be free above a minimum purchase amount, which is shown in the store."
+        },
+        "returns": {
+          "title": "8. Exchanges and returns",
+          "body": "You may request an exchange or return of a garment within 7 days of receiving it, as long as it is unworn, unwashed, with its tags and in its original packaging. If the garment arrives with a manufacturing defect or is different from what you ordered, we take care of the exchange or refund. Return shipping costs for size or preference are paid by the customer. To request one, contact us with your order number."
+        },
+        "account": {
+          "title": "9. Your account",
+          "body": "You can buy without creating an account. If you create one, you are responsible for keeping your password confidential and for any activity carried out with it, and you must give us true details and keep them up to date. We may suspend accounts that are used fraudulently or abusively."
+        },
+        "privacy": {
+          "title": "10. Personal data",
+          "body": "We use your data only to manage your account and orders, deliver your products and contact you about them. We share it only with the services needed to complete your purchase, such as payment processors and carriers. We do not sell your data to third parties."
+        },
+        "intellectual": {
+          "title": "11. Intellectual property",
+          "body": "The trademarks, logos, images, designs and texts on this site belong to Baddies or are used with permission. You may not copy, reproduce or use them for commercial purposes without our written permission."
+        },
+        "liability": {
+          "title": "12. Limitation of liability",
+          "body": "We do our best to keep the site available and error-free, but we do not guarantee that it will work without interruption. To the extent the law allows, our liability to you for an order is limited to the amount you paid for it."
+        },
+        "changes": {
+          "title": "13. Changes to these terms",
+          "body": "We may update these terms at any time. The current version is the one published on this page, and it applies to orders placed since it was published."
+        },
+        "law": {
+          "title": "14. Governing law and contact",
+          "body": "These terms are governed by the laws of the Bolivarian Republic of Venezuela. If you have questions about them or about your order, write to us through the contact channels shown in the store."
+        }
       }
     }
   },
@@ -251,7 +351,8 @@
       "submitting": "Creating account...",
       "have_account": "Already have an account?",
       "username_taken": "That username is already taken.",
-      "email_taken": "That email is already registered."
+      "email_taken": "That email is already registered.",
+      "captcha_load_error": "The bot check could not be loaded. Disable your content blocker and try again."
     }
   },
   "backoffice": {
@@ -262,14 +363,16 @@
       "products": "Products",
       "categories": "Categories",
       "users": "Users",
-      "customers": "Customers",
-      "create_customer": "New customer",
+      "customers": "List",
+      "create_customer": "Create",
       "list": "List",
       "create": "Create",
       "view_shop": "View shop",
       "logout": "Log out",
       "content": "Content",
-      "texts": "Site texts"
+      "texts": "Site texts",
+      "settings": "Settings",
+      "notifications": "Notifications"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -427,7 +530,8 @@
     },
     "payment_method": {
       "paypal": "PayPal",
-      "contact": "Contact to pay"
+      "contact": "Contact to pay",
+      "binance": "Binance Pay"
     },
     "content": {
       "title": "Site texts",
@@ -444,7 +548,8 @@
         "hero": "Home · main banner",
         "marquee": "Home · animated word",
         "sections": "Home · section titles",
-        "collections": "Home · women and men collections"
+        "collections": "Home · women and men collections",
+        "social": "Follow us (footer)"
       },
       "fields": {
         "public_announcement": "Header message (free shipping)",
@@ -468,7 +573,17 @@
         "public_home_men_title": "Men · title",
         "public_home_men_description": "Men · description",
         "public_home_see_collection": "Collections button"
-      }
+      },
+      "social_hint": "Paste the full address of each profile, starting with https://. A blank one is not shown in the footer. It is the same for every language.",
+      "social_invalid": "Enter a full address starting with http:// or https://",
+      "social_saved": "Social links saved."
+    },
+    "settings": {
+      "title": "Settings",
+      "notifications": "Notifications",
+      "order_email": "Email for purchase alerts",
+      "order_email_hint": "Gets a notice for each purchase. Empty: no notices.",
+      "saved": "Settings saved."
     }
   },
   "details": {
@@ -480,7 +595,7 @@
     "phone": "Phone",
     "address": "Address",
     "city": "City",
-    "zip": "Postal code",
-    "country": "Country"
+    "state": "State",
+    "zip": "Postal code"
   }
 }

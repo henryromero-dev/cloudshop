@@ -1,0 +1,63 @@
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { safeResource } from '../../../application/safe-resource';
+import { SettingsRepository } from '../../../core/ports/settings.repository';
+import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
+import { NotificationService } from '../../shared/services/notification.service';
+
+/** Store-wide parameters. For now: the email that is told about every new purchase. */
+@Component({
+  selector: 'cs-settings',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, ReactiveFormsModule, TranslocoPipe, LoadingOverlayComponent],
+  templateUrl: './settings.component.html',
+})
+export class SettingsComponent {
+  private readonly repository = inject(SettingsRepository);
+  private readonly formBuilder = inject(FormBuilder);
+  private readonly notifications = inject(NotificationService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  public readonly form = this.formBuilder.nonNullable.group({
+    orderNotificationEmail: ['', [Validators.email, Validators.maxLength(254)]],
+  });
+  public readonly isSaving = signal(false);
+
+  public readonly settings = safeResource({ stream: () => this.repository.get() });
+  public readonly isBusy = computed(() => this.settings.isLoading() || this.isSaving());
+
+  constructor() {
+    effect(() => {
+      const loaded = this.settings.value();
+      if (loaded) {
+        this.form.reset({ orderNotificationEmail: loaded.orderNotificationEmail ?? '' });
+      }
+    });
+  }
+
+  public save(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    const email = this.form.controls.orderNotificationEmail.value.trim();
+    this.isSaving.set(true);
+    this.repository
+      .save({ orderNotificationEmail: email || null })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.isSaving.set(false);
+          this.notifications.success('backoffice.settings.saved');
+          this.settings.reload();
+        },
+        error: () => this.isSaving.set(false),
+      });
+  }
+}

@@ -1,0 +1,20 @@
+<form class="page" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <cs-loading-overlay [visible]="isBusy()" />
+  <header class="page__header page__header--sticky">
+    <h1 class="page__title">{{ 'backoffice.settings.title' | transloco }}</h1>
+    <span class="page__spacer"></span>
+    <button type="submit" mat-flat-button>{{ 'common.save_changes' | transloco }}</button>
+  </header>
+
+  <section class="panel">
+    <h2 class="panel__header">{{ 'backoffice.settings.notifications' | transloco }}</h2>
+    <div class="panel__body form-grid">
+      <mat-form-field>
+        <mat-label>{{ 'backoffice.settings.order_email' | transloco }}</mat-label>
+        <input matInput type="email" autocomplete="off" formControlName="orderNotificationEmail" />
+        <mat-hint>{{ 'backoffice.settings.order_email_hint' | transloco }}</mat-hint>
+        <mat-error>{{ 'validation.email' | transloco }}</mat-error>
+      </mat-form-field>
+    </div>
+  </section>
+</form>

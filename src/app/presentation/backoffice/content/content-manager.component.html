@@ -1,5 +1,5 @@
 <section class="page">
-  <cs-loading-overlay [visible]="isLoading() || savingKey() !== null" />
+  <cs-loading-overlay [visible]="isLoading() || savingKey() !== null || isSavingSocial()" />
 
   <header class="page__header page__header--sticky">
     <h1 class="page__title">{{ 'backoffice.content.title' | transloco }}</h1>
@@ -73,4 +73,25 @@
       </div>
     </section>
   }
+
+  <form class="panel" [formGroup]="socialForm" (ngSubmit)="saveSocial()" novalidate>
+    <h2 class="panel__header">{{ 'backoffice.content.sections.social' | transloco }}</h2>
+    <div class="panel__body">
+      <p class="content-manager__intro">{{ 'backoffice.content.social_hint' | transloco }}</p>
+      <div class="form-grid">
+        @for (network of networks; track network) {
+          <mat-form-field class="form-grid__wide">
+            <mat-label>{{ networkLabels[network] }}</mat-label>
+            <input matInput type="url" autocomplete="off" placeholder="https://" [formControlName]="network" />
+            <mat-error>{{ 'backoffice.content.social_invalid' | transloco }}</mat-error>
+          </mat-form-field>
+        }
+      </div>
+      <div class="content-manager__actions">
+        <button type="submit" mat-flat-button [disabled]="socialForm.pristine || isSavingSocial()">
+          {{ 'common.save_changes' | transloco }}
+        </button>
+      </div>
+    </div>
+  </form>
 </section>

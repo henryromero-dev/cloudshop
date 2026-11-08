@@ -3,6 +3,7 @@ import { Observable, of, throwError } from 'rxjs';
 import { firstValueFrom } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+  AuthConfig,
   Credentials,
   InvalidCredentialsError,
   RegisterCommand,
@@ -29,6 +30,10 @@ class FakeAuthRepository extends AuthRepository {
 
   public register(command: RegisterCommand): Observable<Session> {
     return of(sessionFor(UserRole.Customer, command.username));
+  }
+
+  public getConfig(): Observable<AuthConfig> {
+    return of({ captchaSiteKey: null });
   }
 }
 

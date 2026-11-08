@@ -14,8 +14,18 @@
     font-weight: $font-weight-semibold;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: $color-ink;
-    background: $color-accent;
+    color: $color-white;
+    /* Brand pink fading into deep fuchsia; the centered text sits on the middle, where white still reads well. */
+    background: linear-gradient(90deg, $color-primary 0%, $color-primary-dark 100%);
+
+    /* Same sparkle as the home marquee, flanking the message. Decorative, so it has no spoken text. */
+    &::before,
+    &::after {
+      margin: 0 $spacing-sm;
+      color: $color-accent;
+      content: '✦';
+      content: '✦' / '';
+    }
   }
 
   &__content {

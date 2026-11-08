@@ -42,8 +42,20 @@
     }
   }
 
-  &:hover &__popover,
-  &:focus-within &__popover {
+  &:hover &__popover {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+
+  /*
+   * Keyboard users reach the popover by tabbing, so focus shows it. It must be `:focus-visible` and not
+   * `:focus-within`: after the drawer closes, Material gives the focus back to the button that opened it, and with a
+   * mouse that is a plain focus that would keep the popover stuck open. Kept apart from the hover rule so an old
+   * browser without `:has()` still gets the hover behaviour.
+   */
+  &:has(:focus-visible) &__popover {
     visibility: visible;
     opacity: 1;
     transform: translateY(0);

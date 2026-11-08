@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -12,6 +13,9 @@ import {
   CONTENT_SECTIONS,
   ContentLanguage,
   MAX_CONTENT_LENGTH,
+  SOCIAL_LABELS,
+  SOCIAL_NETWORKS,
+  SocialLinks,
 } from '../../../core/model/content.model';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
 import { ContentTranslations } from '../../shared/i18n/content-translations';
@@ -26,6 +30,7 @@ import { NotificationService } from '../../shared/services/notification.service'
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
+    ReactiveFormsModule,
     MatButtonModule,
     MatButtonToggleModule,
     MatFormFieldModule,
@@ -42,10 +47,22 @@ export class ContentManagerComponent {
   private readonly translations = inject(ContentTranslations);
   private readonly transloco = inject(TranslocoService);
   private readonly notifications = inject(NotificationService);
+  private readonly formBuilder = inject(FormBuilder);
 
   public readonly languages = CONTENT_LANGUAGES;
   public readonly sections = CONTENT_SECTIONS;
   public readonly maxLength = MAX_CONTENT_LENGTH;
+
+  public readonly networks = SOCIAL_NETWORKS;
+  public readonly networkLabels = SOCIAL_LABELS;
+  /** One address per network. Blank leaves the network out of the footer; it is the same for every language. */
+  public readonly socialForm = this.formBuilder.nonNullable.group({
+    instagram: this.socialControl(),
+    tiktok: this.socialControl(),
+    facebook: this.socialControl(),
+    pinterest: this.socialControl(),
+  });
+  public readonly isSavingSocial = signal(false);
 
   public readonly lang = signal<ContentLanguage>(this.initialLanguage());
   public readonly savingKey = signal<string | null>(null);
@@ -58,6 +75,35 @@ export class ContentManagerComponent {
     stream: ({ params }) => this.transloco.load(params),
   });
   public readonly isLoading = computed(() => this.loaded.isLoading());
+
+  constructor() {
+    effect(() => {
+      const links = this.store.socialLinks();
+      this.socialForm.reset({
+        instagram: links.instagram ?? '',
+        tiktok: links.tiktok ?? '',
+        facebook: links.facebook ?? '',
+        pinterest: links.pinterest ?? '',
+      });
+    });
+  }
+
+  public saveSocial(): void {
+    if (this.socialForm.invalid) {
+      this.socialForm.markAllAsTouched();
+      return;
+    }
+    const raw = this.socialForm.getRawValue();
+    const links = Object.fromEntries(SOCIAL_NETWORKS.map((network) => [network, raw[network].trim() || null])) as SocialLinks;
+    this.isSavingSocial.set(true);
+    this.store.saveSocialLinks(links).subscribe({
+      next: () => {
+        this.isSavingSocial.set(false);
+        this.notifications.success('backoffice.content.social_saved');
+      },
+      error: () => this.isSavingSocial.set(false),
+    });
+  }
 
   public valueOf(key: string): string {
     const draft = this.drafts()[this.slot(key)];
@@ -103,6 +149,11 @@ export class ContentManagerComponent {
       },
       error: () => this.savingKey.set(null),
     });
+  }
+
+  /** Empty, or a full web address: the API refuses anything else. */
+  private socialControl() {
+    return this.formBuilder.nonNullable.control('', [Validators.maxLength(300), Validators.pattern(/^$|^https?:\/\/\S+\.\S+$/i)]);
   }
 
   private customText(key: string): string | undefined {

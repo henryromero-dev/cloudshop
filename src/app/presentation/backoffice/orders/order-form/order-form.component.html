@@ -251,7 +251,7 @@
           <address class="panel__body order-form__address">
             <strong>{{ shipping.details.firstName }} {{ shipping.details.lastName }}</strong>
             <span>{{ shipping.details.address }}</span>
-            <span>{{ shipping.details.zip }} {{ shipping.details.city }}</span>
+            <span>{{ shipping.details.city }}{{ shipping.details.state ? ', ' + shipping.details.state : '' }} {{ shipping.details.zip }}</span>
             <span>{{ shipping.details.country }}</span>
             <span class="order-form__address-contact">
               <mat-icon>mail_outline</mat-icon>{{ shipping.details.email }}

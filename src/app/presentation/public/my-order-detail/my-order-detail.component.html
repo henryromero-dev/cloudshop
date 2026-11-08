@@ -1,0 +1,128 @@
+<section class="detail">
+  <cs-loading-overlay [visible]="order.isLoading()" />
+
+  @if (current(); as order) {
+    <a class="detail__back" routerLink="/orders">
+      <mat-icon>arrow_back</mat-icon>
+      {{ 'public.orders.back' | transloco }}
+    </a>
+
+    <header class="detail__header">
+      <div>
+        <h1 class="detail__title">{{ 'public.orders.order_title' | transloco: { number: order.number } }}</h1>
+        <p class="detail__date">{{ order.createdAt | localizedDate: lang() }}</p>
+      </div>
+      <span [class]="badgeClass()">{{ 'backoffice.order_status.' + order.status | transloco }}</span>
+    </header>
+
+    @if (isCancelled()) {
+      <p class="progress progress--cancelled" role="status">
+        <mat-icon>block</mat-icon>
+        {{ 'public.orders.cancelled_note' | transloco }}
+      </p>
+    } @else {
+      <ol class="progress" [attr.aria-label]="'public.orders.progress' | transloco">
+        @for (step of steps; track step; let index = $index) {
+          <li
+            class="progress__step"
+            [class.progress__step--done]="index < stepIndex()"
+            [class.progress__step--current]="index === stepIndex()"
+            [attr.aria-current]="index === stepIndex() ? 'step' : null"
+          >
+            <span class="progress__dot">
+              @if (index < stepIndex()) {
+                <mat-icon>check</mat-icon>
+              } @else {
+                {{ index + 1 }}
+              }
+            </span>
+            <span class="progress__label">{{ 'backoffice.order_status.' + step | transloco }}</span>
+          </li>
+        }
+      </ol>
+    }
+
+    <div class="detail__card">
+      <h2 class="detail__heading">{{ 'public.orders.items' | transloco: { count: unitCount() } }}</h2>
+      <ul class="lines">
+        @for (item of order.items; track $index) {
+          <li class="lines__item">
+            <img class="lines__image" [src]="item.image" [alt]="item.name" />
+            <div class="lines__info">
+              <span class="lines__name">{{ item.name }}</span>
+              <span class="lines__meta">{{ item.sku }}</span>
+              <span class="lines__meta">{{ item.quantity }} × {{ item.price | localizedCurrency: lang() }}</span>
+            </div>
+            <strong class="lines__total">{{ item.total | localizedCurrency: lang() }}</strong>
+          </li>
+        }
+      </ul>
+
+      <dl class="totals">
+        <dt>{{ 'public.orders.subtotal' | transloco }}</dt>
+        <dd>{{ order.subtotal | localizedCurrency: lang() }}</dd>
+        @if (order.discount > 0) {
+          <dt>{{ 'public.orders.discount' | transloco }}</dt>
+          <dd>-{{ order.discount | localizedCurrency: lang() }}</dd>
+        }
+        @if (order.tax > 0) {
+          <dt>{{ 'public.orders.tax' | transloco }}</dt>
+          <dd>{{ order.tax | localizedCurrency: lang() }}</dd>
+        }
+        @if (order.shipping; as shipping) {
+          <dt>{{ 'public.orders.shipping' | transloco }}</dt>
+          <dd>
+            @if (shipping.cost > 0) {
+              {{ shipping.cost | localizedCurrency: lang() }}
+            } @else {
+              {{ 'public.orders.free_shipping' | transloco }}
+            }
+          </dd>
+        }
+        <dt class="totals__grand">{{ 'backoffice.orders.total' | transloco }}</dt>
+        <dd class="totals__grand">{{ order.total | localizedCurrency: lang() }}</dd>
+      </dl>
+    </div>
+
+    <div class="detail__grid">
+      @if (order.shipping; as shipping) {
+        <div class="detail__card">
+          <h2 class="detail__heading">{{ 'public.confirmation.ship_to' | transloco }}</h2>
+          <address class="detail__address">
+            {{ shipping.details.firstName }} {{ shipping.details.lastName }}<br />
+            {{ shipping.details.address }}<br />
+            {{ shipping.details.city }}{{ shipping.details.state ? ', ' + shipping.details.state : '' }} {{ shipping.details.zip }}<br />
+            {{ shipping.details.phone }}
+          </address>
+        </div>
+      }
+      @if (order.payment; as payment) {
+        <div class="detail__card">
+          <h2 class="detail__heading">{{ 'public.confirmation.payment' | transloco }}</h2>
+          <p class="detail__value">{{ 'backoffice.payment_method.' + payment.method | transloco }}</p>
+          @if (payment.transactionId) {
+            <p class="detail__muted">{{ 'public.confirmation.transaction' | transloco }}: {{ payment.transactionId }}</p>
+          }
+          @if (payment.contactChannel) {
+            <p class="detail__muted">
+              {{ 'public.confirmation.contact_via' | transloco }}:
+              {{ 'public.checkout.channel.' + payment.contactChannel | transloco }}
+            </p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="detail__actions">
+      <button type="button" mat-stroked-button (click)="downloadPdf()">
+        <mat-icon>picture_as_pdf</mat-icon>
+        {{ 'common.download_pdf' | transloco }}
+      </button>
+    </div>
+  } @else if (!order.isLoading()) {
+    <div class="detail__missing">
+      <p>{{ 'public.confirmation.not_found' | transloco }}</p>
+      <a mat-flat-button routerLink="/orders">{{ 'public.orders.back' | transloco }}</a>
+    </div>
+  }
+</section>

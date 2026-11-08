@@ -52,11 +52,29 @@
                 <span class="checkout__method-title">{{ 'public.checkout.method_paypal' | transloco }}</span>
                 <span class="checkout__method-hint">{{ 'public.checkout.method_paypal_hint' | transloco }}</span>
               </mat-radio-button>
+              @if (binanceEnabled()) {
+                <mat-radio-button class="checkout__method" [value]="methods.Binance">
+                  <span class="checkout__method-title">{{ 'public.checkout.method_binance' | transloco }}</span>
+                  <span class="checkout__method-hint">{{ 'public.checkout.method_binance_hint' | transloco }}</span>
+                </mat-radio-button>
+              }
               <mat-radio-button class="checkout__method" [value]="methods.Contact">
                 <span class="checkout__method-title">{{ 'public.checkout.method_contact' | transloco }}</span>
                 <span class="checkout__method-hint">{{ 'public.checkout.method_contact_hint' | transloco }}</span>
               </mat-radio-button>
             </mat-radio-group>
+
+            <div class="checkout__terms">
+              <mat-checkbox [checked]="termsAccepted()" (change)="acceptTerms($event.checked)">
+                {{ 'public.terms.accept_prefix' | transloco }}
+                <a class="checkout__terms-link" routerLink="/terms" target="_blank" (click)="$event.stopPropagation()">{{
+                  'public.terms.link' | transloco
+                }}</a>
+              </mat-checkbox>
+              @if (termsMissing()) {
+                <p class="checkout__terms-error" role="alert">{{ 'public.terms.accept_required' | transloco }}</p>
+              }
+            </div>
 
             @if (method() === methods.PayPal) {
               <div class="checkout__paypal">
@@ -81,6 +99,13 @@
                   {{ 'public.checkout.secure_note' | transloco }}
                 </p>
               </div>
+            } @else if (method() === methods.Binance) {
+              <div class="checkout__contact">
+                <p class="checkout__contact-text">{{ 'public.checkout.binance_explainer' | transloco }}</p>
+                <button type="button" mat-flat-button class="checkout__place tone--dark" [disabled]="!canPay()" (click)="payWithBinance()">
+                  {{ 'public.checkout.pay_with_binance' | transloco }}
+                </button>
+              </div>
             } @else {
               <div class="checkout__contact">
                 <p class="checkout__contact-text">{{ 'public.checkout.contact_explainer' | transloco }}</p>
@@ -92,7 +117,7 @@
                     }
                   </mat-select>
                 </mat-form-field>
-                <button type="button" mat-flat-button class="checkout__place" [disabled]="!canPay()" (click)="submitContactOrder()">
+                <button type="button" mat-flat-button class="checkout__place tone--dark" [disabled]="!canPay()" (click)="submitContactOrder()">
                   {{ 'public.checkout.place_order' | transloco }}
                 </button>
               </div>

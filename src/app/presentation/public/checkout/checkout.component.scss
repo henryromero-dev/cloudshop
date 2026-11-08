@@ -232,3 +232,21 @@
 .checkout__item-remove {
   flex-shrink: 0;
 }
+
+.checkout__terms {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  margin: $spacing-md 0;
+}
+
+.checkout__terms-link {
+  color: $color-primary;
+  text-decoration: underline;
+}
+
+.checkout__terms-error {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-error;
+}

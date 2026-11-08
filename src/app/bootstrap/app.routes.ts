@@ -95,6 +95,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'settings',
+        loadComponent: () =>
+          import('../presentation/backoffice/settings/settings.component').then((m) => m.SettingsComponent),
+      },
+      {
         path: 'content',
         loadComponent: () =>
           import('../presentation/backoffice/content/content-manager.component').then(
@@ -144,11 +149,36 @@ export const routes: Routes = [
           import('../presentation/public/profile/profile.component').then((m) => m.ProfileComponent),
       },
       {
+        path: 'terms',
+        loadComponent: () => import('../presentation/public/terms/terms.component').then((m) => m.TermsComponent),
+      },
+      {
+        path: 'orders',
+        canActivate: [accountGuard],
+        loadComponent: () =>
+          import('../presentation/public/my-orders/my-orders.component').then((m) => m.MyOrdersComponent),
+      },
+      {
+        path: 'orders/:id',
+        canActivate: [accountGuard],
+        loadComponent: () =>
+          import('../presentation/public/my-order-detail/my-order-detail.component').then(
+            (m) => m.MyOrderDetailComponent,
+          ),
+      },
+      {
         path: 'checkout',
         pathMatch: 'full',
         loadComponent: () =>
           import('../presentation/public/checkout/checkout.component').then(
             (m) => m.CheckoutComponent,
+          ),
+      },
+      {
+        path: 'checkout/binance',
+        loadComponent: () =>
+          import('../presentation/public/checkout-binance/checkout-binance.component').then(
+            (m) => m.CheckoutBinanceComponent,
           ),
       },
       {

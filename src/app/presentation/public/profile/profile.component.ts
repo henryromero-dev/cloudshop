@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, injec
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { FormBuilder } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AuthStore } from '../../../application/state/auth.store';
@@ -10,7 +10,7 @@ import { ProfileRepository } from '../../../core/ports/profile.repository';
 import { CustomerDetailsFormComponent } from '../../shared/components/customer-details-form/customer-details-form.component';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
 import { NotificationService } from '../../shared/services/notification.service';
-import { createCustomerDetailsForm } from '../../shared/utils/customer-details.form';
+import { createCustomerDetailsForm, toDetailsFormValue } from '../../shared/utils/customer-details.form';
 import { safeResource } from '../../../application/safe-resource';
 
 @Component({
@@ -18,6 +18,7 @@ import { safeResource } from '../../../application/safe-resource';
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
+    ReactiveFormsModule,
     RouterLink,
     MatButtonModule,
     MatIconModule,
@@ -49,7 +50,7 @@ export class ProfileComponent {
     effect(() => {
       const loaded = this.profile.value();
       if (loaded) {
-        this.details.reset(loaded);
+        this.details.reset(toDetailsFormValue(loaded));
       }
     });
   }
@@ -70,7 +71,7 @@ export class ProfileComponent {
       .subscribe({
         next: (saved) => {
           this.isSaving.set(false);
-          this.details.reset(saved);
+          this.details.reset(toDetailsFormValue(saved));
           this.notifications.success('public.profile.saved');
         },
         error: () => this.isSaving.set(false),

@@ -8,7 +8,8 @@
   }
 
   &__hero {
-    background: linear-gradient(135deg, $color-bg-brand 0%, $color-bg 70%);
+    /* Very light pink, the brand's soft pink with a touch more tint in the corner for depth. */
+    background: linear-gradient(135deg, #fcdceb 0%, $color-primary-soft 70%);
     overflow: hidden;
   }
 

@@ -37,6 +37,7 @@ export interface OrderItem {
 
 export const PaymentMethod = {
   PayPal: 'paypal',
+  Binance: 'binance',
   Contact: 'contact',
 } as const;
 export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod];
@@ -55,6 +56,8 @@ export interface ShippingDetails {
   phone: string;
   address: string;
   city: string;
+  /** One of the states of Venezuela. Empty only on records from before the field existed. */
+  state: string;
   zip: string;
   country: string;
 }

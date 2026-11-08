@@ -41,11 +41,27 @@
       }
     </mat-form-field>
 
+    <div class="auth-page__terms">
+      <mat-checkbox formControlName="acceptTerms">
+        {{ 'public.terms.accept_prefix' | transloco }}
+        <a class="auth-page__link auth-page__link--inline" routerLink="/terms" target="_blank" (click)="$event.stopPropagation()">{{
+          'public.terms.link' | transloco
+        }}</a>
+      </mat-checkbox>
+      @if (form.controls.acceptTerms.touched && form.controls.acceptTerms.invalid) {
+        <p class="auth-page__error" role="alert">{{ 'public.terms.accept_required' | transloco }}</p>
+      }
+    </div>
+
+    @if (siteKey(); as key) {
+      <cs-turnstile [siteKey]="key" (tokenChange)="onCaptchaToken($event)" (loadFailed)="onCaptchaLoadFailed()" />
+    }
+
     @if (errorKey(); as key) {
       <p class="auth-page__error" role="alert">{{ key | transloco }}</p>
     }
 
-    <button type="submit" mat-flat-button class="auth-page__submit" [disabled]="isSubmitting()">
+    <button type="submit" mat-flat-button class="auth-page__submit" [disabled]="!canSubmit()">
       {{ (isSubmitting() ? 'auth.register.submitting' : 'auth.register.submit') | transloco }}
     </button>
 

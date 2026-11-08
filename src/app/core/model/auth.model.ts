@@ -34,6 +34,7 @@ export interface RegisterCommand {
   password: string;
   email?: string;
   displayName?: string;
+  captchaToken?: string;
 }
 
 export class RegistrationConflictError extends Error {
@@ -41,4 +42,10 @@ export class RegistrationConflictError extends Error {
     super(`${field}_taken`);
     this.name = 'RegistrationConflictError';
   }
+}
+
+/** What the sign-up page needs to know about the API. */
+export interface AuthConfig {
+  /** Public key of the bot check, or `null` when the API does not ask for one. */
+  captchaSiteKey: string | null;
 }

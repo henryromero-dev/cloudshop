@@ -74,6 +74,17 @@
     color: $color-text-light;
   }
 
+  &__terms {
+    @include flex-column($spacing-xs);
+    font-size: $font-size-sm;
+  }
+
+  /* The link that sits inside a sentence: no left margin like the one after "Already have an account?". */
+  &__link--inline {
+    margin-left: 0;
+    text-decoration: underline;
+  }
+
   &__link {
     margin-left: $spacing-xs;
     font-weight: $font-weight-semibold;
