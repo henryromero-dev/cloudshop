@@ -74,7 +74,8 @@
       "stale_stock": "Le stock a changé pendant votre modification. Rechargez le produit et réessayez.",
       "payment_failed": "Ce paiement n’a pas pu être finalisé. Veuillez nous contacter.",
       "captcha_failed": "Nous n'avons pas pu vérifier que vous êtes une personne. Réessayez.",
-      "captcha_unavailable": "La vérification anti-robots est indisponible. Réessayez dans un instant."
+      "captcha_unavailable": "La vérification anti-robots est indisponible. Réessayez dans un instant.",
+      "store_closed": "La boutique est en construction et ne prend pas de commandes pour le moment. Réessayez plus tard."
     },
     "file_too_large": "L'image est trop volumineuse. Choisissez-en une plus petite.",
     "not_found": "Cet élément n’existe plus."
@@ -134,7 +135,13 @@
       "add_to_cart": "Ajouter au panier",
       "out_of_stock": "Épuisé",
       "added_to_cart": "Produit ajouté au panier.",
-      "new": "Nouveau"
+      "new": "Nouveau",
+      "back_to_shop": "Retour à la boutique",
+      "in_stock": "Disponible",
+      "low_stock": "Plus que {{count}} !",
+      "sku": "Référence",
+      "categories": "Catégories",
+      "not_found": "Nous n'avons pas trouvé ce produit."
     },
     "shop": {
       "breadcrumb": "Accueil / Boutique",
@@ -329,6 +336,11 @@
           "body": "Ces conditions sont régies par les lois de la République bolivarienne du Venezuela. Pour toute question à leur sujet ou sur votre commande, écrivez-nous via les canaux de contact indiqués dans la boutique."
         }
       }
+    },
+    "maintenance": {
+      "title": "Site en construction",
+      "message": "Nous préparons du nouveau pour vous. Revenez très bientôt.",
+      "admin_notice": "Le mode site en construction est actif : les visiteurs ne voient qu'une page d'information. Vous voyez le site car vous êtes administrateur."
     }
   },
   "auth": {
@@ -576,7 +588,13 @@
       },
       "social_hint": "Collez l'adresse complète de chaque profil, en commençant par https://. Un champ vide n'apparaît pas dans le pied de page. C'est la même pour toutes les langues.",
       "social_invalid": "Saisissez une adresse complète commençant par http:// ou https://",
-      "social_saved": "Réseaux enregistrés."
+      "social_saved": "Réseaux enregistrés.",
+      "maintenance_title": "Site en construction",
+      "maintenance_active": "Actif",
+      "maintenance_label": "Activer le mode site en construction",
+      "maintenance_hint": "Tant qu'il est actif, les visiteurs ne voient qu'une page d'information et ne peuvent ni naviguer ni acheter. Les administrateurs voient toujours tout le site.",
+      "maintenance_saved_on": "Mode site en construction activé.",
+      "maintenance_saved_off": "Mode site en construction désactivé."
     },
     "settings": {
       "title": "Paramètres",

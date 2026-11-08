@@ -82,6 +82,10 @@ export class HttpProductRepository extends ProductRepository {
     return this.api.get<Product>(`/admin/products/${id}`).pipe(map(rememberStock), nullIfNotFound());
   }
 
+  public getPublishedById(id: string): Observable<Product | null> {
+    return this.api.get<Product>(`/products/${id}`).pipe(nullIfNotFound());
+  }
+
   public save(input: ProductInput): Observable<Product> {
     const body = toProductBody(input);
     return input.id

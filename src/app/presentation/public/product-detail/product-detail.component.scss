@@ -1,0 +1,229 @@
+@use 'styles/index' as *;
+
+.product-page {
+  position: relative;
+  max-width: $content-max-width;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: $spacing-xl $spacing-lg $spacing-3xl;
+
+  @include respond-below($breakpoint-md) {
+    padding: $spacing-lg $spacing-md $spacing-2xl;
+  }
+
+  &__back {
+    @include flex-row($spacing-xs);
+    width: fit-content;
+    margin-bottom: $spacing-lg;
+    color: $color-text-muted;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: $spacing-2xl;
+    align-items: start;
+
+    @include respond-below($breakpoint-md) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $spacing-lg;
+    }
+  }
+
+  &__media {
+    position: relative;
+    overflow: hidden;
+    background: $color-bg-brand;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  &__tag {
+    position: absolute;
+    top: $spacing-md;
+    left: $spacing-md;
+    padding: 4px $spacing-md;
+    font-family: $font-family-display;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.04em;
+    color: $color-ink;
+    background: $color-accent;
+    border-radius: $radius-pill;
+
+    &--new {
+      top: auto;
+      left: auto;
+      right: $spacing-md;
+      bottom: $spacing-md;
+      color: $color-white;
+      background: $color-ink;
+    }
+  }
+
+  &__info {
+    @include flex-column($spacing-md);
+  }
+
+  &__brand {
+    margin: 0;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $color-text-light;
+  }
+
+  &__name {
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-black;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: $color-ink;
+
+    @include respond-below($breakpoint-md) {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__price {
+    @include flex-row($spacing-sm);
+    margin: 0;
+  }
+
+  &__price-current {
+    font-family: $font-family-display;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-black;
+    color: $color-primary;
+  }
+
+  &__price-old {
+    font-size: $font-size-lg;
+    text-decoration: line-through;
+    color: $color-text-light;
+  }
+
+  &__description {
+    margin: 0;
+    line-height: 1.7;
+    color: $color-text-muted;
+    white-space: pre-line;
+  }
+
+  &__option {
+    @include flex-column($spacing-xs);
+  }
+
+  &__option-label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-light;
+
+    strong {
+      color: $color-ink;
+    }
+  }
+
+  &__colors {
+    @include flex-row($spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  &__color {
+    @include button-reset;
+    width: 32px;
+    height: 32px;
+    border: 1px solid $color-input-border;
+    border-radius: $radius-round;
+
+    &:hover,
+    &--selected {
+      outline: 2px solid $color-primary;
+      outline-offset: 3px;
+    }
+  }
+
+  &__sizes {
+    --mat-button-toggle-height: 40px;
+    --mat-button-toggle-shape: #{$radius-pill};
+    align-self: flex-start;
+  }
+
+  &__stock {
+    margin: 0;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-success;
+
+    &--low {
+      color: $color-primary-dark;
+    }
+
+    &--out {
+      color: $color-error;
+    }
+  }
+
+  &__add {
+    height: 52px;
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: $spacing-xs $spacing-lg;
+    margin: $spacing-sm 0 0;
+    padding-top: $spacing-md;
+    border-top: 1px solid $color-border;
+
+    dt {
+      color: $color-text-light;
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__categories {
+    @include flex-row($spacing-xs);
+    flex-wrap: wrap;
+  }
+
+  &__category {
+    padding: 2px $spacing-sm;
+    font-size: $font-size-sm;
+    color: $color-ink;
+    text-decoration: none;
+    background: $color-bg-brand;
+    border-radius: $radius-pill;
+
+    &:hover {
+      color: $color-white;
+      background: $color-primary;
+    }
+  }
+
+  &__missing {
+    @include flex-column($spacing-md);
+    align-items: center;
+    padding: $spacing-3xl $spacing-md;
+    color: $color-text-muted;
+  }
+}

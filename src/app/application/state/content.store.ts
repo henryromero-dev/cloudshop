@@ -10,22 +10,28 @@ export class ContentStore {
   private readonly state = signal<ContentOverrides>({});
 
   private readonly social = signal<SocialLinks>(NO_SOCIAL_LINKS);
+  private readonly maintenanceState = signal(false);
 
   public readonly overrides = this.state.asReadonly();
   public readonly socialLinks = this.social.asReadonly();
+  /** True while the storefront is "under construction": visitors see a notice instead of the shop. */
+  public readonly maintenance = this.maintenanceState.asReadonly();
 
   /**
    * Never fails: if the texts cannot be read the shop simply shows its default ones, and if the social links cannot be
-   * read the footer leaves them out. Each one is read on its own, so one failing does not lose the other.
+   * read the footer leaves them out. Each one is read on its own, so one failing does not lose the others.
    */
   public load(): Observable<void> {
     return forkJoin([
       this.repository.getOverrides().pipe(catchError(() => of(null))),
       this.repository.getSocialLinks().pipe(catchError(() => of(null))),
+      // If it cannot be read the shop stays open: a failed request must never lock customers out.
+      this.repository.getMaintenance().pipe(catchError(() => of(false))),
     ]).pipe(
-      tap(([overrides, links]) => {
+      tap(([overrides, links, maintenance]) => {
         this.state.set(overrides ?? {});
         this.social.set(links ?? NO_SOCIAL_LINKS);
+        this.maintenanceState.set(maintenance);
       }),
       map(() => undefined),
     );
@@ -43,6 +49,14 @@ export class ContentStore {
   public saveSocialLinks(links: SocialLinks): Observable<void> {
     return this.repository.saveSocialLinks(links).pipe(
       tap((saved) => this.social.set(saved)),
+      map(() => undefined),
+    );
+  }
+
+  /** Turns the "under construction" mode on or off. */
+  public saveMaintenance(enabled: boolean): Observable<void> {
+    return this.repository.saveMaintenance(enabled).pipe(
+      tap((saved) => this.maintenanceState.set(saved)),
       map(() => undefined),
     );
   }

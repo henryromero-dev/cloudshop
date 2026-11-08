@@ -74,7 +74,8 @@
       "stale_stock": "The stock changed while you were editing. Reload the product and try again.",
       "payment_failed": "This payment could not be completed. Please contact us.",
       "captcha_failed": "We couldn't verify that you're human. Please try again.",
-      "captcha_unavailable": "The bot check is unavailable right now. Please try again in a moment."
+      "captcha_unavailable": "The bot check is unavailable right now. Please try again in a moment.",
+      "store_closed": "The store is under construction and is not taking orders right now. Please try again later."
     },
     "file_too_large": "The picture is too large. Choose a smaller one.",
     "not_found": "That record no longer exists."
@@ -134,7 +135,13 @@
       "add_to_cart": "Add to cart",
       "out_of_stock": "Out of stock",
       "added_to_cart": "Product added to the cart.",
-      "new": "New"
+      "new": "New",
+      "back_to_shop": "Back to the shop",
+      "in_stock": "In stock",
+      "low_stock": "Only {{count}} left!",
+      "sku": "SKU",
+      "categories": "Categories",
+      "not_found": "We could not find that product."
     },
     "shop": {
       "breadcrumb": "Home / Shop",
@@ -329,6 +336,11 @@
           "body": "These terms are governed by the laws of the Bolivarian Republic of Venezuela. If you have questions about them or about your order, write to us through the contact channels shown in the store."
         }
       }
+    },
+    "maintenance": {
+      "title": "Under construction",
+      "message": "We're preparing something new for you. Come back soon.",
+      "admin_notice": "Under construction mode is on: visitors only see a notice page. You see the site because you are an admin."
     }
   },
   "auth": {
@@ -576,7 +588,13 @@
       },
       "social_hint": "Paste the full address of each profile, starting with https://. A blank one is not shown in the footer. It is the same for every language.",
       "social_invalid": "Enter a full address starting with http:// or https://",
-      "social_saved": "Social links saved."
+      "social_saved": "Social links saved.",
+      "maintenance_title": "Under construction",
+      "maintenance_active": "On",
+      "maintenance_label": "Turn on under construction mode",
+      "maintenance_hint": "While it is on, visitors only see a notice page and cannot browse or buy. Admins still see the whole site.",
+      "maintenance_saved_on": "Under construction mode turned on.",
+      "maintenance_saved_off": "Under construction mode turned off."
     },
     "settings": {
       "title": "Settings",

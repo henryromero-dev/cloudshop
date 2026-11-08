@@ -74,7 +74,8 @@
       "stale_stock": "O estoque mudou enquanto você editava. Recarregue o produto e tente de novo.",
       "payment_failed": "Não foi possível concluir este pagamento. Entre em contato conosco.",
       "captcha_failed": "Não conseguimos verificar que você é uma pessoa. Tente novamente.",
-      "captcha_unavailable": "A verificação anti-bots está indisponível agora. Tente novamente em instantes."
+      "captcha_unavailable": "A verificação anti-bots está indisponível agora. Tente novamente em instantes.",
+      "store_closed": "A loja está em construção e não está recebendo pedidos no momento. Tente novamente mais tarde."
     },
     "file_too_large": "A imagem é muito grande. Escolha uma menor.",
     "not_found": "Esse registro não existe mais."
@@ -134,7 +135,13 @@
       "add_to_cart": "Adicionar ao carrinho",
       "out_of_stock": "Esgotado",
       "added_to_cart": "Produto adicionado ao carrinho.",
-      "new": "Novo"
+      "new": "Novo",
+      "back_to_shop": "Voltar à loja",
+      "in_stock": "Disponível",
+      "low_stock": "Restam só {{count}}!",
+      "sku": "Referência",
+      "categories": "Categorias",
+      "not_found": "Não encontramos esse produto."
     },
     "shop": {
       "breadcrumb": "Início / Loja",
@@ -329,6 +336,11 @@
           "body": "Estes termos são regidos pelas leis da República Bolivariana da Venezuela. Se tiver dúvidas sobre eles ou sobre o seu pedido, escreva-nos pelos canais de contato mostrados na loja."
         }
       }
+    },
+    "maintenance": {
+      "title": "Site em construção",
+      "message": "Estamos preparando algo novo para você. Volte em breve.",
+      "admin_notice": "O modo site em construção está ativo: os visitantes veem só uma página de aviso. Você vê o site porque é administrador."
     }
   },
   "auth": {
@@ -576,7 +588,13 @@
       },
       "social_hint": "Cole o endereço completo de cada perfil, começando por https://. Um campo vazio não aparece no rodapé. É o mesmo para todos os idiomas.",
       "social_invalid": "Digite um endereço completo que comece com http:// ou https://",
-      "social_saved": "Redes salvas."
+      "social_saved": "Redes salvas.",
+      "maintenance_title": "Site em construção",
+      "maintenance_active": "Ativo",
+      "maintenance_label": "Ativar o modo site em construção",
+      "maintenance_hint": "Enquanto estiver ativo, os visitantes veem só uma página de aviso e não podem navegar nem comprar. Os administradores continuam vendo o site completo.",
+      "maintenance_saved_on": "Modo site em construção ativado.",
+      "maintenance_saved_off": "Modo site em construção desativado."
     },
     "settings": {
       "title": "Configurações",

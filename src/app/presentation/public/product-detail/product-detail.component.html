@@ -1,0 +1,118 @@
+<section class="product-page">
+  <cs-loading-overlay [visible]="resource.isLoading()" />
+
+  @if (product(); as item) {
+    <a class="product-page__back" routerLink="/shop">
+      <mat-icon>arrow_back</mat-icon>
+      {{ 'public.product.back_to_shop' | transloco }}
+    </a>
+
+    <div class="product-page__layout">
+      <div class="product-page__media">
+        <img class="product-page__image" [src]="image()" [alt]="item.name" />
+        @if (discount() > 0) {
+          <span class="product-page__tag">-{{ discount() }}%</span>
+        }
+        @if (item.isNew) {
+          <span class="product-page__tag product-page__tag--new">{{ 'public.product.new' | transloco }}</span>
+        }
+      </div>
+
+      <div class="product-page__info">
+        @if (item.brand) {
+          <p class="product-page__brand">{{ item.brand }}</p>
+        }
+        <h1 class="product-page__name">{{ item.name }}</h1>
+
+        <p class="product-page__price">
+          <span class="product-page__price-current">{{ price() | localizedCurrency: lang() }}</span>
+          @if (discount() > 0) {
+            <span class="product-page__price-old">{{ originalPrice() | localizedCurrency: lang() }}</span>
+          }
+        </p>
+
+        @if (item.description) {
+          <p class="product-page__description">{{ item.description }}</p>
+        }
+
+        @if (colorOptions().length) {
+          <div class="product-page__option">
+            <span class="product-page__option-label">
+              {{ 'public.shop.color' | transloco }}: <strong>{{ selectedColorName() }}</strong>
+            </span>
+            <div class="product-page__colors">
+              @for (color of colorOptions(); track color.id) {
+                <button
+                  type="button"
+                  class="product-page__color"
+                  [class.product-page__color--selected]="color.id === selectedColorId()"
+                  [style.background-color]="color.hex"
+                  [attr.aria-label]="color.name"
+                  [attr.aria-pressed]="color.id === selectedColorId()"
+                  (click)="selectedColorId.set(color.id)"
+                ></button>
+              }
+            </div>
+          </div>
+        }
+
+        @if (sizeOptions().length) {
+          <div class="product-page__option">
+            <span class="product-page__option-label">{{ 'public.shop.size' | transloco }}</span>
+            <mat-button-toggle-group
+              class="product-page__sizes"
+              hideSingleSelectionIndicator
+              [value]="selectedSizeId()"
+              [aria-label]="'public.shop.size' | transloco"
+              (change)="selectedSizeId.set($event.value)"
+            >
+              @for (size of sizeOptions(); track size.id) {
+                <mat-button-toggle [value]="size.id">{{ size.code }}</mat-button-toggle>
+              }
+            </mat-button-toggle-group>
+          </div>
+        }
+
+        <p
+          class="product-page__stock"
+          [class.product-page__stock--low]="isLowStock()"
+          [class.product-page__stock--out]="!inStock()"
+          role="status"
+        >
+          @if (!inStock()) {
+            {{ 'public.product.out_of_stock' | transloco }}
+          } @else if (isLowStock()) {
+            {{ 'public.product.low_stock' | transloco: { count: stock() } }}
+          } @else {
+            {{ 'public.product.in_stock' | transloco }}
+          }
+        </p>
+
+        <button type="button" mat-flat-button class="product-page__add tone--dark" [disabled]="!inStock()" (click)="addToCart()">
+          <mat-icon>add_shopping_cart</mat-icon>
+          {{ (inStock() ? 'public.product.add_to_cart' : 'public.product.out_of_stock') | transloco }}
+        </button>
+
+        <dl class="product-page__details">
+          @if (selectedVariant(); as current) {
+            <dt>{{ 'public.product.sku' | transloco }}</dt>
+            <dd>{{ current.sku }}</dd>
+          }
+          @if (categories().length) {
+            <dt>{{ 'public.product.categories' | transloco }}</dt>
+            <dd class="product-page__categories">
+              @for (category of categories(); track category.id) {
+                <a class="product-page__category" routerLink="/shop" [queryParams]="{ categoryId: category.id }">{{ category.name }}</a>
+              }
+            </dd>
+          }
+        </dl>
+      </div>
+    </div>
+  } @else if (!resource.isLoading()) {
+    <div class="product-page__missing">
+      <p>{{ 'public.product.not_found' | transloco }}</p>
+      <a mat-flat-button class="tone--dark" routerLink="/shop">{{ 'public.product.back_to_shop' | transloco }}</a>
+    </div>
+  }
+</section>

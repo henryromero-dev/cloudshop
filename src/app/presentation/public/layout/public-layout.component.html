@@ -1,4 +1,7 @@
 <div class="public-layout">
+  @if (showMaintenanceNotice()) {
+    <p class="public-layout__maintenance" role="status">{{ 'public.maintenance.admin_notice' | transloco }}</p>
+  }
   <p class="public-layout__announcement">{{ 'public.announcement' | transloco }}</p>
   <cs-navbar />
   <main class="public-layout__content">

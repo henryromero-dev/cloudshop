@@ -10,6 +10,7 @@ const INSTAGRAM: SocialLinks = { ...NO_SOCIAL_LINKS, instagram: 'https://instagr
 class FakeContentRepository extends ContentRepository {
   public texts: Observable<ContentOverrides> = of({ es: { 'public.announcement': 'Hola' } });
   public links: Observable<SocialLinks> = of(INSTAGRAM);
+  public maintenance: Observable<boolean> = of(false);
 
   public getOverrides() {
     return this.texts;
@@ -22,6 +23,12 @@ class FakeContentRepository extends ContentRepository {
   }
   public saveSocialLinks(links: SocialLinks) {
     return of(links);
+  }
+  public getMaintenance() {
+    return this.maintenance;
+  }
+  public saveMaintenance(enabled: boolean) {
+    return of(enabled);
   }
 }
 
@@ -58,6 +65,32 @@ describe('ContentStore', () => {
     await firstValueFrom(store.load());
     expect(store.overrides()).toEqual({});
     expect(store.socialLinks()).toEqual(INSTAGRAM);
+  });
+
+  it('knows whether the site is under construction, and starts open', async () => {
+    expect(store.maintenance()).toBe(false);
+
+    repository.maintenance = of(true);
+    await firstValueFrom(store.load());
+
+    expect(store.maintenance()).toBe(true);
+  });
+
+  it('keeps the site open when the mode cannot be read, so a failed request never locks customers out', async () => {
+    repository.maintenance = throwError(() => new Error('down'));
+
+    await firstValueFrom(store.load());
+
+    expect(store.maintenance()).toBe(false);
+    expect(store.overrides().es?.['public.announcement']).toBe('Hola');
+  });
+
+  it('shows the mode the admin just saved without reloading', async () => {
+    await firstValueFrom(store.saveMaintenance(true));
+    expect(store.maintenance()).toBe(true);
+
+    await firstValueFrom(store.saveMaintenance(false));
+    expect(store.maintenance()).toBe(false);
   });
 
   it('shows the links the admin just saved without reloading', async () => {

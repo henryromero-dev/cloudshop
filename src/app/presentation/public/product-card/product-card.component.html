@@ -10,7 +10,9 @@
   </div>
   <div class="product-card__body">
     <p class="product-card__brand">{{ product().brand }}</p>
-    <h3 class="product-card__name">{{ product().name }}</h3>
+    <h3 class="product-card__name">
+      <a class="product-card__link" [routerLink]="['/product', product().id]" [queryParams]="pageParams()">{{ product().name }}</a>
+    </h3>
     <p class="product-card__price">
       <span class="product-card__price-current">{{ price() | localizedCurrency: lang() }}</span>
       @if (discount() > 0) {

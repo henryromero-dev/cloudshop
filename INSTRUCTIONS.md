@@ -347,3 +347,20 @@ The footer's *Follow us* section is edited in the back office, at the bottom of 
 ## Terms and conditions
 
 `/terms` (`TermsComponent`) shows the terms of sale; the text is in the four language files under `public.terms` (one entry per clause in `sections`, drawn in the order of `SECTIONS` in the component). It is a generic template for a clothing store: the 7-day return window and the other business rules must be reviewed by the owner and a lawyer. It is linked from the footer, and **accepting it is required** to register (`acceptTerms` in the register form, not sent to the API) and to pay at the checkout (`CheckoutComponent.validate()`, so PayPal, Binance Pay and "contact to pay" are all blocked). The acceptance is only checked in the browser: the API neither requires nor records it.
+
+## Product page
+
+Clicking a product card (anywhere except its color, size and cart controls) opens `/product/:id` (`ProductDetailComponent`): picture of the selected variant, brand, name, price with discount, description, color and size pickers, availability, "add to cart", SKU and the categories (links to the shop filtered by one). It reads the **public** product through `ProductRepository.getPublishedById` (`GET /api/products/:id`: published products only, active variants only; a missing or unpublished one shows "not found"). It is drawn on the server like the shop.
+
+- The card makes the whole surface clickable with a link on the product name that stretches over the card (`::after` with `position: absolute; inset: 0`); the controls sit above it with a higher `z-index` and the wrappers around them let clicks through (`pointer-events: none`). It stays a real link: keyboard, middle click and "open in new tab" work.
+- The card opens the page on the variant it had selected: `/product/:id?variant=<variantId>` (bound to the `variant` input by `withComponentInputBinding`). An unknown variant falls back to the first one.
+- Color/size picking is one piece of logic shared by the card and the page: `createVariantSelection` in `presentation/shared/utils/variant-selection.ts`.
+
+## Under construction mode
+
+A checkbox at the top of *Content → Site texts* (`/backoffice/content`) closes the storefront for visitors. The flag lives in the API (`site_settings`, key `site.maintenance`; `GET /api/content/maintenance` public, `PUT /api/admin/content/maintenance` admin) and `ContentStore` reads it in the app initializer with the texts, so it is known before any route is activated (also on the server). A failed read leaves the site **open**.
+
+- `siteOpenGuard` (`presentation/guards/maintenance.guard.ts`) protects the public layout (home, shop, product, cart, checkout, profile, orders, terms) and `/register`. A visitor is redirected to `/maintenance?returnUrl=<page>`; an admin gets in. `/login` and `/backoffice` are never closed, so an admin can always sign in.
+- The session lives in the browser, so **the server cannot tell an admin from a visitor**. Angular SSR answers a guard redirect with a real `302` (it compares the requested url with the final one), so every first request of a visit is redirected to `/maintenance`; there `MaintenanceComponent` sends an admin on to `returnUrl` (in-app paths only) once the page is alive. Visitors and crawlers never receive the shop's HTML. The notice page is `noindex`.
+- While the mode is on, an admin sees a black strip above the shop reminding them (`showMaintenanceNotice`, drawn only in the browser like the navbar's user menu).
+- The API refuses to **start** a purchase while the mode is on (`503 store_closed`, translated as `errors.code.store_closed`), so a page loaded before the mode was turned on cannot buy either. Everything else keeps working (catalog, quote, reading an order, payments already underway, the back office); see the API guide for the details.

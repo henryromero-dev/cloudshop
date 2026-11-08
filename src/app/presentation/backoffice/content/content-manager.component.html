@@ -1,5 +1,5 @@
 <section class="page">
-  <cs-loading-overlay [visible]="isLoading() || savingKey() !== null || isSavingSocial()" />
+  <cs-loading-overlay [visible]="isLoading() || savingKey() !== null || isSavingSocial() || isSavingMaintenance()" />
 
   <header class="page__header page__header--sticky">
     <h1 class="page__title">{{ 'backoffice.content.title' | transloco }}</h1>
@@ -11,6 +11,24 @@
   </header>
 
   <p class="content-manager__intro">{{ 'backoffice.content.intro' | transloco }}</p>
+
+  <section class="panel">
+    <h2 class="panel__header">
+      {{ 'backoffice.content.maintenance_title' | transloco }}
+      @if (isMaintenanceOn()) {
+        <span class="badge badge--warning">{{ 'backoffice.content.maintenance_active' | transloco }}</span>
+      }
+    </h2>
+    <div class="panel__body">
+      <mat-checkbox [formControl]="maintenance">{{ 'backoffice.content.maintenance_label' | transloco }}</mat-checkbox>
+      <p class="content-manager__intro">{{ 'backoffice.content.maintenance_hint' | transloco }}</p>
+      <div class="content-manager__actions">
+        <button type="button" mat-flat-button [disabled]="maintenance.pristine || isSavingMaintenance()" (click)="saveMaintenance()">
+          {{ 'common.save_changes' | transloco }}
+        </button>
+      </div>
+    </div>
+  </section>
 
   <div class="content-manager__language">
     <span class="content-manager__language-label">{{ 'backoffice.content.language' | transloco }}</span>

@@ -9,6 +9,7 @@ export abstract class ProductRepository {
   abstract listNew(limit: number): Observable<Product[]>;
   abstract listAllVariants(query: string): Observable<ProductVariantOption[]>;
   abstract getById(id: string): Observable<Product | null>;
+  abstract getPublishedById(id: string): Observable<Product | null>;
   abstract save(input: ProductInput): Observable<Product>;
   abstract delete(id: string): Observable<void>;
 }

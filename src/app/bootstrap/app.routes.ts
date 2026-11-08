@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { accountGuard, adminGuard, guestGuard } from '../presentation/guards/auth.guard';
+import { maintenancePageGuard, siteOpenGuard } from '../presentation/guards/maintenance.guard';
 
 export const routes: Routes = [
   {
@@ -10,9 +11,15 @@ export const routes: Routes = [
   },
   {
     path: 'register',
-    canActivate: [guestGuard],
+    canActivate: [siteOpenGuard, guestGuard],
     loadComponent: () =>
       import('../presentation/auth/register/register.component').then((m) => m.RegisterComponent),
+  },
+  {
+    path: 'maintenance',
+    canActivate: [maintenancePageGuard],
+    loadComponent: () =>
+      import('../presentation/public/maintenance/maintenance.component').then((m) => m.MaintenanceComponent),
   },
   { path: 'backoffice/login', redirectTo: 'login' },
   {
@@ -131,6 +138,7 @@ export const routes: Routes = [
   },
   {
     path: '',
+    canActivate: [siteOpenGuard],
     loadComponent: () =>
       import('../presentation/public/layout/public-layout.component').then(
         (m) => m.PublicLayoutComponent,
@@ -147,6 +155,11 @@ export const routes: Routes = [
         canActivate: [accountGuard],
         loadComponent: () =>
           import('../presentation/public/profile/profile.component').then((m) => m.ProfileComponent),
+      },
+      {
+        path: 'product/:id',
+        loadComponent: () =>
+          import('../presentation/public/product-detail/product-detail.component').then((m) => m.ProductDetailComponent),
       },
       {
         path: 'terms',

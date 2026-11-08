@@ -123,6 +123,10 @@ describe('messageKeyFor', () => {
     expect(messageKeyFor(failure(413), translated([]), 'POST')).toBe('errors.file_too_large');
   });
 
+  it('explains that the store is closed, which the API answers with a 503 (not the generic server error)', () => {
+    expect(messageKeyFor(failure(503, 'store_closed'), translated(['errors.code.store_closed']), 'POST')).toBe('errors.code.store_closed');
+  });
+
   it('prefers the specific code and falls back when it has no translation', () => {
     expect(messageKeyFor(failure(409, 'duplicate_sku'), translated(['errors.code.duplicate_sku']))).toBe('errors.code.duplicate_sku');
     expect(messageKeyFor(failure(409, 'never_heard_of_it'), translated([]))).toBe('errors.unexpected');

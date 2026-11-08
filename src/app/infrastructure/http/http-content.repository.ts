@@ -1,6 +1,6 @@
 import { HttpContext } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { ContentLanguage, ContentOverrides, SocialLinks } from '../../core/model/content.model';
 import { ContentRepository } from '../../core/ports/content.repository';
 import { SKIP_ERROR_NOTIFICATION } from './api-base-url';
@@ -30,5 +30,16 @@ export class HttpContentRepository extends ContentRepository {
 
   public saveSocialLinks(links: SocialLinks): Observable<SocialLinks> {
     return this.api.put<SocialLinks>('/admin/content/social', links);
+  }
+
+  public getMaintenance(): Observable<boolean> {
+    // If it cannot be read the shop stays open: a visitor must never be locked out by a failed request.
+    return this.api
+      .get<{ enabled: boolean }>('/content/maintenance', { context: new HttpContext().set(SKIP_ERROR_NOTIFICATION, true) })
+      .pipe(map((status) => status.enabled));
+  }
+
+  public saveMaintenance(enabled: boolean): Observable<boolean> {
+    return this.api.put<{ enabled: boolean }>('/admin/content/maintenance', { enabled }).pipe(map((status) => status.enabled));
   }
 }

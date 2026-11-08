@@ -116,4 +116,24 @@ describe('HttpProductRepository', () => {
     http.expectOne('http://api.test/admin/products/missing').flush({ statusCode: 404 }, { status: 404, statusText: 'Not Found' });
     expect(result).toBeNull();
   });
+
+  describe('getPublishedById', () => {
+    it('reads the public product, not the back-office one', () => {
+      let result: unknown;
+      repository.getPublishedById('p-1').subscribe((value) => (result = value));
+
+      const request = http.expectOne('http://api.test/products/p-1');
+      expect(request.request.method).toBe('GET');
+      request.flush({ id: 'p-1', name: 'Tee' });
+      expect(result).toMatchObject({ id: 'p-1' });
+    });
+
+    it('answers null when the product does not exist or is not published', () => {
+      let result: unknown = 'unset';
+      repository.getPublishedById('p-2').subscribe((value) => (result = value));
+
+      http.expectOne('http://api.test/products/p-2').flush({ code: 'not_found' }, { status: 404, statusText: 'Not Found' });
+      expect(result).toBeNull();
+    });
+  });
 });

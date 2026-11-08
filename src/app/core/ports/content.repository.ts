@@ -10,4 +10,7 @@ export abstract class ContentRepository {
   abstract getSocialLinks(): Observable<SocialLinks>;
   /** Replaces all the links; a blank one removes that network from the footer. */
   abstract saveSocialLinks(links: SocialLinks): Observable<SocialLinks>;
+  /** Whether the storefront is "under construction" for visitors. */
+  abstract getMaintenance(): Observable<boolean>;
+  abstract saveMaintenance(enabled: boolean): Observable<boolean>;
 }

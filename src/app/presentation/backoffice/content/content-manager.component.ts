@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } 
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -33,6 +34,7 @@ import { NotificationService } from '../../shared/services/notification.service'
     ReactiveFormsModule,
     MatButtonModule,
     MatButtonToggleModule,
+    MatCheckboxModule,
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
@@ -64,6 +66,11 @@ export class ContentManagerComponent {
   });
   public readonly isSavingSocial = signal(false);
 
+  /** "Under construction": visitors see a notice instead of the shop, while an admin keeps seeing the shop. */
+  public readonly isMaintenanceOn = this.store.maintenance;
+  public readonly maintenance = this.formBuilder.nonNullable.control(false);
+  public readonly isSavingMaintenance = signal(false);
+
   public readonly lang = signal<ContentLanguage>(this.initialLanguage());
   public readonly savingKey = signal<string | null>(null);
   /** What is being typed and not saved yet, by language and key. */
@@ -77,6 +84,7 @@ export class ContentManagerComponent {
   public readonly isLoading = computed(() => this.loaded.isLoading());
 
   constructor() {
+    effect(() => this.maintenance.reset(this.store.maintenance()));
     effect(() => {
       const links = this.store.socialLinks();
       this.socialForm.reset({
@@ -85,6 +93,18 @@ export class ContentManagerComponent {
         facebook: links.facebook ?? '',
         pinterest: links.pinterest ?? '',
       });
+    });
+  }
+
+  public saveMaintenance(): void {
+    const enabled = this.maintenance.value;
+    this.isSavingMaintenance.set(true);
+    this.store.saveMaintenance(enabled).subscribe({
+      next: () => {
+        this.isSavingMaintenance.set(false);
+        this.notifications.success(enabled ? 'backoffice.content.maintenance_saved_on' : 'backoffice.content.maintenance_saved_off');
+      },
+      error: () => this.isSavingMaintenance.set(false),
     });
   }
 

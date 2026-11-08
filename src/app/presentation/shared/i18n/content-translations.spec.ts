@@ -29,6 +29,14 @@ class FakeContentRepository extends ContentRepository {
   public saveSocialLinks(links: SocialLinks): Observable<SocialLinks> {
     return of(links);
   }
+
+  public getMaintenance(): Observable<boolean> {
+    return of(false);
+  }
+
+  public saveMaintenance(enabled: boolean): Observable<boolean> {
+    return of(enabled);
+  }
 }
 
 describe('ContentTranslations', () => {

@@ -1,0 +1,49 @@
+@use 'styles/index' as *;
+
+.maintenance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: $spacing-lg $spacing-md;
+  background: linear-gradient(135deg, $color-bg-brand 0%, $color-bg 70%);
+
+  &__card {
+    @include flex-column($spacing-md);
+    align-items: center;
+    width: 100%;
+    max-width: 520px;
+    padding: $spacing-3xl $spacing-xl;
+    text-align: center;
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-md;
+
+    @include respond-below($breakpoint-sm) {
+      padding: $spacing-2xl $spacing-md;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-black;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: $color-ink;
+
+    @include respond-below($breakpoint-sm) {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__message {
+    margin: 0;
+    font-size: $font-size-lg;
+    line-height: 1.6;
+    color: $color-text-muted;
+  }
+}
