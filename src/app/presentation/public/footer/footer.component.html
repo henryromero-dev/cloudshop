@@ -6,8 +6,12 @@
     </div>
     <nav class="footer__column" [attr.aria-label]="'public.footer.shop_links' | transloco">
       <h2 class="footer__heading">{{ 'public.navbar.shop' | transloco }}</h2>
-      <a class="footer__link" routerLink="/shop" [queryParams]="{ g: 'F' }">{{ 'public.shop.gender_women' | transloco }}</a>
-      <a class="footer__link" routerLink="/shop" [queryParams]="{ g: 'M' }">{{ 'public.shop.gender_men' | transloco }}</a>
+      <a class="footer__link" routerLink="/shop" [queryParams]="{ g: 'F' }">{{
+        'public.shop.gender_women' | transloco
+      }}</a>
+      <a class="footer__link" routerLink="/shop" [queryParams]="{ g: 'M' }">{{
+        'public.shop.gender_men' | transloco
+      }}</a>
       <a class="footer__link" routerLink="/shop">{{ 'public.footer.all_products' | transloco }}</a>
     </nav>
     @if (socialLinks().length) {
@@ -24,6 +28,9 @@
   <div class="footer__legal">
     <span>{{ 'public.footer.rights' | transloco: { year } }}</span>
     <a class="footer__link" routerLink="/terms">{{ 'public.terms.title' | transloco }}</a>
+    <button type="button" class="footer__link footer__link--button" (click)="consent.review()">
+      {{ 'public.cookies.preferences' | transloco }}
+    </button>
     <cs-language-switcher />
   </div>
 </footer>

@@ -75,9 +75,14 @@ export class SidebarMenuComponent {
       labelKey: 'backoffice.menu.users',
       icon: 'group',
       items: [
-        { labelKey: 'backoffice.menu.create_customer', icon: 'person_add', route: '/backoffice/customer', exact: true },
-        { labelKey: 'backoffice.menu.customers', icon: 'people', route: '/backoffice/customers', exact: true },
+        { labelKey: 'backoffice.menu.create', icon: 'add', route: '/backoffice/customer', exact: true },
+        { labelKey: 'backoffice.menu.list', icon: 'list_alt', route: '/backoffice/customers', exact: true },
       ],
+    },
+    {
+      labelKey: 'backoffice.menu.analytics',
+      icon: 'insights',
+      items: [{ labelKey: 'backoffice.menu.visits', icon: 'trending_up', route: '/backoffice/analytics', exact: true }],
     },
     {
       labelKey: 'backoffice.menu.settings',

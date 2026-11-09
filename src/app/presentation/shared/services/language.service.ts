@@ -23,7 +23,11 @@ export class LanguageService {
     this.transloco.langChanges$.subscribe((lang) => (this.document.documentElement.lang = lang));
   }
 
-  /** Language the visitor picked before, or else the one their browser asks for, or else the default. */
+  /**
+   * The language the visitor picked with the language switcher, if any. Otherwise the store stays in its own language
+   * (Spanish, the default): the browser's language is deliberately NOT used, because the store sells in Venezuela and
+   * a visitor whose browser is set to English would otherwise see the whole shop switch away from Spanish.
+   */
   public restore(): void {
     let stored: string | null = null;
     try {
@@ -31,9 +35,8 @@ export class LanguageService {
     } catch {
       stored = null;
     }
-    const preferred = stored ?? (typeof navigator === 'undefined' ? null : navigator.language.slice(0, 2));
-    if (preferred && (AVAILABLE_LANGUAGES as readonly string[]).includes(preferred)) {
-      this.transloco.setActiveLang(preferred);
+    if (stored && (AVAILABLE_LANGUAGES as readonly string[]).includes(stored)) {
+      this.transloco.setActiveLang(stored);
     }
   }
 

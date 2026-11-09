@@ -1,8 +1,68 @@
 <header class="navbar">
   <nav class="navbar__links" [attr.aria-label]="'public.navbar.main_navigation' | transloco">
-    <a class="navbar__link" routerLink="/" routerLinkActive="navbar__link--active" [routerLinkActiveOptions]="{ exact: true }">
+    <a
+      class="navbar__link"
+      routerLink="/"
+      routerLinkActive="navbar__link--active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
       {{ 'public.navbar.home' | transloco }}
     </a>
+    <!-- Phones get a sliding panel instead of a dropdown; the CSS shows one trigger or the other. -->
+    <button
+      type="button"
+      class="navbar__link navbar__link--drawer"
+      aria-haspopup="dialog"
+      (click)="openCategoriesDrawer()"
+    >
+      {{ 'public.navbar.categories' | transloco }}
+    </button>
+    <button
+      type="button"
+      class="navbar__link navbar__link--menu"
+      [matMenuTriggerFor]="categoriesMenu"
+      (menuOpened)="categoriesRequested.set(true)"
+    >
+      {{ 'public.navbar.categories' | transloco }}
+      <mat-icon class="navbar__link-arrow" aria-hidden="true">expand_more</mat-icon>
+    </button>
+    <mat-menu #categoriesMenu="matMenu" class="navbar-mega" xPosition="after">
+      <ng-template matMenuContent>
+        @if (categories(); as list) {
+          @if (list.length) {
+            <div class="navbar-mega__columns">
+              @for (category of list; track category.id) {
+                <a
+                  mat-menu-item
+                  class="navbar-mega__item"
+                  routerLink="/shop"
+                  [queryParams]="{ categoryId: category.id }"
+                >
+                  @if (category.image) {
+                    <img class="navbar-mega__thumb" [src]="category.image" alt="" loading="lazy" />
+                  } @else {
+                    <span
+                      class="navbar-mega__thumb navbar-mega__thumb--initial"
+                      aria-hidden="true"
+                      >{{ category.name.charAt(0) }}</span
+                    >
+                  }
+                  <span class="navbar-mega__name">{{ category.name }}</span>
+                </a>
+              }
+            </div>
+          } @else {
+            <p class="navbar-mega__note">{{ 'public.navbar.categories_empty' | transloco }}</p>
+          }
+        } @else {
+          <p class="navbar-mega__note">{{ 'public.navbar.categories_loading' | transloco }}</p>
+        }
+        <a mat-menu-item class="navbar-mega__all" routerLink="/shop">
+          {{ 'public.navbar.all_categories' | transloco }}
+          <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+        </a>
+      </ng-template>
+    </mat-menu>
     <a class="navbar__link" routerLink="/shop" routerLinkActive="navbar__link--active">
       {{ 'public.navbar.shop' | transloco }}
     </a>
@@ -13,7 +73,12 @@
   </a>
 
   <div class="navbar__actions">
-    <a mat-icon-button class="navbar__search" routerLink="/shop" [attr.aria-label]="'public.navbar.search' | transloco">
+    <a
+      mat-icon-button
+      class="navbar__search"
+      routerLink="/shop"
+      [attr.aria-label]="'public.navbar.search' | transloco"
+    >
       <mat-icon>search</mat-icon>
     </a>
     <cs-cart-menu />
@@ -47,9 +112,30 @@
       <a mat-button class="navbar__register" routerLink="/register">
         {{ 'public.navbar.register' | transloco }}
       </a>
-      <a mat-flat-button class="tone--dark" routerLink="/login">
+      <a mat-flat-button class="navbar__login tone--dark" routerLink="/login">
         {{ 'public.navbar.login' | transloco }}
       </a>
+
+      <!-- Phones have no room for two text buttons next to the logo and the bag: one icon opens both options. -->
+      <button
+        type="button"
+        mat-icon-button
+        class="navbar__account"
+        [matMenuTriggerFor]="guestMenu"
+        [attr.aria-label]="'public.navbar.account' | transloco"
+      >
+        <mat-icon>person_outline</mat-icon>
+      </button>
+      <mat-menu #guestMenu="matMenu" xPosition="before">
+        <a mat-menu-item routerLink="/login">
+          <mat-icon>login</mat-icon>
+          <span>{{ 'public.navbar.login' | transloco }}</span>
+        </a>
+        <a mat-menu-item routerLink="/register">
+          <mat-icon>person_add</mat-icon>
+          <span>{{ 'public.navbar.register' | transloco }}</span>
+        </a>
+      </mat-menu>
     }
   </div>
 </header>

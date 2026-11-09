@@ -1,60 +1,84 @@
 <main class="auth-page">
-  <form class="auth-page__card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <form
+    class="auth-page__card auth-page__card--wide"
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+    novalidate
+  >
     <div class="auth-page__brand">
       <cs-brand-logo size="lg" />
     </div>
     <h1 class="auth-page__title">{{ 'auth.register.title' | transloco }}</h1>
 
-    <mat-form-field>
-      <mat-label>{{ 'auth.login.username' | transloco }}</mat-label>
-      <input matInput type="text" autocomplete="username" formControlName="username" />
-      <mat-icon matSuffix>person_outline</mat-icon>
-      @if (form.controls.username.hasError('required')) {
-        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
-      } @else if (form.controls.username.hasError('pattern')) {
-        <mat-error>{{ 'validation.username_pattern' | transloco }}</mat-error>
-      } @else {
-        <mat-error>{{ 'validation.length_between' | transloco: { min: 3, max: 32 } }}</mat-error>
-      }
-    </mat-form-field>
+    <div class="auth-page__grid">
+      <mat-form-field>
+        <mat-label>{{ 'auth.login.username' | transloco }}</mat-label>
+        <input matInput type="text" autocomplete="username" formControlName="username" />
+        <mat-icon matSuffix>person_outline</mat-icon>
+        @if (form.controls.username.hasError('required')) {
+          <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+        } @else if (form.controls.username.hasError('pattern')) {
+          <mat-error>{{ 'validation.username_pattern' | transloco }}</mat-error>
+        } @else {
+          <mat-error>{{ 'validation.length_between' | transloco: { min: 3, max: 32 } }}</mat-error>
+        }
+      </mat-form-field>
 
-    <mat-form-field>
-      <mat-label>{{ 'auth.register.display_name' | transloco }}</mat-label>
-      <input matInput type="text" autocomplete="name" formControlName="displayName" />
-    </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'auth.register.display_name' | transloco }}</mat-label>
+        <input matInput type="text" autocomplete="name" formControlName="displayName" />
+      </mat-form-field>
 
-    <mat-form-field>
-      <mat-label>{{ 'auth.register.email' | transloco }}</mat-label>
-      <input matInput type="email" autocomplete="email" formControlName="email" />
-      <mat-icon matSuffix>mail_outline</mat-icon>
-      <mat-error>{{ 'validation.email' | transloco }}</mat-error>
-    </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'auth.register.email' | transloco }}</mat-label>
+        <input matInput type="email" autocomplete="email" formControlName="email" />
+        <mat-icon matSuffix>mail_outline</mat-icon>
+        <mat-error>{{ 'validation.email' | transloco }}</mat-error>
+      </mat-form-field>
 
-    <mat-form-field>
-      <mat-label>{{ 'auth.login.password' | transloco }}</mat-label>
-      <input matInput type="password" autocomplete="new-password" formControlName="password" />
-      <mat-icon matSuffix>lock_outline</mat-icon>
-      @if (form.controls.password.hasError('required')) {
-        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
-      } @else {
-        <mat-error>{{ 'validation.length_between' | transloco: { min: 8, max: 72 } }}</mat-error>
-      }
-    </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'auth.login.password' | transloco }}</mat-label>
+        <input matInput type="password" autocomplete="new-password" formControlName="password" />
+        <mat-icon matSuffix>lock_outline</mat-icon>
+        @if (form.controls.password.hasError('required')) {
+          <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+        } @else {
+          <mat-error>{{ 'validation.length_between' | transloco: { min: 8, max: 72 } }}</mat-error>
+        }
+      </mat-form-field>
+    </div>
 
     <div class="auth-page__terms">
       <mat-checkbox formControlName="acceptTerms">
         {{ 'public.terms.accept_prefix' | transloco }}
-        <a class="auth-page__link auth-page__link--inline" routerLink="/terms" target="_blank" (click)="$event.stopPropagation()">{{
-          'public.terms.link' | transloco
-        }}</a>
+        <a
+          class="auth-page__link auth-page__link--inline"
+          routerLink="/terms"
+          target="_blank"
+          (click)="$event.stopPropagation()"
+          >{{ 'public.terms.link' | transloco }}</a
+        >
       </mat-checkbox>
       @if (form.controls.acceptTerms.touched && form.controls.acceptTerms.invalid) {
-        <p class="auth-page__error" role="alert">{{ 'public.terms.accept_required' | transloco }}</p>
+        <p class="auth-page__error" role="alert">
+          {{ 'public.terms.accept_required' | transloco }}
+        </p>
       }
     </div>
 
+    @if (askTextCaptcha()) {
+      <cs-text-captcha
+        (answerChange)="onTextCaptchaAnswer($event)"
+        (loadFailed)="onTextCaptchaLoadFailed()"
+      />
+    }
+
     @if (siteKey(); as key) {
-      <cs-turnstile [siteKey]="key" (tokenChange)="onCaptchaToken($event)" (loadFailed)="onCaptchaLoadFailed()" />
+      <cs-turnstile
+        [siteKey]="key"
+        (tokenChange)="onCaptchaToken($event)"
+        (loadFailed)="onCaptchaLoadFailed()"
+      />
     }
 
     @if (errorKey(); as key) {
@@ -67,7 +91,9 @@
 
     <p class="auth-page__hint">
       {{ 'auth.register.have_account' | transloco }}
-      <a class="auth-page__link" routerLink="/login" [queryParams]="returnUrlParams()">{{ 'auth.login.submit' | transloco }}</a>
+      <a class="auth-page__link" routerLink="/login" [queryParams]="returnUrlParams()">{{
+        'auth.login.submit' | transloco
+      }}</a>
     </p>
     <a class="auth-page__back" routerLink="/">{{ 'auth.login.back_to_shop' | transloco }}</a>
   </form>

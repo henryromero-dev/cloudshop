@@ -58,6 +58,13 @@
   &__link {
     text-decoration: none;
 
+    /* The "cookie preferences" entry is a button (it opens a panel) that must read like the links around it. */
+    &--button {
+      @include button-reset;
+      font: inherit;
+      color: inherit;
+    }
+
     &:hover {
       color: $color-primary;
     }

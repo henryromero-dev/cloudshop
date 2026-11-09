@@ -1,0 +1,123 @@
+<section class="page analytics">
+  <header class="page__header">
+    <h1 class="page__title">{{ 'backoffice.analytics.title' | transloco }}</h1>
+    <mat-button-toggle-group
+      class="analytics__range"
+      [value]="days()"
+      [attr.aria-label]="'backoffice.analytics.range' | transloco"
+      (change)="days.set($event.value)"
+    >
+      @for (range of ranges; track range) {
+        <mat-button-toggle [value]="range">{{
+          'backoffice.analytics.range_days' | transloco: { days: range }
+        }}</mat-button-toggle>
+      }
+    </mat-button-toggle-group>
+  </header>
+  <p class="analytics__note">{{ 'backoffice.analytics.note' | transloco }}</p>
+
+  @if (summary.value(); as data) {
+    <div class="analytics__kpis">
+      <div class="analytics__kpi">
+        <mat-icon class="analytics__kpi-icon">people_outline</mat-icon>
+        <span class="analytics__kpi-value">{{ data.totals.visitors | number }}</span>
+        <span class="analytics__kpi-label">{{ 'backoffice.analytics.visitors' | transloco }}</span>
+      </div>
+      <div class="analytics__kpi">
+        <mat-icon class="analytics__kpi-icon">visibility</mat-icon>
+        <span class="analytics__kpi-value">{{ data.totals.pageViews | number }}</span>
+        <span class="analytics__kpi-label">{{
+          'backoffice.analytics.page_views' | transloco
+        }}</span>
+      </div>
+      <div class="analytics__kpi">
+        <mat-icon class="analytics__kpi-icon">layers</mat-icon>
+        <span class="analytics__kpi-value">{{ pagesPerVisit() | number: '1.0-1' }}</span>
+        <span class="analytics__kpi-label">{{
+          'backoffice.analytics.pages_per_visit' | transloco
+        }}</span>
+      </div>
+      <div class="analytics__kpi">
+        <mat-icon class="analytics__kpi-icon">today</mat-icon>
+        <span class="analytics__kpi-value">{{ today() | number }}</span>
+        <span class="analytics__kpi-label">{{ 'backoffice.analytics.today' | transloco }}</span>
+      </div>
+    </div>
+
+    @if (isEmpty()) {
+      <p class="analytics__empty">{{ 'backoffice.analytics.empty' | transloco }}</p>
+    } @else {
+      <section class="panel analytics__panel">
+        <h2 class="panel__header">{{ 'backoffice.analytics.chart_title' | transloco }}</h2>
+        <ol
+          class="analytics__chart"
+          role="img"
+          [attr.aria-label]="'backoffice.analytics.chart_title' | transloco"
+        >
+          @for (bar of bars(); track $index) {
+            <li
+              class="analytics__bar"
+              [title]="bar.label + ': ' + bar.visitors + ' / ' + bar.pageViews"
+            >
+              <span class="analytics__bar-fill" [style.height.%]="bar.height"></span>
+            </li>
+          }
+        </ol>
+        <div class="analytics__axis" aria-hidden="true">
+          @for (label of axis(); track $index) {
+            <span>{{ label }}</span>
+          }
+        </div>
+      </section>
+
+      <div class="analytics__lists">
+        <section class="panel analytics__panel">
+          <h2 class="panel__header">{{ 'backoffice.analytics.top_pages' | transloco }}</h2>
+          <ul class="analytics__rank">
+            @for (item of topPages(); track item.name) {
+              <li class="analytics__rank-item">
+                <span class="analytics__rank-name">{{ item.name }}</span>
+                <span class="analytics__rank-count">{{ item.count | number }}</span>
+                <span class="analytics__rank-bar" [style.width.%]="item.width"></span>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="panel analytics__panel">
+          <h2 class="panel__header">{{ 'backoffice.analytics.sources' | transloco }}</h2>
+          @if (topReferrers().length) {
+            <ul class="analytics__rank">
+              @for (item of topReferrers(); track item.name) {
+                <li class="analytics__rank-item">
+                  <span class="analytics__rank-name">{{ item.name }}</span>
+                  <span class="analytics__rank-count">{{ item.count | number }}</span>
+                  <span class="analytics__rank-bar" [style.width.%]="item.width"></span>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="analytics__muted">{{ 'backoffice.analytics.no_sources' | transloco }}</p>
+          }
+        </section>
+
+        <section class="panel analytics__panel">
+          <h2 class="panel__header">{{ 'backoffice.analytics.devices' | transloco }}</h2>
+          <ul class="analytics__rank">
+            @for (item of devices(); track item.device) {
+              <li class="analytics__rank-item">
+                <span class="analytics__rank-name">{{
+                  'backoffice.analytics.device.' + item.device | transloco
+                }}</span>
+                <span class="analytics__rank-count">{{ item.width }}%</span>
+                <span class="analytics__rank-bar" [style.width.%]="item.width"></span>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+    }
+  } @else if (summary.isLoading()) {
+    <p class="analytics__muted">{{ 'backoffice.analytics.loading' | transloco }}</p>
+  }
+</section>

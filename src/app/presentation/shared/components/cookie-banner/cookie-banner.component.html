@@ -1,0 +1,69 @@
+<section
+  class="cookie-banner"
+  role="region"
+  [hidden]="!visible()"
+  [attr.aria-label]="'public.cookies.title' | transloco"
+>
+  <div class="cookie-banner__text">
+    <h2 class="cookie-banner__title">{{ 'public.cookies.title' | transloco }}</h2>
+    <p class="cookie-banner__description">
+      {{ 'public.cookies.description' | transloco }}
+      <a class="cookie-banner__link" routerLink="/terms">{{
+        'public.cookies.learn_more' | transloco
+      }}</a>
+    </p>
+  </div>
+
+  @if (showDetails()) {
+    <div class="cookie-banner__options">
+      <div class="cookie-banner__option">
+        <div>
+          <p class="cookie-banner__option-title">
+            {{ 'public.cookies.necessary_title' | transloco }}
+          </p>
+          <p class="cookie-banner__option-description">
+            {{ 'public.cookies.necessary_description' | transloco }}
+          </p>
+        </div>
+        <mat-slide-toggle
+          [checked]="true"
+          [disabled]="true"
+          [attr.aria-label]="'public.cookies.necessary_title' | transloco"
+        />
+      </div>
+      <div class="cookie-banner__option">
+        <div>
+          <p class="cookie-banner__option-title">
+            {{ 'public.cookies.analytics_title' | transloco }}
+          </p>
+          <p class="cookie-banner__option-description">
+            {{ 'public.cookies.analytics_description' | transloco }}
+          </p>
+        </div>
+        <mat-slide-toggle
+          [checked]="analyticsDraft()"
+          [attr.aria-label]="'public.cookies.analytics_title' | transloco"
+          (change)="analyticsDraft.set($event.checked)"
+        />
+      </div>
+    </div>
+  }
+
+  <div class="cookie-banner__actions">
+    @if (showDetails()) {
+      <button type="button" mat-stroked-button (click)="saveSelection()">
+        {{ 'public.cookies.save' | transloco }}
+      </button>
+    } @else {
+      <button type="button" mat-button (click)="detailsOpen.set(true)">
+        {{ 'public.cookies.customize' | transloco }}
+      </button>
+      <button type="button" mat-stroked-button (click)="consent.rejectOptional()">
+        {{ 'public.cookies.reject' | transloco }}
+      </button>
+    }
+    <button type="button" mat-flat-button class="tone--dark" (click)="consent.acceptAll()">
+      {{ 'public.cookies.accept_all' | transloco }}
+    </button>
+  </div>
+</section>

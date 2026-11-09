@@ -35,6 +35,9 @@ export interface RegisterCommand {
   email?: string;
   displayName?: string;
   captchaToken?: string;
+  /** Picture id and what the visitor typed from it. Needed when the API turns the character check on. */
+  textCaptchaId?: string;
+  textCaptchaAnswer?: string;
 }
 
 export class RegistrationConflictError extends Error {
@@ -48,4 +51,12 @@ export class RegistrationConflictError extends Error {
 export interface AuthConfig {
   /** Public key of the bot check, or `null` when the API does not ask for one. */
   captchaSiteKey: string | null;
+  /** Whether the sign-up also asks to type the characters of a picture. */
+  textCaptcha: boolean;
+}
+
+/** A picture of random characters to read back; `id` goes with the answer. */
+export interface TextCaptchaChallenge {
+  id: string;
+  image: string;
 }

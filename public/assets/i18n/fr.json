@@ -89,6 +89,20 @@
     "length_between": "Doit contenir entre {{min}} et {{max}} caractères."
   },
   "public": {
+    "cookies": {
+      "title": "Votre vie privée",
+      "description": "Nous utilisons des cookies essentiels pour enregistrer votre panier et vos préférences, et des cookies d'analyse pour comprendre comment la boutique est utilisée. Vous pouvez modifier ce choix à tout moment.",
+      "learn_more": "En savoir plus",
+      "necessary_title": "Nécessaires",
+      "necessary_description": "Panier, session et langue. La boutique ne peut pas fonctionner sans eux, ils sont donc toujours actifs.",
+      "analytics_title": "Mesure d'audience",
+      "analytics_description": "Compte les visites de façon anonyme, sans cookies, pour savoir quelles pages sont utilisées.",
+      "customize": "Personnaliser",
+      "reject": "Nécessaires uniquement",
+      "accept_all": "Tout accepter",
+      "save": "Enregistrer la sélection",
+      "preferences": "Préférences de cookies"
+    },
     "footer": {
       "rights": "© {{year}} Baddies. Tous droits réservés.",
       "tagline": "Des pièces à fort caractère pour tous ceux qui ne demandent jamais la permission.",
@@ -100,12 +114,17 @@
       "main_navigation": "Navigation principale",
       "home": "Accueil",
       "shop": "Boutique",
+      "categories": "Catégories",
+      "all_categories": "Voir toutes les catégories",
+      "categories_loading": "Chargement des catégories…",
+      "categories_empty": "Il n'y a pas encore de catégories.",
       "search": "Rechercher des produits",
       "cart": "Panier",
       "login": "Se connecter",
       "profile": "Mon profil",
       "orders": "Mes commandes",
       "backoffice": "Back-office",
+      "account": "Compte",
       "register": "S'inscrire"
     },
     "home": {
@@ -357,19 +376,28 @@
     },
     "register": {
       "title": "Créez votre compte",
-      "display_name": "Nom affiché (facultatif)",
-      "email": "E-mail (facultatif)",
+      "display_name": "Nom affiché",
+      "email": "E-mail",
       "submit": "Créer le compte",
       "submitting": "Création du compte...",
       "have_account": "Vous avez déjà un compte ?",
       "username_taken": "Ce nom d'utilisateur est déjà pris.",
       "email_taken": "Cet e-mail est déjà enregistré.",
-      "captcha_load_error": "La vérification anti-robots n'a pas pu être chargée. Désactivez votre bloqueur de contenu et réessayez."
+      "captcha_load_error": "La vérification anti-robots n'a pas pu être chargée. Désactivez votre bloqueur de contenu et réessayez.",
+      "text_captcha_needed": "Impossible de vérifier avec Cloudflare. Saisissez les caractères de l'image pour continuer.",
+      "text_captcha_title": "Vérification de sécurité",
+      "text_captcha_label": "Saisissez les caractères",
+      "text_captcha_alt": "Image de vérification : lettres et chiffres aléatoires",
+      "text_captcha_refresh": "Changer d'image",
+      "text_captcha_failed": "Les caractères ne correspondent pas. Réessayez avec la nouvelle image.",
+      "text_captcha_load_error": "Impossible de charger l'image de vérification. Veuillez réessayer."
     }
   },
   "backoffice": {
     "menu": {
       "navigation": "Navigation du back-office",
+      "analytics": "Statistiques",
+      "visits": "Visites",
       "dashboard": "Tableau de bord",
       "orders": "Commandes",
       "products": "Produits",
@@ -385,6 +413,28 @@
       "texts": "Textes du site",
       "settings": "Paramètres",
       "notifications": "Notifications"
+    },
+    "analytics": {
+      "title": "Visites",
+      "range": "Période",
+      "range_days": "{{days}} jours",
+      "note": "Seules les personnes ayant accepté la mesure d'audience dans le bandeau de cookies sont comptées : ces chiffres sont donc un minimum de la réalité. Vos propres visites en tant qu'administrateur ne sont pas comptées.",
+      "visitors": "Visiteurs",
+      "page_views": "Pages vues",
+      "pages_per_visit": "Pages par visite",
+      "today": "Visiteurs aujourd'hui",
+      "chart_title": "Visiteurs par jour",
+      "top_pages": "Pages les plus vues",
+      "sources": "D'où ils viennent",
+      "devices": "Appareils",
+      "no_sources": "Aucune visite ne vient encore d'autres sites.",
+      "loading": "Chargement des statistiques…",
+      "empty": "Aucune visite enregistrée sur cette période pour l'instant.",
+      "device": {
+        "mobile": "Mobile",
+        "tablet": "Tablette",
+        "desktop": "Ordinateur"
+      }
     },
     "dashboard": {
       "title": "Tableau de bord",

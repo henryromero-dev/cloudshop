@@ -1,0 +1,59 @@
+<header class="categories-drawer__header">
+  <h2 mat-dialog-title class="categories-drawer__title">
+    {{ 'public.navbar.categories' | transloco }}
+  </h2>
+  <button
+    type="button"
+    mat-icon-button
+    mat-dialog-close
+    [attr.aria-label]="'public.cart.close' | transloco"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</header>
+
+<nav class="categories-drawer__body" [attr.aria-label]="'public.navbar.categories' | transloco">
+  @if (categories(); as list) {
+    @if (list.length) {
+      <ul class="categories-drawer__list">
+        @for (category of list; track category.id) {
+          <li>
+            <a
+              class="categories-drawer__item"
+              routerLink="/shop"
+              [queryParams]="{ categoryId: category.id }"
+              mat-dialog-close
+            >
+              @if (category.image) {
+                <img
+                  class="categories-drawer__thumb"
+                  [src]="category.image"
+                  alt=""
+                  loading="lazy"
+                />
+              } @else {
+                <span
+                  class="categories-drawer__thumb categories-drawer__thumb--initial"
+                  aria-hidden="true"
+                  >{{ category.name.charAt(0) }}</span
+                >
+              }
+              <span class="categories-drawer__name">{{ category.name }}</span>
+              <mat-icon class="categories-drawer__arrow" aria-hidden="true">chevron_right</mat-icon>
+            </a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="categories-drawer__note">{{ 'public.navbar.categories_empty' | transloco }}</p>
+    }
+  } @else {
+    <p class="categories-drawer__note">{{ 'public.navbar.categories_loading' | transloco }}</p>
+  }
+</nav>
+
+<footer class="categories-drawer__footer">
+  <a mat-flat-button class="tone--dark" routerLink="/shop" mat-dialog-close>
+    {{ 'public.navbar.all_categories' | transloco }}
+  </a>
+</footer>

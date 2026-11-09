@@ -89,6 +89,20 @@
     "length_between": "Deve ter entre {{min}} e {{max}} caracteres."
   },
   "public": {
+    "cookies": {
+      "title": "Sua privacidade",
+      "description": "Usamos cookies essenciais para guardar o seu carrinho e as suas preferências, e cookies de análise para entender como a loja é usada. Você pode mudar isso quando quiser.",
+      "learn_more": "Saiba mais",
+      "necessary_title": "Necessários",
+      "necessary_description": "Carrinho, sessão e idioma. Sem eles a loja não funciona, por isso estão sempre ativos.",
+      "analytics_title": "Análise",
+      "analytics_description": "Conta as visitas de forma anônima, sem cookies, para saber quais páginas são usadas.",
+      "customize": "Personalizar",
+      "reject": "Só os necessários",
+      "accept_all": "Aceitar todos",
+      "save": "Salvar seleção",
+      "preferences": "Preferências de cookies"
+    },
     "footer": {
       "rights": "© {{year}} Baddies. Todos os direitos reservados.",
       "tagline": "Peças com atitude para quem nunca pede permissão.",
@@ -100,12 +114,17 @@
       "main_navigation": "Navegação principal",
       "home": "Início",
       "shop": "Loja",
+      "categories": "Categorias",
+      "all_categories": "Ver todas as categorias",
+      "categories_loading": "Carregando categorias…",
+      "categories_empty": "Ainda não há categorias.",
       "search": "Buscar produtos",
       "cart": "Carrinho de compras",
       "login": "Entrar",
       "profile": "Meu perfil",
       "orders": "Meus pedidos",
       "backoffice": "Backoffice",
+      "account": "Conta",
       "register": "Cadastrar"
     },
     "home": {
@@ -357,19 +376,28 @@
     },
     "register": {
       "title": "Crie sua conta",
-      "display_name": "Nome de exibição (opcional)",
-      "email": "E-mail (opcional)",
+      "display_name": "Nome de exibição",
+      "email": "E-mail",
       "submit": "Criar conta",
       "submitting": "Criando conta...",
       "have_account": "Já tem uma conta?",
       "username_taken": "Esse nome de usuário já está em uso.",
       "email_taken": "Esse e-mail já está cadastrado.",
-      "captcha_load_error": "Não foi possível carregar a verificação anti-bots. Desative o bloqueador de conteúdo e tente novamente."
+      "captcha_load_error": "Não foi possível carregar a verificação anti-bots. Desative o bloqueador de conteúdo e tente novamente.",
+      "text_captcha_needed": "Não foi possível verificar com a Cloudflare. Digite os caracteres da imagem para continuar.",
+      "text_captcha_title": "Verificação de segurança",
+      "text_captcha_label": "Digite os caracteres",
+      "text_captcha_alt": "Imagem de verificação: letras e números aleatórios",
+      "text_captcha_refresh": "Trocar imagem",
+      "text_captcha_failed": "Os caracteres não coincidem. Tente de novo com a nova imagem.",
+      "text_captcha_load_error": "Não foi possível carregar a imagem de verificação. Tente novamente."
     }
   },
   "backoffice": {
     "menu": {
       "navigation": "Navegação do backoffice",
+      "analytics": "Métricas",
+      "visits": "Visitas",
       "dashboard": "Painel",
       "orders": "Pedidos",
       "products": "Produtos",
@@ -385,6 +413,28 @@
       "texts": "Textos do site",
       "settings": "Configurações",
       "notifications": "Notificações"
+    },
+    "analytics": {
+      "title": "Visitas",
+      "range": "Período",
+      "range_days": "{{days}} dias",
+      "note": "Só são contadas as pessoas que aceitaram a análise no banner de cookies, então os números são um mínimo do que realmente acontece. Suas próprias visitas como administrador não são contadas.",
+      "visitors": "Visitantes",
+      "page_views": "Páginas vistas",
+      "pages_per_visit": "Páginas por visita",
+      "today": "Visitantes hoje",
+      "chart_title": "Visitantes por dia",
+      "top_pages": "Páginas mais vistas",
+      "sources": "De onde chegam",
+      "devices": "Dispositivos",
+      "no_sources": "Ainda não há visitas vindas de outros sites.",
+      "loading": "Carregando métricas…",
+      "empty": "Ainda não há visitas registradas neste período.",
+      "device": {
+        "mobile": "Celular",
+        "tablet": "Tablet",
+        "desktop": "Computador"
+      }
     },
     "dashboard": {
       "title": "Painel",

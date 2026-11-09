@@ -34,6 +34,7 @@
   }
 
   &__link {
+    @include button-reset;
     position: relative;
     padding: $spacing-xs 0;
     font-family: $font-family-display;
@@ -70,6 +71,45 @@
     &--active {
       color: $color-ink;
     }
+
+    /* The "Categories" trigger is a button that must read like the links beside it. */
+    &--menu {
+      display: inline-flex;
+      align-items: center;
+      gap: $spacing-2xs;
+
+      @include respond-below($breakpoint-md) {
+        display: none;
+      }
+
+      &[aria-expanded='true'] {
+        color: $color-ink;
+      }
+
+      &[aria-expanded='true']::after {
+        transform: scaleX(1);
+      }
+
+      &[aria-expanded='true'] .navbar__link-arrow {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  /* Same link, for phones: it opens the drawer, so it has no dropdown arrow. */
+  &__link--drawer {
+    display: none;
+
+    @include respond-below($breakpoint-md) {
+      display: inline-block;
+    }
+  }
+
+  &__link-arrow {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    transition: transform 0.2s ease;
   }
 
   &__brand {
@@ -94,6 +134,21 @@
   &__search {
     @include respond-below($breakpoint-sm) {
       display: none;
+    }
+  }
+
+  &__register,
+  &__login {
+    @include respond-below($breakpoint-sm) {
+      display: none;
+    }
+  }
+
+  &__account {
+    display: none;
+
+    @include respond-below($breakpoint-sm) {
+      display: inline-flex;
     }
   }
 

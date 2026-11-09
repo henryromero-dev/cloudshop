@@ -28,6 +28,9 @@ app.use(
     pathFilter: '/api',
     target: process.env['API_URL'] ?? 'http://localhost:3100',
     changeOrigin: true,
+    // Adds X-Forwarded-For (and -Proto/-Host): without it the API sees every visitor as this server, and its
+    // per-address rate limits (login, register...) would count all of them together.
+    xfwd: true,
   }),
 );
 

@@ -1,7 +1,7 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { AuthConfig, Credentials, RegisterCommand, Session, UserRole } from '../../core/model/auth.model';
+import { AuthConfig, Credentials, RegisterCommand, Session, TextCaptchaChallenge, UserRole } from '../../core/model/auth.model';
 import { AuthRepository } from '../../core/ports/auth.repository';
 import { SessionStoragePort } from '../../core/ports/token-storage.port';
 
@@ -29,6 +29,10 @@ export class AuthStore {
 
   public config(): Observable<AuthConfig> {
     return this.repository.getConfig();
+  }
+
+  public textCaptcha(): Observable<TextCaptchaChallenge> {
+    return this.repository.getTextCaptcha();
   }
 
   public register(command: RegisterCommand): Observable<Session> {

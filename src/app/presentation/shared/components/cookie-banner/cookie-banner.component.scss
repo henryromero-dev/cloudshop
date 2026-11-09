@@ -1,0 +1,108 @@
+@use 'styles/index' as *;
+
+.cookie-banner {
+  @include flex-column($spacing-md);
+  position: fixed;
+  right: $spacing-md;
+  bottom: $spacing-md;
+  left: $spacing-md;
+  z-index: 40;
+  max-width: 560px;
+  max-height: calc(100vh - #{$spacing-xl});
+  padding: $spacing-lg;
+  overflow-y: auto;
+  color: $color-text;
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+
+  /* Desktop: a card in the corner, so the shop stays visible. Phones: full width at the bottom. */
+  @include respond-above($breakpoint-sm) {
+    left: auto;
+  }
+
+  @include respond-below($breakpoint-sm) {
+    right: $spacing-xs;
+    bottom: max(#{$spacing-xs}, env(safe-area-inset-bottom));
+    left: $spacing-xs;
+    padding: $spacing-md;
+  }
+
+  /* Slides in when it appears, instead of popping onto the page. Restarts each time it is shown again. */
+  animation: cookie-banner-in 0.35s ease-out both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
+  /* `display: flex` above would beat the browser's own rule for [hidden]. */
+  &[hidden] {
+    display: none;
+  }
+
+  &__title {
+    margin: 0 0 $spacing-2xs;
+    font-family: $font-family-display;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-ink;
+  }
+
+  &__description,
+  &__option-description {
+    margin: 0;
+    font-size: $font-size-sm;
+    line-height: 1.5;
+    color: $color-text-muted;
+  }
+
+  &__link {
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+    text-decoration: underline;
+  }
+
+  &__options {
+    @include flex-column($spacing-sm);
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-md;
+    padding: $spacing-sm $spacing-md;
+    background: $color-bg-secondary;
+    border-radius: $radius-md;
+  }
+
+  &__option-title {
+    margin: 0 0 $spacing-2xs;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-ink;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: $spacing-xs;
+
+    @include respond-below($breakpoint-sm) {
+      flex-direction: column-reverse;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+}
+
+@keyframes cookie-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

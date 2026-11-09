@@ -293,7 +293,11 @@
     background: $color-bg-brand;
     border-radius: $radius-lg;
     box-shadow: $shadow-sm;
-    max-width: 33%;
+
+    /* Desktop only: on phones the card width comes from the carousel (`__grid-item`), not from this cap. */
+    @include respond-above($breakpoint-md) {
+      max-width: 33%;
+    }
   }
 
   &__category-image {

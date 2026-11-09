@@ -89,6 +89,20 @@
     "length_between": "Must be between {{min}} and {{max}} characters."
   },
   "public": {
+    "cookies": {
+      "title": "Your privacy",
+      "description": "We use essential cookies to save your cart and preferences, and analytics cookies to understand how the shop is used. You can change this whenever you like.",
+      "learn_more": "Learn more",
+      "necessary_title": "Necessary",
+      "necessary_description": "Cart, session and language. The shop cannot work without them, so they are always on.",
+      "analytics_title": "Analytics",
+      "analytics_description": "Counts visits anonymously, without cookies, to learn which pages are used.",
+      "customize": "Customize",
+      "reject": "Necessary only",
+      "accept_all": "Accept all",
+      "save": "Save selection",
+      "preferences": "Cookie preferences"
+    },
     "footer": {
       "rights": "© {{year}} Baddies. All rights reserved.",
       "tagline": "Statement pieces for everyone who never asks for permission.",
@@ -100,12 +114,17 @@
       "main_navigation": "Main navigation",
       "home": "Home",
       "shop": "Shop",
+      "categories": "Categories",
+      "all_categories": "View all categories",
+      "categories_loading": "Loading categories…",
+      "categories_empty": "There are no categories yet.",
       "search": "Search products",
       "cart": "Shopping cart",
       "login": "Log in",
       "profile": "My profile",
       "orders": "My orders",
       "backoffice": "Back office",
+      "account": "Account",
       "register": "Sign up"
     },
     "home": {
@@ -357,19 +376,28 @@
     },
     "register": {
       "title": "Create your account",
-      "display_name": "Display name (optional)",
-      "email": "Email (optional)",
+      "display_name": "Display name",
+      "email": "Email",
       "submit": "Create account",
       "submitting": "Creating account...",
       "have_account": "Already have an account?",
       "username_taken": "That username is already taken.",
       "email_taken": "That email is already registered.",
-      "captcha_load_error": "The bot check could not be loaded. Disable your content blocker and try again."
+      "captcha_load_error": "The bot check could not be loaded. Disable your content blocker and try again.",
+      "text_captcha_needed": "We could not verify with Cloudflare. Type the characters in the image to continue.",
+      "text_captcha_title": "Security check",
+      "text_captcha_label": "Type the characters",
+      "text_captcha_alt": "Verification image: random letters and numbers",
+      "text_captcha_refresh": "Get a new image",
+      "text_captcha_failed": "The characters do not match. Try again with the new image.",
+      "text_captcha_load_error": "The verification image could not be loaded. Please try again."
     }
   },
   "backoffice": {
     "menu": {
       "navigation": "Back office navigation",
+      "analytics": "Metrics",
+      "visits": "Visits",
       "dashboard": "Dashboard",
       "orders": "Orders",
       "products": "Products",
@@ -385,6 +413,28 @@
       "texts": "Site texts",
       "settings": "Settings",
       "notifications": "Notifications"
+    },
+    "analytics": {
+      "title": "Visits",
+      "range": "Period",
+      "range_days": "{{days}} days",
+      "note": "Only people who accepted analytics in the cookie banner are counted, so these figures are a minimum of what really happens. Your own visits as an admin are not counted.",
+      "visitors": "Visitors",
+      "page_views": "Page views",
+      "pages_per_visit": "Pages per visit",
+      "today": "Visitors today",
+      "chart_title": "Visitors per day",
+      "top_pages": "Most viewed pages",
+      "sources": "Where they come from",
+      "devices": "Devices",
+      "no_sources": "No visits have come from other sites yet.",
+      "loading": "Loading metrics…",
+      "empty": "No visits recorded in this period yet.",
+      "device": {
+        "mobile": "Mobile",
+        "tablet": "Tablet",
+        "desktop": "Desktop"
+      }
     },
     "dashboard": {
       "title": "Dashboard",

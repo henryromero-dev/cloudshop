@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   AuthConfig,
+  TextCaptchaChallenge,
   Credentials,
   InvalidCredentialsError,
   RegisterCommand,
@@ -33,7 +34,11 @@ class FakeAuthRepository extends AuthRepository {
   }
 
   public getConfig(): Observable<AuthConfig> {
-    return of({ captchaSiteKey: null });
+    return of({ captchaSiteKey: null, textCaptcha: false });
+  }
+
+  public getTextCaptcha(): Observable<TextCaptchaChallenge> {
+    return of({ id: 'c1', image: 'data:image/svg+xml;base64,PHN2Zy8+' });
   }
 }
 

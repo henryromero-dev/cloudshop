@@ -1,0 +1,116 @@
+@use 'styles/index' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.categories-drawer {
+  &__header {
+    @include flex-row($spacing-md);
+    justify-content: space-between;
+    padding: $spacing-md $spacing-lg;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__title {
+    margin: 0;
+    padding: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-black;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: $color-ink;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  &__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: $spacing-xs $spacing-sm;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: $spacing-md;
+    padding: $spacing-sm $spacing-md;
+    color: $color-ink;
+    text-decoration: none;
+    border-radius: $radius-md;
+    transition: background-color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: $color-primary-soft;
+    }
+
+    &:hover .categories-drawer__name,
+    &:focus-visible .categories-drawer__name {
+      color: $color-primary;
+    }
+  }
+
+  &__thumb {
+    display: block;
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    background: $color-bg-brand;
+    border-radius: $radius-md;
+
+    &--initial {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: $font-family-display;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+      background: $color-primary-soft;
+    }
+  }
+
+  &__name {
+    overflow: hidden;
+    font-weight: $font-weight-semibold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+
+  &__arrow {
+    color: $color-text-light;
+  }
+
+  &__note {
+    margin: 0;
+    padding: $spacing-lg $spacing-md;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__footer {
+    padding: $spacing-md $spacing-lg;
+    border-top: 1px solid $color-border;
+
+    a {
+      width: 100%;
+      height: 48px;
+    }
+  }
+}

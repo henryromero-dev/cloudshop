@@ -39,6 +39,21 @@
     }
   }
 
+  /* The sign-up has many fields: a wider card with two columns keeps it from turning into a tall, narrow strip. */
+  &__card--wide {
+    max-width: 600px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: $spacing-md;
+
+    @include respond-below($breakpoint-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
   &__brand {
     display: flex;
     justify-content: center;

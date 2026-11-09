@@ -1,0 +1,91 @@
+@use 'styles/index' as *;
+
+:host {
+  display: block;
+  margin-bottom: $spacing-xs;
+}
+
+.text-captcha {
+  @include flex-column($spacing-sm);
+  padding: $spacing-md;
+  background: $color-bg-secondary;
+  border: 1px solid $color-input-border;
+  border-radius: $radius-lg;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-muted;
+
+    mat-icon {
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
+      color: $color-primary;
+    }
+  }
+
+  &__refresh {
+    margin-left: auto;
+  }
+
+  /* Picture and field sit side by side when there is room, and stack when there is not. */
+  &__body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm $spacing-md;
+  }
+
+  &__picture {
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: center;
+  }
+
+  &__image,
+  &__placeholder {
+    display: block;
+    width: 186px;
+    max-width: 100%;
+    aspect-ratio: 186 / 64;
+    border-radius: $radius-md;
+  }
+
+  &__image {
+    box-shadow: 0 0 0 1px $color-input-border;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  &__placeholder {
+    background: linear-gradient(90deg, $color-bg-tertiary 25%, $color-bg-secondary 50%, $color-bg-tertiary 75%);
+    background-size: 200% 100%;
+    animation: text-captcha-shimmer 1.2s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  mat-form-field {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+
+  /* Same look as the other fields; capitals only because the picture has no lowercase. */
+  input {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+}
+
+@keyframes text-captcha-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

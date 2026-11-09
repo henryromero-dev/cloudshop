@@ -7,6 +7,7 @@ import {
   RegisterCommand,
   RegistrationConflictError,
   Session,
+  TextCaptchaChallenge,
 } from '../../core/model/auth.model';
 import { AuthRepository } from '../../core/ports/auth.repository';
 import { ApiClient } from './api-client';
@@ -28,6 +29,10 @@ export class HttpAuthRepository extends AuthRepository {
     return this.api.get<AuthConfig>('/auth/config');
   }
 
+  public getTextCaptcha(): Observable<TextCaptchaChallenge> {
+    return this.api.get<TextCaptchaChallenge>('/auth/captcha');
+  }
+
   public register(command: RegisterCommand): Observable<Session> {
     const body = {
       username: command.username,
@@ -35,6 +40,8 @@ export class HttpAuthRepository extends AuthRepository {
       email: command.email || undefined,
       displayName: command.displayName || undefined,
       captchaToken: command.captchaToken || undefined,
+      textCaptchaId: command.textCaptchaId || undefined,
+      textCaptchaAnswer: command.textCaptchaAnswer || undefined,
     };
     return this.api.post<Session>('/auth/register', body).pipe(
       catchError((error: unknown) => {

@@ -39,6 +39,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'analytics',
+        loadComponent: () =>
+          import('../presentation/backoffice/analytics/analytics.component').then(
+            (m) => m.AnalyticsComponent,
+          ),
+      },
+      {
         path: 'categories',
         loadComponent: () =>
           import('../presentation/backoffice/categories/categories-list/categories-list.component').then(

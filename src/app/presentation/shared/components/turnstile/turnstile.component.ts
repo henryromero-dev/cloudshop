@@ -70,7 +70,7 @@ function loadTurnstile(): Promise<TurnstileApi> {
 export class TurnstileComponent {
   public readonly siteKey = input.required<string>();
   public readonly tokenChange = output<string | null>();
-  /** The script could not be loaded (blocked or offline). */
+  /** The script could not be loaded (blocked or offline), or the challenge itself errored. */
   public readonly loadFailed = output<void>();
 
   private readonly host = viewChild.required<ElementRef<HTMLElement>>('host');
@@ -107,7 +107,11 @@ export class TurnstileComponent {
         sitekey: this.siteKey(),
         callback: (token) => this.tokenChange.emit(token),
         'expired-callback': () => this.tokenChange.emit(null),
-        'error-callback': () => this.tokenChange.emit(null),
+        // Cloudflare could not run the challenge (network, outage): the page may offer another way in.
+        'error-callback': () => {
+          this.tokenChange.emit(null);
+          this.loadFailed.emit();
+        },
       });
     } catch {
       this.loadFailed.emit();

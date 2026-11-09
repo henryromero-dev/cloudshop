@@ -1,0 +1,167 @@
+@use 'styles/index' as *;
+
+.analytics {
+  &__note,
+  &__muted,
+  &__empty {
+    margin: 0 0 $spacing-lg;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__empty {
+    padding: $spacing-xl $spacing-md;
+    text-align: center;
+    background: $color-white;
+    border: 1px dashed $color-input-border;
+    border-radius: $radius-lg;
+  }
+
+  &__kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+
+    @include respond-below($breakpoint-md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__kpi {
+    @include flex-column($spacing-2xs);
+    padding: $spacing-lg;
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-sm;
+
+    @include respond-below($breakpoint-sm) {
+      padding: $spacing-md;
+    }
+  }
+
+  &__kpi-icon {
+    box-sizing: content-box;
+    padding: $spacing-xs;
+    margin-bottom: $spacing-xs;
+    color: $color-primary;
+    background: $color-primary-soft;
+    border-radius: $radius-md;
+  }
+
+  &__kpi-value {
+    font-family: $font-family-display;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-black;
+
+    @include respond-below($breakpoint-sm) {
+      font-size: $font-size-xl;
+    }
+  }
+
+  &__kpi-label {
+    font-size: $font-size-sm;
+    color: $color-text-light;
+  }
+
+  &__panel {
+    margin-bottom: $spacing-md;
+  }
+
+  /* One bar per day. Quiet days keep their slot so the time axis stays honest. */
+  &__chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 180px;
+    margin: 0;
+    padding: $spacing-md $spacing-md 0;
+    list-style: none;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__bar {
+    display: flex;
+    flex: 1 1 0;
+    align-items: flex-end;
+    height: 100%;
+    min-width: 0;
+  }
+
+  &__bar-fill {
+    display: block;
+    width: 100%;
+    background: $color-primary;
+    border-radius: $radius-xs $radius-xs 0 0;
+    opacity: 0.85;
+    transition: opacity 0.15s ease;
+  }
+
+  &__bar:hover &__bar-fill {
+    opacity: 1;
+  }
+
+  &__axis {
+    display: flex;
+    justify-content: space-between;
+    padding: $spacing-xs $spacing-md $spacing-md;
+    font-size: $font-size-xs;
+    color: $color-text-light;
+  }
+
+  &__lists {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $spacing-md;
+
+    @include respond-below($breakpoint-md) {
+      grid-template-columns: 1fr;
+    }
+
+    .analytics__panel {
+      margin-bottom: 0;
+    }
+  }
+
+  &__rank {
+    @include flex-column($spacing-sm);
+    margin: 0;
+    padding: $spacing-md;
+    list-style: none;
+  }
+
+  /* Name and count on one line; the bar underneath shows the share against the leader. */
+  &__rank-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: $spacing-2xs $spacing-sm;
+    font-size: $font-size-sm;
+  }
+
+  &__rank-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: $color-ink;
+  }
+
+  &__rank-count {
+    font-weight: $font-weight-semibold;
+    color: $color-text-muted;
+  }
+
+  &__rank-bar {
+    grid-column: 1 / -1;
+    height: 4px;
+    background: $color-primary;
+    border-radius: $radius-pill;
+    opacity: 0.8;
+  }
+
+  &__muted {
+    margin: 0;
+    padding: $spacing-md;
+  }
+}

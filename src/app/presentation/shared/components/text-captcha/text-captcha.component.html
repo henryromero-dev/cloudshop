@@ -1,0 +1,48 @@
+<div class="text-captcha">
+  <div class="text-captcha__header">
+    <mat-icon aria-hidden="true">verified_user</mat-icon>
+    <span>{{ 'auth.register.text_captcha_title' | transloco }}</span>
+    <button
+      type="button"
+      mat-icon-button
+      class="text-captcha__refresh"
+      [attr.aria-label]="'auth.register.text_captcha_refresh' | transloco"
+      (click)="reset()"
+    >
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </div>
+
+  <div class="text-captcha__body">
+    <div class="text-captcha__picture">
+      @if (challenge(); as current) {
+        <img
+          class="text-captcha__image"
+          [src]="current.image"
+          [alt]="'auth.register.text_captcha_alt' | transloco"
+          width="186"
+          height="64"
+          draggable="false"
+        />
+      } @else {
+        <span class="text-captcha__placeholder" aria-hidden="true"></span>
+      }
+    </div>
+
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>{{ 'auth.register.text_captcha_label' | transloco }}</mat-label>
+      <input
+        matInput
+        type="text"
+        inputmode="text"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        maxlength="8"
+        placeholder="ABCDE"
+        [value]="typed()"
+        (input)="onInput($event)"
+      />
+    </mat-form-field>
+  </div>
+</div>
