@@ -1,0 +1,62 @@
+<div class="text-toolbar" role="toolbar" [attr.aria-label]="'backoffice.magazine.text.toolbar' | transloco">
+  @if (!ready()) {
+    <p class="text-toolbar__hint">{{ 'backoffice.magazine.text.hint' | transloco }}</p>
+  }
+
+  <div class="tool-strip__row">
+    <button type="button" mat-icon-button class="tool-strip__button" [disabled]="!ready()" [class.tool-strip__button--active]="active().bold" [attr.aria-label]="'backoffice.magazine.text.bold' | transloco" (click)="bold()">
+      <mat-icon>format_bold</mat-icon>
+    </button>
+    <button type="button" mat-icon-button class="tool-strip__button" [disabled]="!ready()" [class.tool-strip__button--active]="active().italic" [attr.aria-label]="'backoffice.magazine.text.italic' | transloco" (click)="italic()">
+      <mat-icon>format_italic</mat-icon>
+    </button>
+    <button type="button" mat-icon-button class="tool-strip__button" [disabled]="!ready()" [class.tool-strip__button--active]="active().underline" [attr.aria-label]="'backoffice.magazine.text.underline' | transloco" (click)="underline()">
+      <mat-icon>format_underlined</mat-icon>
+    </button>
+    <button type="button" mat-icon-button class="tool-strip__button" [disabled]="!ready()" [class.tool-strip__button--active]="active().strike" [attr.aria-label]="'backoffice.magazine.text.strike' | transloco" (click)="strike()">
+      <mat-icon>strikethrough_s</mat-icon>
+    </button>
+    <button type="button" mat-icon-button class="tool-strip__button" [disabled]="!ready()" [class.tool-strip__button--active]="active().link" [attr.aria-label]="'backoffice.magazine.text.link' | transloco" (click)="openLink()">
+      <mat-icon>link</mat-icon>
+    </button>
+    <button type="button" mat-icon-button class="tool-strip__button" [disabled]="!ready()" [attr.aria-label]="'backoffice.magazine.text.clear' | transloco" (click)="clearFormat()">
+      <mat-icon>format_clear</mat-icon>
+    </button>
+  </div>
+
+  <div class="tool-strip__row">
+    <button type="button" mat-icon-button class="tool-strip__button" [disabled]="!ready()" [class.tool-strip__button--active]="active().h1" [attr.aria-label]="'backoffice.magazine.text.h1' | transloco" (click)="heading(1)">
+      <mat-icon>looks_one</mat-icon>
+    </button>
+    <button type="button" mat-icon-button class="tool-strip__button" [disabled]="!ready()" [class.tool-strip__button--active]="active().h2" [attr.aria-label]="'backoffice.magazine.text.h2' | transloco" (click)="heading(2)">
+      <mat-icon>looks_two</mat-icon>
+    </button>
+    <button type="button" mat-icon-button class="tool-strip__button" [disabled]="!ready()" [class.tool-strip__button--active]="active().h3" [attr.aria-label]="'backoffice.magazine.text.h3' | transloco" (click)="heading(3)">
+      <mat-icon>looks_3</mat-icon>
+    </button>
+    <button type="button" mat-icon-button class="tool-strip__button" [disabled]="!ready()" [class.tool-strip__button--active]="active().bullet" [attr.aria-label]="'backoffice.magazine.text.bullets' | transloco" (click)="bulletList()">
+      <mat-icon>format_list_bulleted</mat-icon>
+    </button>
+    <button type="button" mat-icon-button class="tool-strip__button" [disabled]="!ready()" [class.tool-strip__button--active]="active().ordered" [attr.aria-label]="'backoffice.magazine.text.numbers' | transloco" (click)="orderedList()">
+      <mat-icon>format_list_numbered</mat-icon>
+    </button>
+    <button type="button" mat-icon-button class="tool-strip__button" [disabled]="!ready()" [class.tool-strip__button--active]="active().quote" [attr.aria-label]="'backoffice.magazine.text.quote' | transloco" (click)="blockquote()">
+      <mat-icon>format_quote</mat-icon>
+    </button>
+  </div>
+
+  @if (ready()) {
+    <cs-color-field [label]="'backoffice.magazine.text.selection_color' | transloco" [value]="color()" (valueChange)="setColor($event)" />
+  }
+
+  @if (showLink()) {
+    <div class="text-toolbar__link">
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'backoffice.magazine.text.link_url' | transloco }}</mat-label>
+        <input matInput type="url" placeholder="https://" [ngModel]="linkUrl()" (ngModelChange)="linkUrl.set($event)" (keydown.enter)="applyLink()" />
+      </mat-form-field>
+      <button type="button" mat-flat-button (click)="applyLink()">{{ 'common.save_changes' | transloco }}</button>
+      <button type="button" mat-button (click)="removeLink()">{{ 'backoffice.magazine.text.remove_link' | transloco }}</button>
+    </div>
+  }
+</div>

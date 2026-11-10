@@ -1,0 +1,77 @@
+@use 'styles/index' as *;
+
+.magazine-editor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  height: 100vh;
+  height: 100dvh;
+  padding: $spacing-lg;
+
+  @include respond-below($breakpoint-md) {
+    height: auto;
+    min-height: 100dvh;
+    padding: $spacing-md;
+  }
+
+  &__header {
+    flex: none;
+    flex-wrap: nowrap;
+    margin-bottom: 0;
+
+    @include respond-below($breakpoint-md) {
+      flex-wrap: wrap;
+    }
+  }
+
+  &__title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @include respond-below($breakpoint-md) {
+      flex: 1 1 0;
+    }
+  }
+
+  &__body {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 280px minmax(0, 1fr) 320px;
+    gap: $spacing-lg;
+    min-height: 0;
+
+    @include respond-below($breakpoint-lg) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__side {
+    min-width: 0;
+    min-height: 0;
+    padding-right: $spacing-xs;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+
+    &--start {
+      padding-right: 0;
+      padding-left: $spacing-xs;
+      direction: rtl;
+    }
+  }
+
+  &__content {
+    display: block;
+    direction: ltr;
+  }
+
+  &__stage {
+    min-height: 420px;
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+}

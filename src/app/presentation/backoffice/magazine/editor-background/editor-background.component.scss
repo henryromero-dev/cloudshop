@@ -1,0 +1,28 @@
+@use 'styles/index' as *;
+
+.editor-background {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-sm;
+
+  &__stop {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2xs;
+  }
+
+  &__stop-color {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__stop-at {
+    width: 80px;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $spacing-xs;
+  }
+}

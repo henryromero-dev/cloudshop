@@ -32,6 +32,16 @@
     @include respond-below($breakpoint-sm) {
       padding: $spacing-sm $spacing-md;
     }
+
+    &--compact {
+      padding: $spacing-xs $spacing-md;
+      font-size: $font-size-base;
+
+      &::before {
+        width: 3px;
+        height: 14px;
+      }
+    }
   }
 
   &__body {
@@ -39,6 +49,61 @@
 
     @include respond-below($breakpoint-sm) {
       padding: $spacing-md;
+    }
+  }
+}
+
+.tool-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-2xs;
+
+  &__label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $color-text-light;
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    background: $color-bg-secondary;
+  }
+
+  &__button {
+    --mat-icon-button-state-layer-size: 36px;
+    --mat-icon-button-icon-size: 20px;
+    padding: 8px;
+    border-radius: $radius-xs;
+
+    &--active {
+      --mat-icon-button-icon-color: #{$color-white};
+      background: $color-ink;
+    }
+
+    &--danger {
+      --mat-icon-button-icon-color: #{$color-error};
+    }
+  }
+
+  &__option {
+    --mat-button-text-container-height: 32px;
+    --mat-button-text-label-text-color: #{$color-text};
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 $spacing-xs;
+    border-radius: $radius-xs;
+
+    &--active {
+      --mat-button-text-label-text-color: #{$color-white};
+      background: $color-ink;
     }
   }
 }

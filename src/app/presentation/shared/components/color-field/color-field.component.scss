@@ -1,0 +1,16 @@
+@use 'styles/index' as *;
+
+.color-field {
+  width: 100%;
+
+  &__swatch {
+    width: 32px;
+    height: 28px;
+    margin-right: $spacing-xs;
+    padding: 0;
+    border: 1px solid $color-input-border;
+    border-radius: $radius-xs;
+    background: none;
+    cursor: pointer;
+  }
+}

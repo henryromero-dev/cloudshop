@@ -36,7 +36,21 @@
     "upload_image": "Enviar imagem",
     "yes": "Sim",
     "uploading": "Enviando…",
-    "download_pdf": "Baixar PDF"
+    "download_pdf": "Baixar PDF",
+    "media_library": {
+      "title": "Biblioteca de imagens",
+      "upload": "Enviar nova",
+      "open": "Biblioteca",
+      "empty": "Ainda não há imagens. Envie a primeira.",
+      "load_more": "Carregar mais",
+      "select": "Usar esta imagem",
+      "search": "Buscar por nome",
+      "date_from": "De",
+      "date_to": "Até",
+      "clear": "Limpar filtros",
+      "no_results": "Nenhuma imagem corresponde a esses filtros.",
+      "count": "{{count}} imagens"
+    }
   },
   "errors": {
     "unexpected": "Algo deu errado. Tente novamente.",
@@ -125,7 +139,8 @@
       "orders": "Meus pedidos",
       "backoffice": "Backoffice",
       "account": "Conta",
-      "register": "Cadastrar"
+      "register": "Cadastrar",
+      "magazine": "Revista"
     },
     "home": {
       "hero_alt": "Look da nova temporada da Baddies",
@@ -360,6 +375,14 @@
       "title": "Site em construção",
       "message": "Estamos preparando algo novo para você. Volte em breve.",
       "admin_notice": "O modo site em construção está ativo: os visitantes veem só uma página de aviso. Você vê o site porque é administrador."
+    },
+    "magazine": {
+      "title": "Revista",
+      "empty": "Em breve, novas páginas.",
+      "navigation": "Páginas da revista",
+      "previous": "Página anterior",
+      "next": "Próxima página",
+      "page_of": "{{current}} / {{total}}"
     }
   },
   "auth": {
@@ -412,7 +435,8 @@
       "content": "Conteúdo",
       "texts": "Textos do site",
       "settings": "Configurações",
-      "notifications": "Notificações"
+      "notifications": "Notificações",
+      "magazine": "Revista"
     },
     "analytics": {
       "title": "Visitas",
@@ -652,6 +676,163 @@
       "order_email": "E-mail para avisos de compra",
       "order_email_hint": "Recebe um aviso a cada compra. Vazio: sem avisos.",
       "saved": "Configurações salvas."
+    },
+    "magazine": {
+      "title": "Revista",
+      "intro": "Crie as páginas da revista da loja. Os visitantes leem as páginas publicadas em ordem, rolando de uma para a próxima.",
+      "view_public": "Ver revista",
+      "add_page": "Nova página",
+      "new_page_title": "Página {{number}}",
+      "published": "Página publicada.",
+      "unpublished": "Página oculta para os visitantes.",
+      "deleted": "Página excluída.",
+      "delete_title": "Excluir página",
+      "delete_message": "Esta página e suas imagens serão excluídas. Esta ação não pode ser desfeita.",
+      "status_published": "Publicada",
+      "status_draft": "Rascunho",
+      "publish": "Publicada",
+      "empty": "Ainda não há páginas. Crie a primeira.",
+      "page_title": "Nome da página",
+      "undo": "Desfazer",
+      "redo": "Refazer",
+      "layers": "Camadas",
+      "layers_hint": "O topo da lista fica na frente. Arraste para mudar a ordem de empilhamento.",
+      "properties": "Propriedades",
+      "add": "Adicionar",
+      "add_image": "Adicionar imagem",
+      "zoom_in": "Aumentar zoom",
+      "zoom_out": "Diminuir zoom",
+      "zoom_fit": "Ajustar à tela",
+      "page_settings": "Página",
+      "ratio": "Formato da página",
+      "ratios": {
+        "portrait_3_4": "Retrato 3:4",
+        "portrait_4_5": "Retrato 4:5",
+        "square": "Quadrado 1:1",
+        "landscape_4_3": "Paisagem 4:3",
+        "landscape_16_9": "Paisagem 16:9"
+      },
+      "selected_count": "{{count}} elementos",
+      "order": "Ordem de empilhamento",
+      "z": {
+        "front": "Trazer para a frente",
+        "forward": "Avançar um nível",
+        "backward": "Recuar um nível",
+        "back": "Enviar para trás",
+        "level": "Nível {{level}} de {{total}}",
+        "title": "Nível de empilhamento (z-index)"
+      },
+      "align": "Alinhar",
+      "aligns": {
+        "left": "Alinhar à esquerda",
+        "hcenter": "Centralizar horizontalmente",
+        "right": "Alinhar à direita",
+        "top": "Alinhar ao topo",
+        "vcenter": "Centralizar verticalmente",
+        "bottom": "Alinhar à base"
+      },
+      "duplicate": "Duplicar",
+      "lock": "Bloquear",
+      "hide": "Ocultar",
+      "frame": "Posição e tamanho",
+      "rotation": "Rotação",
+      "opacity": "Opacidade",
+      "radius": "Raio dos cantos",
+      "fit": {
+        "cover": "Cobrir",
+        "contain": "Conter"
+      },
+      "types": {
+        "text": "Texto",
+        "image": "Imagem",
+        "shape": "Forma"
+      },
+      "text": {
+        "title": "Texto",
+        "font": "Fonte",
+        "size": "Tamanho",
+        "line_height": "Entrelinha",
+        "spacing": "Espaçamento de letras",
+        "align": "Alinhamento do texto",
+        "aligns": {
+          "left": "Esquerda",
+          "center": "Centro",
+          "right": "Direita",
+          "justify": "Justificado"
+        },
+        "color": "Cor do texto",
+        "source": "Editar HTML",
+        "source_hint": "Apenas tags básicas são mantidas: parágrafos, títulos, listas, negrito, itálico, links e cores.",
+        "toolbar": "Formatação de texto",
+        "hint": "Clique duas vezes no texto da página para formatá-lo.",
+        "bold": "Negrito",
+        "italic": "Itálico",
+        "underline": "Sublinhado",
+        "strike": "Tachado",
+        "link": "Link",
+        "clear": "Limpar formatação",
+        "h1": "Título 1",
+        "h2": "Título 2",
+        "h3": "Título 3",
+        "bullets": "Lista com marcadores",
+        "numbers": "Lista numerada",
+        "quote": "Citação",
+        "selection_color": "Cor da seleção",
+        "link_url": "Endereço",
+        "remove_link": "Remover link"
+      },
+      "image": {
+        "replace": "Trocar imagem",
+        "alt": "Descrição (texto alternativo)",
+        "fit": "Ajuste da imagem"
+      },
+      "shape": {
+        "kind": "Tipo de forma",
+        "rect": "Retângulo",
+        "ellipse": "Elipse",
+        "no_fill": "Sem preenchimento",
+        "fill": "Preenchimento",
+        "stroke": "Cor da borda",
+        "stroke_width": "Espessura da borda",
+        "star": "Estrela",
+        "heart": "Coração"
+      },
+      "background": {
+        "title": "Fundo",
+        "color": "Cor",
+        "gradient": "Degradê",
+        "image": "Imagem",
+        "color_label": "Cor de fundo",
+        "angle": "Ângulo (graus)",
+        "stop": "Cor {{number}}",
+        "add_stop": "Adicionar cor",
+        "upload": "Enviar imagem de fundo",
+        "fit": "Ajuste da imagem",
+        "fallback_color": "Cor atrás da imagem"
+      },
+      "save_status": {
+        "saved": "Salvo",
+        "saving": "Salvando…",
+        "dirty": "Alterações não salvas",
+        "error": "Não foi possível salvar"
+      },
+      "stage_hint": "Clique para selecionar · Shift para somar · Duplo clique no texto para editá-lo · Segure Alt para desativar o ímã",
+      "animation": {
+        "title": "Animação",
+        "type": "Efeito de entrada",
+        "duration": "Duração (ms)",
+        "delay": "Atraso (ms)",
+        "preview": "Ver animações",
+        "types": {
+          "none": "Nenhuma",
+          "fade": "Aparecer",
+          "slide-up": "Subir",
+          "slide-down": "Descer",
+          "slide-left": "Entrar pela direita",
+          "slide-right": "Entrar pela esquerda",
+          "zoom": "Aproximar"
+        }
+      }
     }
   },
   "details": {

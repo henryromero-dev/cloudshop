@@ -1,0 +1,19 @@
+@use 'styles/index' as *;
+
+.text-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-xs;
+
+  &__hint {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $spacing-xs;
+  }
+}

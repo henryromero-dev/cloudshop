@@ -1,0 +1,63 @@
+<section class="page">
+  <cs-loading-overlay [visible]="isBusy()" />
+
+  <header class="page__header">
+    <h1 class="page__title">{{ 'backoffice.magazine.title' | transloco }}</h1>
+    <span class="page__spacer"></span>
+    <a mat-stroked-button href="/magazine" target="_blank" rel="noopener">
+      <mat-icon>open_in_new</mat-icon>
+      {{ 'backoffice.magazine.view_public' | transloco }}
+    </a>
+    <button type="button" mat-flat-button (click)="create()">
+      <mat-icon>add</mat-icon>
+      {{ 'backoffice.magazine.add_page' | transloco }}
+    </button>
+  </header>
+
+  <p class="magazine-list__intro">{{ 'backoffice.magazine.intro' | transloco }}</p>
+
+  <div class="magazine-list__grid">
+    @for (page of pages(); track page.id) {
+      <article class="magazine-list__card">
+        <button
+          type="button"
+          class="magazine-list__thumb"
+          [attr.aria-label]="'common.edit' | transloco"
+          (click)="edit(page)"
+        >
+          <span class="magazine-list__sheet" [style.--magazine-ratio]="page.doc.ratio">
+            <cs-magazine-page [doc]="page.doc" />
+          </span>
+          <span class="badge magazine-list__status" [class.badge--success]="page.published">
+            {{ (page.published ? 'backoffice.magazine.status_published' : 'backoffice.magazine.status_draft') | transloco }}
+          </span>
+        </button>
+
+        <div class="magazine-list__body">
+          <h2 class="magazine-list__name">{{ page.title }}</h2>
+          <div class="magazine-list__footer">
+            <mat-slide-toggle
+              [checked]="page.published"
+              [attr.aria-label]="'backoffice.magazine.publish' | transloco"
+              (change)="setPublished(page, $event.checked)"
+            >
+              {{ 'backoffice.magazine.publish' | transloco }}
+            </mat-slide-toggle>
+            <span class="magazine-list__actions">
+              <button type="button" mat-icon-button class="tone--info" [attr.aria-label]="'common.edit' | transloco" (click)="edit(page)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button type="button" mat-icon-button class="tone--danger" [attr.aria-label]="'common.delete' | transloco" (click)="remove(page)">
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </span>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+
+  @if (pages().length === 0 && !isBusy()) {
+    <p class="data-table__empty">{{ 'backoffice.magazine.empty' | transloco }}</p>
+  }
+</section>

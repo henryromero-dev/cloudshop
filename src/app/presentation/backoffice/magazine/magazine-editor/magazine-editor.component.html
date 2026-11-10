@@ -1,0 +1,48 @@
+<section class="magazine-editor">
+  <cs-loading-overlay [visible]="isLoading()" />
+
+  <header class="page__header magazine-editor__header">
+    <a mat-icon-button routerLink="/backoffice/magazine" [attr.aria-label]="'common.back' | transloco">
+      <mat-icon>arrow_back</mat-icon>
+    </a>
+    <h1 class="page__title magazine-editor__title">{{ store.title() }}</h1>
+    <span class="badge" [class]="statusBadge()" role="status">
+      {{ 'backoffice.magazine.save_status.' + store.status() | transloco }}
+    </span>
+    <span class="page__spacer"></span>
+    <button
+      type="button"
+      mat-icon-button
+      [disabled]="preview.previewing()"
+      [matTooltip]="'backoffice.magazine.animation.preview' | transloco"
+      [attr.aria-label]="'backoffice.magazine.animation.preview' | transloco"
+      (click)="preview.play(store.doc())"
+    >
+      <mat-icon>play_circle</mat-icon>
+    </button>
+    <button type="button" mat-icon-button [disabled]="!store.canUndo()" [attr.aria-label]="'backoffice.magazine.undo' | transloco" (click)="store.undo()">
+      <mat-icon>undo</mat-icon>
+    </button>
+    <button type="button" mat-icon-button [disabled]="!store.canRedo()" [attr.aria-label]="'backoffice.magazine.redo' | transloco" (click)="store.redo()">
+      <mat-icon>redo</mat-icon>
+    </button>
+    <mat-slide-toggle [checked]="store.published()" (change)="store.setPublished($event.checked)">
+      {{ 'backoffice.magazine.publish' | transloco }}
+    </mat-slide-toggle>
+    <button type="button" mat-flat-button [disabled]="!store.isDirty() || store.status() === 'saving'" (click)="store.saveNow()">
+      {{ 'common.save_changes' | transloco }}
+    </button>
+  </header>
+
+  @if (isReady()) {
+    <div class="magazine-editor__body">
+      <aside class="magazine-editor__side magazine-editor__side--start" [attr.aria-label]="'backoffice.magazine.layers' | transloco">
+        <cs-editor-layers class="magazine-editor__content" />
+      </aside>
+      <cs-editor-stage class="magazine-editor__stage panel" />
+      <aside class="magazine-editor__side" [attr.aria-label]="'backoffice.magazine.properties' | transloco">
+        <cs-editor-properties class="magazine-editor__content" />
+      </aside>
+    </div>
+  }
+</section>

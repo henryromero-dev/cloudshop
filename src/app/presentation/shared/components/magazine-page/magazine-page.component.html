@@ -1,0 +1,39 @@
+<div class="magazine-page" [class.magazine-page--revealed]="revealed()" [style.aspect-ratio]="doc().ratio">
+  <div class="magazine-page__background" [style]="layers().base"></div>
+  @if (layers().image; as picture) {
+    <div class="magazine-page__background" [style]="picture"></div>
+  }
+  @for (item of items(); track item.id) {
+    <div
+      class="magazine-page__element"
+      [class.magazine-page__element--concealed]="item.hidden"
+      [style]="item.style"
+    >
+      <div class="magazine-page__motion" [class]="item.motionClass" [style]="item.motionStyle">
+        @if (item.kind === 'text') {
+          <div class="magazine-page__text" [innerHTML]="item.element.html | richText"></div>
+        } @else if (item.kind === 'image') {
+          <img
+            class="magazine-page__image"
+            [src]="item.element.url"
+            [alt]="item.element.alt"
+            [style.object-fit]="item.element.fit"
+            [attr.loading]="eager() ? 'eager' : 'lazy'"
+            draggable="false"
+          />
+        } @else if (item.kind === 'shape' && item.shapePath) {
+          <svg class="magazine-page__shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              vector-effect="non-scaling-stroke"
+              stroke-linejoin="round"
+              [attr.d]="item.shapePath"
+              [attr.fill]="item.element.fill"
+              [attr.stroke]="item.element.strokeWidth > 0 ? item.element.stroke : 'none'"
+              [style.stroke-width]="item.element.strokeWidth / 10 + 'cqw'"
+            />
+          </svg>
+        }
+      </div>
+    </div>
+  }
+</div>

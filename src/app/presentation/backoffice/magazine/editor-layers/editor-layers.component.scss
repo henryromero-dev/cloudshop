@@ -1,0 +1,115 @@
+@use 'styles/index' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.editor-layers {
+  &__panel {
+    margin-bottom: $spacing-md;
+    box-shadow: none;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $spacing-sm;
+    padding: $spacing-sm;
+  }
+
+  &__hint {
+    margin: 0;
+    font-size: $font-size-xs;
+    line-height: 1.4;
+    color: $color-text-light;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2xs;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0 $spacing-2xs 0 $spacing-xs;
+    border-left: 3px solid transparent;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: rgba($color-primary-soft, 0.45);
+    }
+
+    &--selected,
+    &--selected:hover {
+      border-left-color: $color-primary;
+      background: $color-primary-soft;
+    }
+
+    &--hidden {
+      opacity: 0.5;
+    }
+
+    &--background {
+      margin-top: $spacing-xs;
+      border-top: 1px dashed $color-border;
+      border-radius: 0;
+      color: $color-text-muted;
+      cursor: default;
+
+      &:hover {
+        background: none;
+      }
+    }
+  }
+
+  &__level {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 $spacing-2xs;
+    border-radius: $radius-pill;
+    font-size: 11px;
+    font-weight: $font-weight-bold;
+    color: $color-text-muted;
+    background: $color-bg-tertiary;
+  }
+
+  &__type {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    color: $color-text-muted;
+  }
+
+  &__name {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    font-size: $font-size-sm;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__toggle {
+    --mat-icon-button-state-layer-size: 32px;
+    --mat-icon-button-icon-size: 18px;
+    --mat-icon-button-icon-color: #{$color-text-light};
+    flex: none;
+    padding: 7px;
+
+    &--on {
+      --mat-icon-button-icon-color: #{$color-primary};
+    }
+  }
+}

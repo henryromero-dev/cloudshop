@@ -1,0 +1,50 @@
+<section class="magazine" [style.--magazine-sticky.px]="stickyOffset()" [attr.aria-label]="'public.magazine.title' | transloco">
+  @if (total() > 0) {
+    @for (item of pages(); track item.id; let index = $index) {
+      <article class="magazine__slide" #slide [attr.aria-label]="item.title">
+        <div class="magazine__sheet" [class.magazine__sheet--wide]="item.doc.ratio >= 1" [style.--magazine-ratio]="item.doc.ratio">
+          @if (index >= rendered().from && index <= rendered().to) {
+            <cs-magazine-page [doc]="item.doc" [eager]="index === 0" [animate]="true" />
+          }
+        </div>
+      </article>
+    }
+
+    <div class="magazine__dock">
+      <nav class="magazine__nav" [attr.aria-label]="'public.magazine.navigation' | transloco">
+        <button
+          type="button"
+          mat-icon-button
+          class="magazine__arrow"
+          [disabled]="isFirst()"
+          [attr.aria-label]="'public.magazine.previous' | transloco"
+          (click)="go(-1)"
+        >
+          <mat-icon>keyboard_arrow_up</mat-icon>
+        </button>
+
+        <div class="magazine__position" role="status" [attr.aria-label]="'public.magazine.page_of' | transloco: { current: currentIndex() + 1, total: total() }">
+          <span class="magazine__progress" aria-hidden="true">
+            <span class="magazine__progress-bar" [style.width.%]="progress()"></span>
+          </span>
+        </div>
+
+        <button
+          type="button"
+          mat-icon-button
+          class="magazine__arrow"
+          [disabled]="isLast()"
+          [attr.aria-label]="'public.magazine.next' | transloco"
+          (click)="go(1)"
+        >
+          <mat-icon>keyboard_arrow_down</mat-icon>
+        </button>
+      </nav>
+    </div>
+  } @else if (!isLoading()) {
+    <div class="magazine__empty">
+      <h1 class="magazine__empty-title">{{ 'public.magazine.title' | transloco }}</h1>
+      <p class="magazine__empty-text">{{ 'public.magazine.empty' | transloco }}</p>
+    </div>
+  }
+</section>

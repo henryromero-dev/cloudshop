@@ -1,0 +1,81 @@
+@use 'styles/index' as *;
+
+.magazine-list {
+  &__intro {
+    margin: 0 0 $spacing-lg;
+    color: $color-text-muted;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: $spacing-lg;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    background: $color-bg-card;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-color: $color-primary;
+    }
+  }
+
+  &__thumb {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: $spacing-lg;
+    border: 0;
+    background-color: $color-bg-brand;
+    cursor: pointer;
+  }
+
+  &__sheet {
+    --magazine-ratio: 0.75;
+    display: block;
+    width: min(100%, calc(var(--magazine-ratio) / 0.8 * 100%));
+    background: $color-white;
+    outline: 1px solid $color-border;
+  }
+
+  &__status {
+    position: absolute;
+    top: $spacing-sm;
+    left: $spacing-sm;
+  }
+
+  &__body {
+    display: grid;
+    gap: $spacing-xs;
+    padding: $spacing-sm $spacing-md $spacing-xs;
+  }
+
+  &__name {
+    margin: 0;
+    overflow: hidden;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-2xs;
+  }
+
+  &__actions {
+    display: flex;
+  }
+}

@@ -1,0 +1,325 @@
+@if (selected().length === 0) {
+  <section class="panel editor-properties__panel">
+    <h2 class="panel__header panel__header--compact">{{ 'backoffice.magazine.page_settings' | transloco }}</h2>
+    <div class="panel__body editor-properties__body">
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'backoffice.magazine.page_title' | transloco }}</mat-label>
+        <input matInput type="text" maxlength="120" [value]="store.title()" (change)="setTitle($event)" />
+      </mat-form-field>
+      <mat-form-field class="compact-field" subscriptSizing="dynamic">
+        <mat-label>{{ 'backoffice.magazine.ratio' | transloco }}</mat-label>
+        <mat-select [value]="ratio()" (selectionChange)="setRatio($event.value)">
+          @for (option of ratios; track option.id) {
+            <mat-option [value]="option.value">{{ 'backoffice.magazine.ratios.' + option.id | transloco }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </section>
+
+  <section class="panel editor-properties__panel">
+    <h2 class="panel__header panel__header--compact">{{ 'backoffice.magazine.background.title' | transloco }}</h2>
+    <div class="panel__body editor-properties__body">
+      <cs-editor-background />
+    </div>
+  </section>
+} @else {
+  <section class="panel editor-properties__panel">
+    <h2 class="panel__header panel__header--compact">
+      @if (single(); as element) {
+        {{ 'backoffice.magazine.types.' + element.type | transloco }}
+      } @else {
+        {{ 'backoffice.magazine.selected_count' | transloco: { count: selected().length } }}
+      }
+    </h2>
+    <div class="panel__body editor-properties__body">
+      <div class="tool-strip">
+        <span class="tool-strip__label">{{ 'backoffice.magazine.order' | transloco }}</span>
+        <div class="tool-strip__row" role="group" [attr.aria-label]="'backoffice.magazine.order' | transloco">
+          <button type="button" mat-icon-button class="tool-strip__button" [matTooltip]="'backoffice.magazine.z.front' | transloco" [attr.aria-label]="'backoffice.magazine.z.front' | transloco" (click)="store.bringToFront()">
+            <mat-icon>flip_to_front</mat-icon>
+          </button>
+          <button type="button" mat-icon-button class="tool-strip__button" [matTooltip]="'backoffice.magazine.z.forward' | transloco" [attr.aria-label]="'backoffice.magazine.z.forward' | transloco" (click)="store.bringForward()">
+            <mat-icon>arrow_upward</mat-icon>
+          </button>
+          <button type="button" mat-icon-button class="tool-strip__button" [matTooltip]="'backoffice.magazine.z.backward' | transloco" [attr.aria-label]="'backoffice.magazine.z.backward' | transloco" (click)="store.sendBackward()">
+            <mat-icon>arrow_downward</mat-icon>
+          </button>
+          <button type="button" mat-icon-button class="tool-strip__button" [matTooltip]="'backoffice.magazine.z.back' | transloco" [attr.aria-label]="'backoffice.magazine.z.back' | transloco" (click)="store.sendToBack()">
+            <mat-icon>flip_to_back</mat-icon>
+          </button>
+          @if (single()) {
+            <span class="editor-properties__level">{{ 'backoffice.magazine.z.level' | transloco: { level: level(), total: levels() } }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="tool-strip">
+        <span class="tool-strip__label">{{ 'backoffice.magazine.align' | transloco }}</span>
+        <div class="tool-strip__row" role="group" [attr.aria-label]="'backoffice.magazine.align' | transloco">
+          @for (option of alignEdges; track option.edge) {
+            <button
+              type="button"
+              mat-icon-button
+              class="tool-strip__button"
+              [matTooltip]="'backoffice.magazine.aligns.' + option.edge | transloco"
+              [attr.aria-label]="'backoffice.magazine.aligns.' + option.edge | transloco"
+              (click)="store.align(option.edge)"
+            >
+              <mat-icon>{{ option.icon }}</mat-icon>
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="tool-strip">
+        <span class="tool-strip__label">{{ 'common.actions' | transloco }}</span>
+        <div class="tool-strip__row" role="group" [attr.aria-label]="'common.actions' | transloco">
+          <button type="button" mat-icon-button class="tool-strip__button" [matTooltip]="'backoffice.magazine.duplicate' | transloco" [attr.aria-label]="'backoffice.magazine.duplicate' | transloco" (click)="store.duplicateSelected()">
+            <mat-icon>content_copy</mat-icon>
+          </button>
+          <button
+            type="button"
+            mat-icon-button
+            class="tool-strip__button"
+            [class.tool-strip__button--active]="allLocked()"
+            [attr.aria-pressed]="allLocked()"
+            [matTooltip]="'backoffice.magazine.lock' | transloco"
+            [attr.aria-label]="'backoffice.magazine.lock' | transloco"
+            (click)="patch('locked', !allLocked())"
+          >
+            <mat-icon>{{ allLocked() ? 'lock' : 'lock_open' }}</mat-icon>
+          </button>
+          <button
+            type="button"
+            mat-icon-button
+            class="tool-strip__button"
+            [class.tool-strip__button--active]="allHidden()"
+            [attr.aria-pressed]="allHidden()"
+            [matTooltip]="'backoffice.magazine.hide' | transloco"
+            [attr.aria-label]="'backoffice.magazine.hide' | transloco"
+            (click)="patch('hidden', !allHidden())"
+          >
+            <mat-icon>{{ allHidden() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <button type="button" mat-icon-button class="tool-strip__button tool-strip__button--danger" [matTooltip]="'common.delete' | transloco" [attr.aria-label]="'common.delete' | transloco" (click)="store.removeSelected()">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel editor-properties__panel">
+    <h2 class="panel__header panel__header--compact">{{ 'backoffice.magazine.animation.title' | transloco }}</h2>
+    <div class="panel__body editor-properties__body">
+      <mat-form-field class="compact-field" subscriptSizing="dynamic">
+        <mat-label>{{ 'backoffice.magazine.animation.type' | transloco }}</mat-label>
+        <mat-select [value]="animation().type" (selectionChange)="setAnimationType($event.value)">
+          @for (type of animationTypes; track type) {
+            <mat-option [value]="type">{{ 'backoffice.magazine.animation.types.' + type | transloco }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      @if (animation().type !== 'none') {
+        <div class="editor-properties__grid">
+          <mat-form-field class="compact-field" subscriptSizing="dynamic">
+            <mat-label>{{ 'backoffice.magazine.animation.duration' | transloco }}</mat-label>
+            <input matInput type="number" min="100" max="3000" step="100" [value]="animation().duration" (change)="setAnimationNumber('duration', $event, 100, 3000)" />
+          </mat-form-field>
+          <mat-form-field class="compact-field" subscriptSizing="dynamic">
+            <mat-label>{{ 'backoffice.magazine.animation.delay' | transloco }}</mat-label>
+            <input matInput type="number" min="0" max="5000" step="100" [value]="animation().delay" (change)="setAnimationNumber('delay', $event, 0, 5000)" />
+          </mat-form-field>
+        </div>
+      }
+      <button type="button" mat-stroked-button [disabled]="preview.previewing()" (click)="preview.play(store.doc())">
+        <mat-icon>play_arrow</mat-icon>
+        {{ 'backoffice.magazine.animation.preview' | transloco }}
+      </button>
+    </div>
+  </section>
+
+  @if (single(); as element) {
+    @if (frame(); as box) {
+      <section class="panel editor-properties__panel">
+        <h2 class="panel__header panel__header--compact">{{ 'backoffice.magazine.frame' | transloco }}</h2>
+        <div class="panel__body editor-properties__body">
+          <div class="editor-properties__grid">
+            @for (field of frameFields; track field.key) {
+              <mat-form-field class="compact-field" subscriptSizing="dynamic">
+                <mat-label>{{ field.labelKey ? (field.labelKey | transloco) : field.label }}</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  [min]="field.min"
+                  [max]="field.max"
+                  [step]="field.step"
+                  [value]="box[field.key]"
+                  (change)="patchNumber(field.key, $event, field.min, field.max)"
+                />
+              </mat-form-field>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (element.type === 'text') {
+      <section class="panel editor-properties__panel">
+        <h2 class="panel__header panel__header--compact">{{ 'backoffice.magazine.text.title' | transloco }}</h2>
+        <div class="panel__body editor-properties__body">
+          <mat-form-field class="compact-field" subscriptSizing="dynamic">
+            <mat-label>{{ 'backoffice.magazine.text.font' | transloco }}</mat-label>
+            <mat-select [value]="element.fontFamily" (selectionChange)="patch('fontFamily', $event.value)">
+              @for (font of fonts; track font) {
+                <mat-option [value]="font">{{ font }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <div class="editor-properties__grid">
+            <mat-form-field class="compact-field" subscriptSizing="dynamic">
+              <mat-label>{{ 'backoffice.magazine.text.size' | transloco }}</mat-label>
+              <input matInput type="number" min="0.5" max="60" step="0.1" [value]="element.fontSize" (change)="patchNumber('fontSize', $event, 0.5, 60)" />
+            </mat-form-field>
+            <mat-form-field class="compact-field" subscriptSizing="dynamic">
+              <mat-label>{{ 'backoffice.magazine.text.line_height' | transloco }}</mat-label>
+              <input matInput type="number" min="0.6" max="3" step="0.05" [value]="element.lineHeight" (change)="patchNumber('lineHeight', $event, 0.6, 3)" />
+            </mat-form-field>
+            <mat-form-field class="compact-field" subscriptSizing="dynamic">
+              <mat-label>{{ 'backoffice.magazine.text.spacing' | transloco }}</mat-label>
+              <input matInput type="number" min="-0.2" max="1" step="0.01" [value]="element.letterSpacing" (change)="patchNumber('letterSpacing', $event, -0.2, 1)" />
+            </mat-form-field>
+            <cs-color-field class="editor-properties__color" [label]="'backoffice.magazine.text.color' | transloco" [value]="element.color" (valueChange)="patch('color', $event)" />
+          </div>
+
+          <div class="tool-strip">
+            <span class="tool-strip__label">{{ 'backoffice.magazine.text.align' | transloco }}</span>
+            <div class="tool-strip__row" role="group" [attr.aria-label]="'backoffice.magazine.text.align' | transloco">
+              @for (align of aligns; track align) {
+                <button
+                  type="button"
+                  mat-icon-button
+                  class="tool-strip__button"
+                  [class.tool-strip__button--active]="element.align === align"
+                  [attr.aria-pressed]="element.align === align"
+                  [matTooltip]="'backoffice.magazine.text.aligns.' + align | transloco"
+                  [attr.aria-label]="'backoffice.magazine.text.aligns.' + align | transloco"
+                  (click)="patch('align', align)"
+                >
+                  <mat-icon>{{ alignIcons[align] }}</mat-icon>
+                </button>
+              }
+            </div>
+          </div>
+
+          <span class="tool-strip__label">{{ 'backoffice.magazine.text.toolbar' | transloco }}</span>
+          <cs-text-toolbar />
+
+          <mat-slide-toggle [checked]="showSource()" (change)="showSource.set($event.checked)">
+            {{ 'backoffice.magazine.text.source' | transloco }}
+          </mat-slide-toggle>
+          @if (showSource()) {
+            <mat-form-field subscriptSizing="dynamic">
+              <mat-label>HTML</mat-label>
+              <textarea
+                matInput
+                class="editor-properties__source"
+                rows="8"
+                spellcheck="false"
+                [value]="element.html"
+                (focus)="stopEditing()"
+                (change)="setText($event)"
+              ></textarea>
+              <mat-hint>{{ 'backoffice.magazine.text.source_hint' | transloco }}</mat-hint>
+            </mat-form-field>
+          }
+        </div>
+      </section>
+    } @else if (element.type === 'image') {
+      <section class="panel editor-properties__panel">
+        <h2 class="panel__header panel__header--compact">{{ 'backoffice.magazine.types.image' | transloco }}</h2>
+        <div class="panel__body editor-properties__body">
+          <cs-image-upload
+            [src]="element.url"
+            [compact]="true"
+            [removable]="false"
+            [library]="true"
+            labelKey="backoffice.magazine.image.replace"
+            (imageSelected)="patch('url', $event)"
+          />
+          <mat-form-field class="compact-field" subscriptSizing="dynamic">
+            <mat-label>{{ 'backoffice.magazine.image.alt' | transloco }}</mat-label>
+            <input matInput type="text" maxlength="200" [value]="element.alt" (change)="patchText('alt', $event)" />
+          </mat-form-field>
+          <div class="tool-strip">
+            <span class="tool-strip__label">{{ 'backoffice.magazine.image.fit' | transloco }}</span>
+            <div class="tool-strip__row" role="group" [attr.aria-label]="'backoffice.magazine.image.fit' | transloco">
+              @for (fit of fits; track fit) {
+                <button
+                  type="button"
+                  mat-button
+                  class="tool-strip__option"
+                  [class.tool-strip__option--active]="element.fit === fit"
+                  [attr.aria-pressed]="element.fit === fit"
+                  (click)="patch('fit', fit)"
+                >
+                  {{ 'backoffice.magazine.fit.' + fit | transloco }}
+                </button>
+              }
+            </div>
+          </div>
+          <mat-form-field class="compact-field" subscriptSizing="dynamic">
+            <mat-label>{{ 'backoffice.magazine.radius' | transloco }}</mat-label>
+            <input matInput type="number" min="0" max="50" step="1" [value]="element.radius" (change)="patchNumber('radius', $event, 0, 50)" />
+          </mat-form-field>
+        </div>
+      </section>
+    } @else {
+      <section class="panel editor-properties__panel">
+        <h2 class="panel__header panel__header--compact">{{ 'backoffice.magazine.types.shape' | transloco }}</h2>
+        <div class="panel__body editor-properties__body">
+          <div class="tool-strip">
+            <span class="tool-strip__label">{{ 'backoffice.magazine.shape.kind' | transloco }}</span>
+            <div class="tool-strip__row" role="group" [attr.aria-label]="'backoffice.magazine.shape.kind' | transloco">
+              @for (shape of shapes; track shape) {
+                <button
+                  type="button"
+                  mat-icon-button
+                  class="tool-strip__button"
+                  [class.tool-strip__button--active]="element.shape === shape"
+                  [attr.aria-pressed]="element.shape === shape"
+                  [matTooltip]="'backoffice.magazine.shape.' + shape | transloco"
+                  [attr.aria-label]="'backoffice.magazine.shape.' + shape | transloco"
+                  (click)="patch('shape', shape)"
+                >
+                  <mat-icon>{{ shapeIcons[shape] }}</mat-icon>
+                </button>
+              }
+            </div>
+          </div>
+          @let clear = element.fill === transparentColor;
+          <mat-checkbox [checked]="clear" (change)="toggleFill(element, $event.checked)">
+            {{ 'backoffice.magazine.shape.no_fill' | transloco }}
+          </mat-checkbox>
+          @if (!clear) {
+            <cs-color-field [label]="'backoffice.magazine.shape.fill' | transloco" [value]="element.fill" (valueChange)="patch('fill', $event)" />
+          }
+          <cs-color-field [label]="'backoffice.magazine.shape.stroke' | transloco" [value]="element.stroke" (valueChange)="patch('stroke', $event)" />
+          <div class="editor-properties__grid">
+            <mat-form-field class="compact-field" subscriptSizing="dynamic">
+              <mat-label>{{ 'backoffice.magazine.shape.stroke_width' | transloco }}</mat-label>
+              <input matInput type="number" min="0" max="20" step="0.5" [value]="element.strokeWidth" (change)="patchNumber('strokeWidth', $event, 0, 20)" />
+            </mat-form-field>
+            @if (element.shape === 'rect') {
+              <mat-form-field class="compact-field" subscriptSizing="dynamic">
+                <mat-label>{{ 'backoffice.magazine.radius' | transloco }}</mat-label>
+                <input matInput type="number" min="0" max="50" step="1" [value]="element.radius" (change)="patchNumber('radius', $event, 0, 50)" />
+              </mat-form-field>
+            }
+          </div>
+        </div>
+      </section>
+    }
+  }
+}

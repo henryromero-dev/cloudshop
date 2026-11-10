@@ -1,0 +1,224 @@
+@use 'styles/index' as *;
+
+:host {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+
+.editor-stage {
+  display: flex;
+  height: 100%;
+  overflow: auto;
+  padding: $spacing-xl;
+  background-color: $color-bg-brand;
+
+  &__page {
+    position: relative;
+    flex: none;
+    margin: auto;
+    background: $color-white;
+    outline: 1px solid $color-border;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    container-type: inline-size;
+  }
+
+  &__hit {
+    position: absolute;
+    box-sizing: border-box;
+    transform-origin: center;
+    cursor: move;
+
+    &:hover:not(&--editing) {
+      outline: 1px solid $color-accent;
+    }
+
+    &--locked {
+      cursor: default;
+    }
+
+    &--editing {
+      cursor: text;
+      outline: 1px dashed $color-primary;
+    }
+  }
+
+  &__frame {
+    position: absolute;
+    box-sizing: border-box;
+    border: 1.5px solid $color-primary;
+    pointer-events: none;
+    z-index: 1000;
+    transform-origin: center;
+  }
+
+  &__handle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid $color-primary;
+    border-radius: 3px;
+    background: $color-white;
+    pointer-events: auto;
+    touch-action: none;
+
+    &:hover {
+      background: $color-primary;
+    }
+
+    &--nw {
+      top: -6px;
+      left: -6px;
+      cursor: nwse-resize;
+    }
+
+    &--n {
+      top: -6px;
+      left: calc(50% - 6px);
+      cursor: ns-resize;
+    }
+
+    &--ne {
+      top: -6px;
+      right: -6px;
+      cursor: nesw-resize;
+    }
+
+    &--e {
+      top: calc(50% - 6px);
+      right: -6px;
+      cursor: ew-resize;
+    }
+
+    &--se {
+      right: -6px;
+      bottom: -6px;
+      cursor: nwse-resize;
+    }
+
+    &--s {
+      bottom: -6px;
+      left: calc(50% - 6px);
+      cursor: ns-resize;
+    }
+
+    &--sw {
+      bottom: -6px;
+      left: -6px;
+      cursor: nesw-resize;
+    }
+
+    &--w {
+      top: calc(50% - 6px);
+      left: -6px;
+      cursor: ew-resize;
+    }
+  }
+
+  &__rotate {
+    position: absolute;
+    top: -40px;
+    left: calc(50% - 13px);
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid $color-primary;
+    border-radius: $radius-round;
+    color: $color-primary;
+    background: $color-white;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: none;
+
+    &::after {
+      position: absolute;
+      top: 100%;
+      left: calc(50% - 0.75px);
+      width: 1.5px;
+      height: 12px;
+      background: $color-primary;
+      content: '';
+    }
+
+    &:hover {
+      color: $color-white;
+      background: $color-primary;
+    }
+  }
+
+  &__rotate-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+  }
+
+  &__guide {
+    position: absolute;
+    background: $color-primary;
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: 999;
+
+    &--vertical {
+      top: 0;
+      bottom: 0;
+      width: 1px;
+    }
+
+    &--horizontal {
+      right: 0;
+      left: 0;
+      height: 1px;
+    }
+  }
+
+  &__marquee {
+    position: absolute;
+    border: 1px solid $color-primary;
+    background: rgba($color-primary, 0.08);
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  &__hint {
+    position: absolute;
+    bottom: $spacing-md;
+    left: $spacing-md;
+    max-width: calc(100% - 220px);
+    margin: 0;
+    padding: $spacing-2xs $spacing-sm;
+    border-radius: $radius-pill;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    background: rgba($color-white, 0.85);
+    pointer-events: none;
+
+    @include respond-below($breakpoint-md) {
+      display: none;
+    }
+  }
+
+  &__zoom {
+    position: absolute;
+    bottom: $spacing-md;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: $radius-pill;
+    background: $color-bg-card;
+    border: 1px solid $color-border;
+    transform: translateX(-50%);
+  }
+
+  &__zoom-value {
+    min-width: 64px;
+    font-weight: $font-weight-semibold;
+  }
+}

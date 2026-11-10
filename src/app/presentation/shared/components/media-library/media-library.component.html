@@ -1,0 +1,73 @@
+<div class="media-library__header">
+  <h2 mat-dialog-title class="media-library__title">{{ 'common.media_library.title' | transloco }}</h2>
+  <span class="media-library__spacer"></span>
+  <cs-image-upload #uploader [headless]="true" [library]="true" (imageSelected)="choose($event)" />
+  <button type="button" mat-flat-button [disabled]="uploader.uploading()" (click)="uploader.open()">
+    <mat-icon>{{ uploader.uploading() ? 'hourglass_top' : 'upload' }}</mat-icon>
+    {{ (uploader.uploading() ? 'common.uploading' : 'common.media_library.upload') | transloco }}
+  </button>
+  <button type="button" mat-icon-button mat-dialog-close [attr.aria-label]="'common.close' | transloco">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<div class="media-library__filters" role="search">
+  <mat-form-field class="media-library__search compact-field" subscriptSizing="dynamic">
+    <mat-label>{{ 'common.media_library.search' | transloco }}</mat-label>
+    <mat-icon matIconPrefix>search</mat-icon>
+    <input matInput type="search" autocomplete="off" [value]="filters().q" (input)="setQuery($event)" />
+  </mat-form-field>
+
+  <div class="media-library__range">
+    <mat-form-field class="media-library__date compact-field" subscriptSizing="dynamic">
+      <mat-label>{{ 'common.media_library.date_from' | transloco }}</mat-label>
+      <input matInput type="date" [value]="filters().from" [max]="filters().to || null" (change)="setFrom($event)" />
+    </mat-form-field>
+    <mat-icon class="media-library__range-arrow" aria-hidden="true">arrow_forward</mat-icon>
+    <mat-form-field class="media-library__date compact-field" subscriptSizing="dynamic">
+      <mat-label>{{ 'common.media_library.date_to' | transloco }}</mat-label>
+      <input matInput type="date" [value]="filters().to" [min]="filters().from || null" (change)="setTo($event)" />
+    </mat-form-field>
+  </div>
+
+  @if (hasFilters()) {
+    <button type="button" mat-button (click)="clearFilters()">
+      <mat-icon>filter_alt_off</mat-icon>
+      {{ 'common.media_library.clear' | transloco }}
+    </button>
+  }
+
+  @if (loaded()) {
+    <span class="media-library__count" role="status">
+      {{ 'common.media_library.count' | transloco: { count: total() } }}
+    </span>
+  }
+</div>
+
+<mat-dialog-content class="media-library__content">
+  @if (loaded() && images().length === 0) {
+    <p class="media-library__empty">
+      {{ (hasFilters() ? 'common.media_library.no_results' : 'common.media_library.empty') | transloco }}
+    </p>
+  }
+
+  <div class="media-library__grid">
+    @for (image of images(); track image.url) {
+      <button type="button" class="media-library__pick" [attr.aria-label]="'common.media_library.select' | transloco" (click)="choose(image.url)">
+        <img class="media-library__image" [src]="image.url" alt="" loading="lazy" decoding="async" />
+        <span class="media-library__name">{{ image.name }}</span>
+        <span class="media-library__meta">
+          {{ image.bytes / 1024 | number: '1.0-0' }} KB · {{ image.uploadedAt | localizedDate: lang() }}
+        </span>
+      </button>
+    }
+  </div>
+
+  @if (hasMore()) {
+    <div class="media-library__more">
+      <button type="button" mat-stroked-button [disabled]="loading()" (click)="loadMore()">
+        {{ 'common.media_library.load_more' | transloco }}
+      </button>
+    </div>
+  }
+</mat-dialog-content>

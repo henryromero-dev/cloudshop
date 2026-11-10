@@ -68,6 +68,30 @@
   &__input {
     display: none;
   }
+
+  &--compact {
+    flex-wrap: nowrap;
+    gap: $spacing-sm;
+    align-items: center;
+
+    .image-upload__preview,
+    .image-upload__placeholder {
+      width: 56px;
+      height: 56px;
+      border-radius: $radius-sm;
+    }
+
+    .image-upload__loader {
+      border-radius: $radius-sm;
+    }
+
+    .image-upload__actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: $spacing-2xs;
+    }
+  }
 }
 
 .image-upload__problem {

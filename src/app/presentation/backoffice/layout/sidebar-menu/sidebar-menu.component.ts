@@ -45,7 +45,10 @@ export class SidebarMenuComponent {
     {
       labelKey: 'backoffice.menu.content',
       icon: 'edit_note',
-      items: [{ labelKey: 'backoffice.menu.texts', icon: 'text_fields', route: '/backoffice/content', exact: true }],
+      items: [
+        { labelKey: 'backoffice.menu.texts', icon: 'text_fields', route: '/backoffice/content', exact: true },
+        { labelKey: 'backoffice.menu.magazine', icon: 'auto_stories', route: '/backoffice/magazine', exact: false },
+      ],
     },
     {
       labelKey: 'backoffice.menu.orders',

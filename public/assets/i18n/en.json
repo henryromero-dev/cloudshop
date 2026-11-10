@@ -36,7 +36,21 @@
     "upload_image": "Upload image",
     "yes": "Yes",
     "uploading": "Uploading…",
-    "download_pdf": "Download PDF"
+    "download_pdf": "Download PDF",
+    "media_library": {
+      "title": "Image library",
+      "upload": "Upload new",
+      "open": "Library",
+      "empty": "There are no images yet. Upload the first one.",
+      "load_more": "Load more",
+      "select": "Use this image",
+      "search": "Search by name",
+      "date_from": "From",
+      "date_to": "To",
+      "clear": "Clear filters",
+      "no_results": "No images match these filters.",
+      "count": "{{count}} images"
+    }
   },
   "errors": {
     "unexpected": "Something went wrong. Please try again.",
@@ -125,7 +139,8 @@
       "orders": "My orders",
       "backoffice": "Back office",
       "account": "Account",
-      "register": "Sign up"
+      "register": "Sign up",
+      "magazine": "Magazine"
     },
     "home": {
       "hero_alt": "Baddies new season look",
@@ -360,6 +375,14 @@
       "title": "Under construction",
       "message": "We're preparing something new for you. Come back soon.",
       "admin_notice": "Under construction mode is on: visitors only see a notice page. You see the site because you are an admin."
+    },
+    "magazine": {
+      "title": "Magazine",
+      "empty": "New pages are coming soon.",
+      "navigation": "Magazine pages",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page_of": "{{current}} / {{total}}"
     }
   },
   "auth": {
@@ -412,7 +435,8 @@
       "content": "Content",
       "texts": "Site texts",
       "settings": "Settings",
-      "notifications": "Notifications"
+      "notifications": "Notifications",
+      "magazine": "Magazine"
     },
     "analytics": {
       "title": "Visits",
@@ -652,6 +676,163 @@
       "order_email": "Email for purchase alerts",
       "order_email_hint": "Gets a notice for each purchase. Empty: no notices.",
       "saved": "Settings saved."
+    },
+    "magazine": {
+      "title": "Magazine",
+      "intro": "Build the pages of the storefront magazine. Visitors read the published pages in order, scrolling from one to the next.",
+      "view_public": "View magazine",
+      "add_page": "New page",
+      "new_page_title": "Page {{number}}",
+      "published": "Page published.",
+      "unpublished": "Page hidden from visitors.",
+      "deleted": "Page deleted.",
+      "delete_title": "Delete page",
+      "delete_message": "This page and its pictures will be deleted. This cannot be undone.",
+      "status_published": "Published",
+      "status_draft": "Draft",
+      "publish": "Published",
+      "empty": "There are no pages yet. Create the first one.",
+      "page_title": "Page name",
+      "undo": "Undo",
+      "redo": "Redo",
+      "layers": "Layers",
+      "layers_hint": "The top of the list is in front. Drag to change the stacking order.",
+      "properties": "Properties",
+      "add": "Add",
+      "add_image": "Add image",
+      "zoom_in": "Zoom in",
+      "zoom_out": "Zoom out",
+      "zoom_fit": "Fit to screen",
+      "page_settings": "Page",
+      "ratio": "Page shape",
+      "ratios": {
+        "portrait_3_4": "Portrait 3:4",
+        "portrait_4_5": "Portrait 4:5",
+        "square": "Square 1:1",
+        "landscape_4_3": "Landscape 4:3",
+        "landscape_16_9": "Landscape 16:9"
+      },
+      "selected_count": "{{count}} elements",
+      "order": "Stacking order",
+      "z": {
+        "front": "Bring to front",
+        "forward": "Bring forward",
+        "backward": "Send backward",
+        "back": "Send to back",
+        "level": "Level {{level}} of {{total}}",
+        "title": "Stacking level (z-index)"
+      },
+      "align": "Align",
+      "aligns": {
+        "left": "Align left",
+        "hcenter": "Center horizontally",
+        "right": "Align right",
+        "top": "Align top",
+        "vcenter": "Center vertically",
+        "bottom": "Align bottom"
+      },
+      "duplicate": "Duplicate",
+      "lock": "Lock",
+      "hide": "Hide",
+      "frame": "Position and size",
+      "rotation": "Rotation",
+      "opacity": "Opacity",
+      "radius": "Corner radius",
+      "fit": {
+        "cover": "Cover",
+        "contain": "Contain"
+      },
+      "types": {
+        "text": "Text",
+        "image": "Image",
+        "shape": "Shape"
+      },
+      "text": {
+        "title": "Text",
+        "font": "Font",
+        "size": "Size",
+        "line_height": "Line height",
+        "spacing": "Letter spacing",
+        "align": "Text alignment",
+        "aligns": {
+          "left": "Left",
+          "center": "Center",
+          "right": "Right",
+          "justify": "Justify"
+        },
+        "color": "Text color",
+        "source": "Edit HTML",
+        "source_hint": "Only basic tags are kept: paragraphs, headings, lists, bold, italic, links and colors.",
+        "toolbar": "Text formatting",
+        "hint": "Double-click the text on the page to format it.",
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline",
+        "strike": "Strikethrough",
+        "link": "Link",
+        "clear": "Clear formatting",
+        "h1": "Heading 1",
+        "h2": "Heading 2",
+        "h3": "Heading 3",
+        "bullets": "Bulleted list",
+        "numbers": "Numbered list",
+        "quote": "Quote",
+        "selection_color": "Color of the selection",
+        "link_url": "Address",
+        "remove_link": "Remove link"
+      },
+      "image": {
+        "replace": "Replace image",
+        "alt": "Description (alt text)",
+        "fit": "Image fit"
+      },
+      "shape": {
+        "kind": "Shape type",
+        "rect": "Rectangle",
+        "ellipse": "Ellipse",
+        "no_fill": "No fill",
+        "fill": "Fill",
+        "stroke": "Border color",
+        "stroke_width": "Border width",
+        "star": "Star",
+        "heart": "Heart"
+      },
+      "background": {
+        "title": "Background",
+        "color": "Color",
+        "gradient": "Gradient",
+        "image": "Image",
+        "color_label": "Background color",
+        "angle": "Angle (degrees)",
+        "stop": "Color {{number}}",
+        "add_stop": "Add color",
+        "upload": "Upload background image",
+        "fit": "Image fit",
+        "fallback_color": "Color behind the image"
+      },
+      "save_status": {
+        "saved": "Saved",
+        "saving": "Saving…",
+        "dirty": "Unsaved changes",
+        "error": "Could not save"
+      },
+      "stage_hint": "Click to select · Shift to add · Double-click a text to edit · Hold Alt to turn snapping off",
+      "animation": {
+        "title": "Animation",
+        "type": "Entrance effect",
+        "duration": "Duration (ms)",
+        "delay": "Delay (ms)",
+        "preview": "Preview animations",
+        "types": {
+          "none": "None",
+          "fade": "Fade in",
+          "slide-up": "Slide up",
+          "slide-down": "Slide down",
+          "slide-left": "Slide in from the right",
+          "slide-right": "Slide in from the left",
+          "zoom": "Zoom in"
+        }
+      }
     }
   },
   "details": {

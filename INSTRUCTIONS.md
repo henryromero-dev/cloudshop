@@ -192,6 +192,12 @@ If nothing fits, flag it to whoever requested the change before inventing a new 
 
 No comments by default. When one is justified (hidden constraint, non-obvious invariant, the WHY), use JSDoc `/** */`, never inline `//`. Match the surrounding file's style.
 
+**Do not add comments to files that have none.** A file or area without comments stays without them: no JSDoc, `//` notes or section banners narrating what the code does. Name things so the code reads on its own. Adding comments to a file that had none is bad practice.
+
+### Reuse what exists, never duplicate it
+
+Before writing a component, helper, pipe, validator, mapper or style, search the codebase (by name, by concept and by a piece of the logic) for one that already does it, and use or extend it. Copying or re-implementing existing code is bad practice: if the existing piece almost fits, generalise it in the lowest layer that needs it (`shared/utils/`, `core/model/`, a global SCSS block) instead of forking it. Two copies of the same logic are two places to fix, and they drift apart.
+
 ---
 
 ## SCSS / BEM — Rules
@@ -312,6 +318,8 @@ npm test          # unit tests
 | Hardcoded user-visible strings | Transloco keys in all four languages |
 | `console.log` in production code | nothing, or a proper error handler |
 | Inline `//` comments | JSDoc, only when necessary |
+| Comments added to a file that has none | let the code read on its own; only the WHY, only when needed |
+| Copying or re-writing code that already exists | find it, reuse it or extend it in the lowest shared layer |
 | `as any` without justification | document why it is unavoidable |
 | Loose files beside subfolders | put them in a concern/type subfolder |
 
@@ -331,6 +339,7 @@ npm test          # unit tests
 - [ ] User-visible strings use `| transloco`; keys added to `en`, `es`, `pt`, `fr`
 - [ ] Specs added or updated; `npm test` and `npm run build` pass
 - [ ] No `console.log`, no unused imports
+- [ ] No comments added to files that had none; nothing duplicated that already existed (searched before writing)
 
 ## Settings (store-wide parameters)
 

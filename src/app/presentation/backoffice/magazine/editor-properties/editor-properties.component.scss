@@ -1,0 +1,52 @@
+@use 'styles/index' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.editor-properties {
+  &__panel {
+    margin-bottom: $spacing-md;
+    box-shadow: none;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $spacing-sm;
+    padding: $spacing-sm;
+  }
+
+  &__level {
+    margin-left: auto;
+    padding: 2px $spacing-sm;
+    border-radius: $radius-pill;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-muted;
+    background: $color-bg-tertiary;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $spacing-sm $spacing-xs;
+  }
+
+  &__color {
+    grid-column: 1 / -1;
+  }
+
+  &__source {
+    font-family: monospace;
+    font-size: $font-size-xs;
+  }
+}

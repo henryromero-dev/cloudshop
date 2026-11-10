@@ -1,0 +1,88 @@
+<section class="panel editor-layers__panel">
+  <h2 class="panel__header panel__header--compact">{{ 'backoffice.magazine.layers' | transloco }}</h2>
+  <div class="panel__body editor-layers__body">
+    <div class="tool-strip">
+      <span class="tool-strip__label">{{ 'backoffice.magazine.add' | transloco }}</span>
+      <div class="tool-strip__row" role="group" [attr.aria-label]="'backoffice.magazine.add' | transloco">
+        <button
+          type="button"
+          mat-icon-button
+          class="tool-strip__button"
+          [matTooltip]="'backoffice.magazine.types.text' | transloco"
+          [attr.aria-label]="'backoffice.magazine.types.text' | transloco"
+          (click)="addText()"
+        >
+          <mat-icon>title</mat-icon>
+        </button>
+        <button
+          type="button"
+          mat-icon-button
+          class="tool-strip__button"
+          [matTooltip]="'backoffice.magazine.add_image' | transloco"
+          [attr.aria-label]="'backoffice.magazine.add_image' | transloco"
+          (click)="chooseImage()"
+        >
+          <mat-icon>image</mat-icon>
+        </button>
+        @for (kind of shapeKinds; track kind) {
+          <button
+            type="button"
+            mat-icon-button
+            class="tool-strip__button"
+            [matTooltip]="'backoffice.magazine.shape.' + kind | transloco"
+            [attr.aria-label]="'backoffice.magazine.shape.' + kind | transloco"
+            (click)="addShape(kind)"
+          >
+            <mat-icon>{{ shapeIcons[kind] }}</mat-icon>
+          </button>
+        }
+      </div>
+    </div>
+
+    <p class="editor-layers__hint">{{ 'backoffice.magazine.layers_hint' | transloco }}</p>
+
+    <div class="editor-layers__list" cdkDropList (cdkDropListDropped)="drop($event)">
+      @for (row of rows(); track row.element.id) {
+        <div
+          class="editor-layers__row"
+          [class.editor-layers__row--selected]="row.selected"
+          [class.editor-layers__row--hidden]="row.element.hidden"
+          cdkDrag
+          cdkDragLockAxis="y"
+          (click)="select($event, row.element)"
+        >
+          <span class="editor-layers__level" [attr.title]="'backoffice.magazine.z.title' | transloco">{{ row.level }}</span>
+          <mat-icon class="editor-layers__type">{{ row.icon }}</mat-icon>
+          <span class="editor-layers__name">
+            {{ row.label || ('backoffice.magazine.types.' + row.element.type | transloco) }}
+          </span>
+          <button
+            type="button"
+            mat-icon-button
+            class="editor-layers__toggle"
+            [class.editor-layers__toggle--on]="row.element.hidden"
+            [attr.aria-label]="'backoffice.magazine.hide' | transloco"
+            (click)="$event.stopPropagation(); toggle('hidden', row.element)"
+          >
+            <mat-icon>{{ row.element.hidden ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <button
+            type="button"
+            mat-icon-button
+            class="editor-layers__toggle"
+            [class.editor-layers__toggle--on]="row.element.locked"
+            [attr.aria-label]="'backoffice.magazine.lock' | transloco"
+            (click)="$event.stopPropagation(); toggle('locked', row.element)"
+          >
+            <mat-icon>{{ row.element.locked ? 'lock' : 'lock_open' }}</mat-icon>
+          </button>
+        </div>
+      }
+      <div class="editor-layers__row editor-layers__row--background">
+        <span class="editor-layers__level">0</span>
+        <mat-icon class="editor-layers__type">wallpaper</mat-icon>
+        <span class="editor-layers__name">{{ 'backoffice.magazine.background.title' | transloco }}</span>
+      </div>
+    </div>
+  </div>
+</section>

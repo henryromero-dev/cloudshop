@@ -8,6 +8,7 @@ import { CheckoutRepository } from '../../core/ports/checkout.repository';
 import { CustomerRepository } from '../../core/ports/customer.repository';
 import { AnalyticsRepository } from '../../core/ports/analytics.repository';
 import { DashboardRepository } from '../../core/ports/dashboard.repository';
+import { MagazineRepository } from '../../core/ports/magazine.repository';
 import { MediaRepository } from '../../core/ports/media.repository';
 import { OrderRepository } from '../../core/ports/order.repository';
 import { PaymentGateway } from '../../core/ports/payment.gateway';
@@ -25,6 +26,7 @@ import { HttpCheckoutRepository } from '../http/http-checkout.repository';
 import { HttpCustomerRepository } from '../http/http-customer.repository';
 import { HttpAnalyticsRepository } from '../http/http-analytics.repository';
 import { HttpDashboardRepository } from '../http/http-dashboard.repository';
+import { HttpMagazineRepository } from '../http/http-magazine.repository';
 import { HttpMediaRepository } from '../http/http-media.repository';
 import { HttpOrderRepository } from '../http/http-order.repository';
 import { HttpProductRepository } from '../http/http-product.repository';
@@ -52,6 +54,7 @@ export function provideAdapters(apiUrl: string): Provider[] {
     { provide: ProfileRepository, useClass: HttpProfileRepository },
     { provide: CheckoutRepository, useClass: HttpCheckoutRepository },
     { provide: MediaRepository, useClass: HttpMediaRepository },
+    { provide: MagazineRepository, useClass: HttpMagazineRepository },
     { provide: PaymentGateway, useClass: PaypalPaymentGateway },
     { provide: CartRepository, useClass: HttpCartRepository },
     { provide: ContentRepository, useClass: HttpContentRepository },

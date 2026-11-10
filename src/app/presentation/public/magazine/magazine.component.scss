@@ -1,0 +1,110 @@
+@use 'styles/index' as *;
+
+.magazine {
+  --magazine-sticky: 72px;
+  position: relative;
+  background: $color-ink;
+
+  &__slide {
+    display: grid;
+    place-items: center;
+    min-height: calc(100dvh - var(--magazine-sticky));
+    scroll-margin-top: var(--magazine-sticky);
+  }
+
+  &__sheet {
+    --magazine-ratio: 0.75;
+    width: min(100%, calc((100dvh - var(--magazine-sticky)) * var(--magazine-ratio)));
+    aspect-ratio: var(--magazine-ratio);
+    background: rgba($color-white, 0.06);
+
+    &--wide {
+      width: 100%;
+    }
+  }
+
+  &__dock {
+    position: sticky;
+    bottom: $spacing-md;
+    z-index: 5;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    height: 0;
+    padding-right: $spacing-md;
+    pointer-events: none;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2xs;
+    padding: 2px $spacing-2xs;
+    border: 1px solid rgba($color-white, 0.14);
+    border-radius: $radius-pill;
+    color: $color-white;
+    background: rgba($color-ink, 0.72);
+    backdrop-filter: blur(12px);
+    transform: translateY(-100%);
+    pointer-events: auto;
+
+  }
+
+  &__arrow {
+    --mat-icon-button-state-layer-size: 32px;
+    --mat-icon-button-icon-size: 20px;
+    --mat-icon-button-icon-color: #{$color-white};
+    --mat-icon-button-disabled-icon-color: #{rgba($color-white, 0.3)};
+    transition: background-color 0.15s ease;
+
+    &:not(:disabled):hover {
+      background: rgba($color-white, 0.14);
+    }
+  }
+
+  &__position {
+    display: grid;
+    align-items: center;
+    width: 52px;
+    padding: 0 $spacing-2xs;
+  }
+
+  &__progress {
+    display: block;
+    height: 3px;
+    overflow: hidden;
+    border-radius: $radius-pill;
+    background: rgba($color-white, 0.18);
+  }
+
+  &__progress-bar {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: $color-primary;
+    transition: width 0.3s ease;
+  }
+
+  &__empty {
+    display: grid;
+    place-content: center;
+    gap: $spacing-xs;
+    min-height: calc(100dvh - var(--magazine-sticky));
+    padding: $spacing-lg;
+    text-align: center;
+    color: $color-white;
+  }
+
+  &__empty-title {
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-black;
+    text-transform: uppercase;
+  }
+
+  &__empty-text {
+    margin: 0;
+    color: $color-nav-item;
+  }
+}

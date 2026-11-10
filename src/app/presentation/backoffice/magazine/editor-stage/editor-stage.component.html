@@ -1,0 +1,70 @@
+<div class="editor-stage" #viewport (pointerdown)="onBackdropDown($event)">
+  <div class="editor-stage__page" #page [style.width.px]="pageWidth()">
+    <cs-magazine-page [doc]="store.doc()" [eager]="true" [hideIds]="editingIds()" [animate]="preview.previewing()" [autoplay]="true" />
+
+    <div class="editor-stage__overlay">
+      @for (hit of hits(); track hit.element.id) {
+        <div
+          class="editor-stage__hit"
+          [class.editor-stage__hit--locked]="hit.element.locked"
+          [class.editor-stage__hit--editing]="session.editingId() === hit.element.id"
+          [style]="hit.style"
+          (pointerdown)="onElementDown($event, hit.element)"
+          (dblclick)="onElementDoubleClick(hit.element)"
+        >
+          @if (session.editingId() === hit.element.id && hit.element.type === 'text') {
+            <cs-rich-text-editor [html]="hit.element.html" (htmlChange)="onTextChange(hit.element.id, $event)" />
+          }
+        </div>
+      }
+
+      @for (line of guides().vertical; track line) {
+        <span class="editor-stage__guide editor-stage__guide--vertical" [style.left.%]="line"></span>
+      }
+      @for (line of guides().horizontal; track line) {
+        <span class="editor-stage__guide editor-stage__guide--horizontal" [style.top.%]="line"></span>
+      }
+
+      @if (marquee(); as area) {
+        <span
+          class="editor-stage__marquee"
+          [style.left.%]="area.x"
+          [style.top.%]="area.y"
+          [style.width.%]="area.w"
+          [style.height.%]="area.h"
+        ></span>
+      }
+
+      @if (frameStyle(); as style) {
+        <div class="editor-stage__frame" [style]="style">
+          @if (showHandles()) {
+            @for (handle of handles; track handle) {
+              <span
+                class="editor-stage__handle"
+                [class]="'editor-stage__handle--' + handle"
+                (pointerdown)="onHandleDown($event, handle)"
+              ></span>
+            }
+            <span class="editor-stage__rotate" (pointerdown)="onRotateDown($event)">
+              <mat-icon class="editor-stage__rotate-icon">autorenew</mat-icon>
+            </span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<p class="editor-stage__hint">{{ 'backoffice.magazine.stage_hint' | transloco }}</p>
+
+<div class="editor-stage__zoom">
+  <button type="button" mat-icon-button [attr.aria-label]="'backoffice.magazine.zoom_out' | transloco" (click)="zoomOut()">
+    <mat-icon>remove</mat-icon>
+  </button>
+  <button type="button" mat-button class="editor-stage__zoom-value" [attr.aria-label]="'backoffice.magazine.zoom_fit' | transloco" (click)="zoomFit()">
+    {{ zoomLabel() }}
+  </button>
+  <button type="button" mat-icon-button [attr.aria-label]="'backoffice.magazine.zoom_in' | transloco" (click)="zoomIn()">
+    <mat-icon>add</mat-icon>
+  </button>
+</div>

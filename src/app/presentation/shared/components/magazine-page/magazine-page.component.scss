@@ -1,0 +1,188 @@
+@use 'styles/index' as *;
+
+cs-magazine-page {
+  display: block;
+  width: 100%;
+}
+
+.magazine-page {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  user-select: none;
+
+  &__background {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__element {
+    position: absolute;
+    box-sizing: border-box;
+    transform-origin: center;
+
+    &--concealed {
+      visibility: hidden;
+    }
+  }
+
+  &__motion {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+
+    &--fade,
+    &--slide-up,
+    &--slide-down,
+    &--slide-left,
+    &--slide-right,
+    &--zoom {
+      animation-duration: var(--magazine-duration, 600ms);
+      animation-delay: var(--magazine-delay, 0ms);
+      animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+      animation-fill-mode: both;
+      animation-play-state: paused;
+    }
+
+    &--fade {
+      animation-name: magazine-page-fade;
+    }
+
+    &--slide-up {
+      animation-name: magazine-page-slide-up;
+    }
+
+    &--slide-down {
+      animation-name: magazine-page-slide-down;
+    }
+
+    &--slide-left {
+      animation-name: magazine-page-slide-left;
+    }
+
+    &--slide-right {
+      animation-name: magazine-page-slide-right;
+    }
+
+    &--zoom {
+      animation-name: magazine-page-zoom;
+    }
+  }
+
+  &--revealed &__motion {
+    animation-play-state: running;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+
+  &__shape {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  &__text {
+    width: 100%;
+    height: 100%;
+    overflow-wrap: anywhere;
+    outline: none;
+
+    p,
+    h1,
+    h2,
+    h3,
+    blockquote,
+    ul,
+    ol {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 2em;
+    }
+
+    h2 {
+      font-size: 1.5em;
+    }
+
+    h3 {
+      font-size: 1.17em;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-weight: $font-weight-black;
+      line-height: inherit;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.2em;
+    }
+
+    blockquote {
+      padding-left: 0.8em;
+      border-left: 0.15em solid currentcolor;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+}
+
+@keyframes magazine-page-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes magazine-page-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(18%);
+  }
+}
+
+@keyframes magazine-page-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-18%);
+  }
+}
+
+@keyframes magazine-page-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(18%);
+  }
+}
+
+@keyframes magazine-page-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(-18%);
+  }
+}
+
+@keyframes magazine-page-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magazine-page__motion {
+    animation: none;
+  }
+}

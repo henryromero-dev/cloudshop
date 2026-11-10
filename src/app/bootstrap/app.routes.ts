@@ -121,6 +121,20 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'magazine',
+        loadComponent: () =>
+          import('../presentation/backoffice/magazine/magazine-list/magazine-list.component').then(
+            (m) => m.MagazineListComponent,
+          ),
+      },
+      {
+        path: 'magazine/:id',
+        loadComponent: () =>
+          import('../presentation/backoffice/magazine/magazine-editor/magazine-editor.component').then(
+            (m) => m.MagazineEditorComponent,
+          ),
+      },
+      {
         path: 'customers',
         loadComponent: () =>
           import('../presentation/backoffice/customers/customers-list/customers-list.component').then(
@@ -207,6 +221,14 @@ export const routes: Routes = [
           import('../presentation/public/checkout-confirmation/checkout-confirmation.component').then(
             (m) => m.CheckoutConfirmationComponent,
           ),
+      },
+      {
+        path: 'magazine',
+        loadComponent: () => import('../presentation/public/magazine/magazine.component').then((m) => m.MagazineComponent),
+      },
+      {
+        path: 'magazine/:page',
+        loadComponent: () => import('../presentation/public/magazine/magazine.component').then((m) => m.MagazineComponent),
       },
       {
         path: 'shop',
