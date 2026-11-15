@@ -749,8 +749,8 @@
     "settings": {
       "title": "Ajustes",
       "notifications": "Notificaciones",
-      "order_email": "Correo para avisos de compra",
-      "order_email_hint": "Recibe un aviso por cada compra. Vacío: sin avisos.",
+      "order_email": "Correos para avisos de compra",
+      "order_email_hint": "Cada uno recibe un aviso por cada compra. Sepáralos con comas. Vacío: sin avisos.",
       "saved": "Ajustes guardados.",
       "pago_movil": "Pago Móvil",
       "pago_movil_hint": "Donde los clientes envían el dinero. Hacen falta los tres campos para ofrecer Pago Móvil en el checkout.",
@@ -761,7 +761,9 @@
       "pago_movil_document_error": "Usa una cédula o RIF como V12345678.",
       "pago_movil_active": "Pago Móvil se ofrece en el checkout.",
       "pago_movil_inactive": "Aún no se ofrece: completa los tres campos.",
-      "pago_movil_account": "Cuenta que recibe el pago"
+      "pago_movil_account": "Cuenta que recibe el pago",
+      "order_email_invalid": "Alguna de las direcciones no es un correo válido.",
+      "order_email_too_many": "Puede haber hasta 10 direcciones."
     },
     "magazine": {
       "title": "Revista",

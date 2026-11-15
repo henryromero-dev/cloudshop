@@ -74,6 +74,27 @@ describe('SettingsComponent', () => {
     expect(saveButton(fixture).disabled).toBe(true);
   });
 
+  it('takes several addresses separated by commas', async () => {
+    const fixture = await open();
+    type(fixture, 'owner@example.com, partner@example.com');
+
+    expect(saveButton(fixture).disabled).toBe(false);
+    saveButton(fixture).click();
+    await screen.settle();
+
+    expect(save).toHaveBeenCalledWith({ orderNotificationEmail: 'owner@example.com, partner@example.com' });
+  });
+
+  it.each(['owner@example.com, nope', Array.from({ length: 11 }, (_, i) => `a${i}@example.com`).join(',')])(
+    'cannot be saved when one of the addresses is not valid or there are too many (%s)',
+    async (value) => {
+      const fixture = await open();
+      type(fixture, value);
+
+      expect(saveButton(fixture).disabled).toBe(true);
+    },
+  );
+
   it('turns the notices off when the address is cleared', async () => {
     const fixture = await open();
     type(fixture, '');

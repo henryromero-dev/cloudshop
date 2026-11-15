@@ -6,13 +6,14 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { safeResource } from '../../../application/safe-resource';
+import { emailListValidator } from '../../../core/model/email-list';
 import { SettingsRepository } from '../../../core/ports/settings.repository';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
 import { UnsavedChangesDirective } from '../../shared/directives/unsaved-changes.directive';
 import { trackForm } from '../../shared/utils/form-state';
 import { NotificationService } from '../../shared/services/notification.service';
 
-/** Store-wide parameters. For now: the email that is told about every new purchase. */
+/** Store-wide parameters. For now: the emails that are told about every new purchase. */
 @Component({
   selector: 'cs-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,7 +28,7 @@ export class SettingsComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   public readonly form = this.formBuilder.nonNullable.group({
-    orderNotificationEmail: ['', [Validators.email, Validators.maxLength(254)]],
+    orderNotificationEmail: ['', [emailListValidator, Validators.maxLength(1000)]],
   });
   public readonly isSaving = signal(false);
 

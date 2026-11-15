@@ -749,8 +749,8 @@
     "settings": {
       "title": "Paramètres",
       "notifications": "Notifications",
-      "order_email": "E-mail pour les alertes d'achat",
-      "order_email_hint": "Reçoit un avis à chaque achat. Vide : aucun avis.",
+      "order_email": "E-mails pour les alertes d'achat",
+      "order_email_hint": "Chacun reçoit un avis pour chaque achat. Séparez-les par des virgules. Vide : aucun avis.",
       "saved": "Paramètres enregistrés.",
       "pago_movil": "Pago Móvil",
       "pago_movil_hint": "Où les clients envoient l’argent. Les trois champs sont nécessaires pour proposer Pago Móvil au paiement.",
@@ -761,7 +761,9 @@
       "pago_movil_document_error": "Utilisez une pièce d’identité ou un RIF comme V12345678.",
       "pago_movil_active": "Pago Móvil est proposé au paiement.",
       "pago_movil_inactive": "Pas encore proposé : remplissez les trois champs.",
-      "pago_movil_account": "Compte qui reçoit le paiement"
+      "pago_movil_account": "Compte qui reçoit le paiement",
+      "order_email_invalid": "Une des adresses n'est pas un e-mail valide.",
+      "order_email_too_many": "Il peut y avoir jusqu'à 10 adresses."
     },
     "magazine": {
       "title": "Magazine",

@@ -749,8 +749,8 @@
     "settings": {
       "title": "Settings",
       "notifications": "Notifications",
-      "order_email": "Email for purchase alerts",
-      "order_email_hint": "Gets a notice for each purchase. Empty: no notices.",
+      "order_email": "Emails for purchase alerts",
+      "order_email_hint": "Each one gets a notice for every purchase. Separate them with commas. Empty: no notices.",
       "saved": "Settings saved.",
       "pago_movil": "Pago Móvil",
       "pago_movil_hint": "Where customers send the money. All three fields are needed to offer Pago Móvil at checkout.",
@@ -761,7 +761,9 @@
       "pago_movil_document_error": "Use an ID or RIF like V12345678.",
       "pago_movil_active": "Pago Móvil is offered at checkout.",
       "pago_movil_inactive": "Not offered yet: fill in the three fields.",
-      "pago_movil_account": "Account that receives the payment"
+      "pago_movil_account": "Account that receives the payment",
+      "order_email_invalid": "One of the addresses is not a valid email.",
+      "order_email_too_many": "There can be up to 10 addresses."
     },
     "magazine": {
       "title": "Magazine",

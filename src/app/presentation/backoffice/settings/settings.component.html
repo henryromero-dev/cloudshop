@@ -9,11 +9,15 @@
   <section class="panel">
     <h2 class="panel__header">{{ 'backoffice.settings.notifications' | transloco }}</h2>
     <div class="panel__body form-grid">
-      <mat-form-field>
+      <mat-form-field class="form-grid__wide">
         <mat-label>{{ 'backoffice.settings.order_email' | transloco }}</mat-label>
-        <input matInput type="email" autocomplete="off" formControlName="orderNotificationEmail" />
+        <input matInput type="text" inputmode="email" autocomplete="off" formControlName="orderNotificationEmail" />
         <mat-hint>{{ 'backoffice.settings.order_email_hint' | transloco }}</mat-hint>
-        <mat-error>{{ 'validation.email' | transloco }}</mat-error>
+        @if (form.controls.orderNotificationEmail.hasError('emailListTooLong')) {
+          <mat-error>{{ 'backoffice.settings.order_email_too_many' | transloco }}</mat-error>
+        } @else {
+          <mat-error>{{ 'backoffice.settings.order_email_invalid' | transloco }}</mat-error>
+        }
       </mat-form-field>
     </div>
   </section>
