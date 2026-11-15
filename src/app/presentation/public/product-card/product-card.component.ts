@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatIconModule } from '@angular/material/icon';
@@ -8,8 +8,10 @@ import { CartStore } from '../../../application/state/cart.store';
 import { Product } from '../../../core/model/catalog.model';
 import { LocalizedCurrencyPipe } from '../../shared/pipes/localized-currency.pipe';
 import { LanguageService } from '../../shared/services/language.service';
-import { NotificationService } from '../../shared/services/notification.service';
 import { createVariantSelection } from '../../shared/utils/variant-selection';
+import { CartToastService } from '../cart-toast/cart-toast.service';
+
+const ADDED_FLASH_MS = 1400;
 
 @Component({
   selector: 'cs-product-card',
@@ -21,11 +23,16 @@ import { createVariantSelection } from '../../shared/utils/variant-selection';
 })
 export class ProductCardComponent {
   private readonly cart = inject(CartStore);
-  private readonly notifications = inject(NotificationService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly cartToast = inject(CartToastService);
 
   public readonly lang = inject(LanguageService).active;
 
   public readonly product = input.required<Product>();
+  public readonly justAdded = signal(false);
+  private addedTimer: ReturnType<typeof setTimeout> | undefined;
+
+  private readonly clearTimerOnDestroy = this.destroyRef.onDestroy(() => clearTimeout(this.addedTimer));
 
   private readonly selection = createVariantSelection(this.product);
   public readonly colorOptions = this.selection.colorOptions;
@@ -58,6 +65,14 @@ export class ProductCardComponent {
       unitPrice: this.price(),
       quantity: 1,
     });
-    this.notifications.success('public.product.added_to_cart');
+    this.cartToast.show({ name: variant.name, image: variant.image });
+    this.flashAdded();
+  }
+
+  /** The button confirms the click on its own for a moment, right where the eye already is. */
+  private flashAdded(): void {
+    clearTimeout(this.addedTimer);
+    this.justAdded.set(true);
+    this.addedTimer = setTimeout(() => this.justAdded.set(false), ADDED_FLASH_MS);
   }
 }

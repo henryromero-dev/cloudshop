@@ -18,7 +18,6 @@ const SECTIONS = [
   'intellectual',
   'liability',
   'changes',
-  'law',
 ] as const;
 
 @Component({

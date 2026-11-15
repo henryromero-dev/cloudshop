@@ -12,6 +12,7 @@ import { ContentStore } from '../../../application/state/content.store';
 import {
   CONTENT_LANGUAGES,
   CONTENT_SECTIONS,
+  ContactInfo,
   ContentLanguage,
   MAX_CONTENT_LENGTH,
   SOCIAL_LABELS,
@@ -66,6 +67,13 @@ export class ContentManagerComponent {
   });
   public readonly isSavingSocial = signal(false);
 
+  /** The store's public email and phone. Blank leaves it out of the footer; the same for every language. */
+  public readonly contactForm = this.formBuilder.nonNullable.group({
+    email: ['', [Validators.maxLength(254), Validators.email]],
+    phone: ['', [Validators.pattern(/^$|^\+?[\d\s().-]{6,24}$/)]],
+  });
+  public readonly isSavingContact = signal(false);
+
   /** "Under construction": visitors see a notice instead of the shop, while an admin keeps seeing the shop. */
   public readonly isMaintenanceOn = this.store.maintenance;
   public readonly maintenance = this.formBuilder.nonNullable.control(false);
@@ -86,6 +94,10 @@ export class ContentManagerComponent {
   constructor() {
     effect(() => this.maintenance.reset(this.store.maintenance()));
     effect(() => {
+      const contact = this.store.contact();
+      this.contactForm.reset({ email: contact.email ?? '', phone: contact.phone ?? '' });
+    });
+    effect(() => {
       const links = this.store.socialLinks();
       this.socialForm.reset({
         instagram: links.instagram ?? '',
@@ -105,6 +117,23 @@ export class ContentManagerComponent {
         this.notifications.success(enabled ? 'backoffice.content.maintenance_saved_on' : 'backoffice.content.maintenance_saved_off');
       },
       error: () => this.isSavingMaintenance.set(false),
+    });
+  }
+
+  public saveContact(): void {
+    if (this.contactForm.invalid) {
+      this.contactForm.markAllAsTouched();
+      return;
+    }
+    const raw = this.contactForm.getRawValue();
+    const contact: ContactInfo = { email: raw.email.trim() || null, phone: raw.phone.trim() || null };
+    this.isSavingContact.set(true);
+    this.store.saveContact(contact).subscribe({
+      next: () => {
+        this.isSavingContact.set(false);
+        this.notifications.success('backoffice.content.contact_saved');
+      },
+      error: () => this.isSavingContact.set(false),
     });
   }
 

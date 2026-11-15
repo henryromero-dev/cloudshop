@@ -11,12 +11,9 @@
         <p class="home__hero-subtitle">{{ 'public.home.hero_subtitle' | transloco }}</p>
         <div class="home__hero-actions">
           <a mat-flat-button routerLink="/shop">{{ 'public.home.hero_cta_shop' | transloco }}</a>
-          <a mat-stroked-button class="tone--dark" routerLink="/shop" [queryParams]="{ g: 'F' }">
-            {{ 'public.home.hero_cta_women' | transloco }}
-          </a>
-          <a mat-stroked-button class="tone--dark" routerLink="/shop" [queryParams]="{ g: 'M' }">
-            {{ 'public.home.hero_cta_men' | transloco }}
-          </a>
+          <button type="button" mat-stroked-button class="tone--dark" (click)="collections.scrollIntoView({ behavior: 'smooth' })">
+            {{ 'public.home.hero_cta_collections' | transloco }}
+          </button>
         </div>
       </div>
       <div class="home__hero-media">
@@ -38,10 +35,6 @@
 
   <div class="home__container">
     <section class="home__section" csInView #categoriesView="csInView">
-      <div class="home__section-header">
-        <h2 class="home__section-title">{{ 'public.home.categories_title' | transloco }}</h2>
-        <p class="home__section-subtitle">{{ 'public.home.categories_subtitle' | transloco }}</p>
-      </div>
       <div class="home__grid home__grid--categories">
         @for (category of popularCategories.value() ?? []; track category.id; let index = $index) {
           <a
@@ -51,12 +44,27 @@
             routerLink="/shop"
             [queryParams]="{ categoryId: category.id }"
           >
-            @if (category.image) {
-              <img class="home__category-image" [src]="category.image" [alt]="category.name" />
-            }
-            <span class="home__category-name">{{ category.name }}</span>
+            <span class="home__category-media">
+              @if (category.image) {
+                <img class="home__category-image" [src]="category.image" [alt]="category.name" />
+              }
+              <span class="home__category-name">{{ category.name }}</span>
+            </span>
           </a>
         }
+      </div>
+    </section>
+
+    <section #collections class="home__collection home__collection--women">
+      <div class="home__collection-media">
+        <img class="home__collection-image" src="assets/public/img/women-collection.jpg" [alt]="'public.home.women_title' | transloco" />
+      </div>
+      <div class="home__collection-text">
+        <h2 class="home__section-title">{{ 'public.home.women_title' | transloco }}</h2>
+        <p class="home__collection-description">{{ 'public.home.women_description' | transloco }}</p>
+        <a mat-flat-button routerLink="/shop" [queryParams]="{ g: 'F' }">
+          {{ 'public.home.see_collection' | transloco }}
+        </a>
       </div>
     </section>
 
@@ -64,6 +72,7 @@
       <div class="home__section-header">
         <h2 class="home__section-title">{{ 'public.home.featured_title' | transloco }}</h2>
         <p class="home__section-subtitle">{{ 'public.home.featured_subtitle' | transloco }}</p>
+        <a class="home__section-link" routerLink="/shop">{{ 'public.home.view_all' | transloco }}</a>
       </div>
       <div class="home__grid">
         @for (product of featured.value() ?? []; track product.id; let index = $index) {
@@ -75,19 +84,6 @@
             <cs-product-card [product]="product" />
           </div>
         }
-      </div>
-    </section>
-
-    <section class="home__collection home__collection--women">
-      <div class="home__collection-media">
-        <img class="home__collection-image" src="assets/public/img/women-collection.jpg" [alt]="'public.home.women_title' | transloco" />
-      </div>
-      <div class="home__collection-text">
-        <h2 class="home__section-title">{{ 'public.home.women_title' | transloco }}</h2>
-        <p class="home__collection-description">{{ 'public.home.women_description' | transloco }}</p>
-        <a mat-flat-button routerLink="/shop" [queryParams]="{ g: 'F' }">
-          {{ 'public.home.see_collection' | transloco }}
-        </a>
       </div>
     </section>
 
@@ -108,6 +104,7 @@
       <div class="home__section-header">
         <h2 class="home__section-title">{{ 'public.home.new_title' | transloco }}</h2>
         <p class="home__section-subtitle">{{ 'public.home.new_subtitle' | transloco }}</p>
+        <a class="home__section-link" routerLink="/shop">{{ 'public.home.view_all' | transloco }}</a>
       </div>
       <div class="home__grid">
         @for (product of newest.value() ?? []; track product.id; let index = $index) {

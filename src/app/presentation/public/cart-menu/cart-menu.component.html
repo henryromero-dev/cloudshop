@@ -1,4 +1,4 @@
-<div class="cart-menu">
+<div class="cart-menu" (mouseenter)="dismissed.set(false)" (focusin)="dismissed.set(false)">
   <button
     type="button"
     class="cart-menu__trigger"
@@ -10,7 +10,7 @@
     <mat-icon [matBadge]="count()" [matBadgeHidden]="count() === 0">shopping_bag</mat-icon>
   </button>
 
-  <div class="cart-menu__popover">
+  <div class="cart-menu__popover" [class.cart-menu__popover--dismissed]="dismissed()">
     <section class="cart-menu__panel" [attr.aria-label]="'public.cart.preview' | transloco">
       @if (isEmpty()) {
         <p class="cart-menu__empty">{{ 'public.cart.empty' | transloco }}</p>
@@ -38,9 +38,14 @@
           <span>{{ 'public.cart.subtotal' | transloco }}</span>
           <span class="cart-menu__subtotal-value">{{ total() | localizedCurrency: lang() }}</span>
         </div>
-        <button type="button" mat-flat-button class="cart-menu__view tone--dark" (click)="openDrawer()">
-          {{ 'public.cart.view_bag' | transloco }}
-        </button>
+        <div class="cart-menu__actions">
+          <a mat-flat-button class="cart-menu__checkout tone--dark" routerLink="/checkout" (click)="dismissed.set(true)">
+            {{ 'public.cart.checkout' | transloco }}
+          </a>
+          <button type="button" mat-stroked-button class="cart-menu__view" (click)="openDrawer()">
+            {{ 'public.cart.view_bag' | transloco }}
+          </button>
+        </div>
       }
     </section>
   </div>

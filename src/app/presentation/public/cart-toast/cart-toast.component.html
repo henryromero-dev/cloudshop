@@ -1,0 +1,18 @@
+<div class="cart-toast" role="status">
+  <div class="cart-toast__thumb">
+    <img class="cart-toast__image" [src]="data.image" [alt]="data.name" />
+    <span class="cart-toast__check"><mat-icon>check</mat-icon></span>
+  </div>
+  <div class="cart-toast__text">
+    <p class="cart-toast__title">{{ 'public.product.added_title' | transloco }}</p>
+    <p class="cart-toast__name">{{ data.name }}</p>
+    <button type="button" class="cart-toast__action" (click)="viewCart()">
+      {{ 'public.product.view_cart' | transloco }}
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
+  </div>
+  <button type="button" class="cart-toast__close" [attr.aria-label]="'common.close' | transloco" (click)="close()">
+    <mat-icon>close</mat-icon>
+  </button>
+  <span class="cart-toast__timer"></span>
+</div>

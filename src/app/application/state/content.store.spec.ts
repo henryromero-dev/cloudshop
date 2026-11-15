@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Observable, firstValueFrom, of, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ContentOverrides, NO_SOCIAL_LINKS, SocialLinks } from '../../core/model/content.model';
+import { ContactInfo, ContentOverrides, NO_CONTACT, NO_SOCIAL_LINKS, SocialLinks } from '../../core/model/content.model';
 import { ContentRepository } from '../../core/ports/content.repository';
 import { ContentStore } from './content.store';
 
@@ -10,6 +10,7 @@ const INSTAGRAM: SocialLinks = { ...NO_SOCIAL_LINKS, instagram: 'https://instagr
 class FakeContentRepository extends ContentRepository {
   public texts: Observable<ContentOverrides> = of({ es: { 'public.announcement': 'Hola' } });
   public links: Observable<SocialLinks> = of(INSTAGRAM);
+  public contact: Observable<ContactInfo> = of({ ...NO_CONTACT, email: 'hola@baddies.com' });
   public maintenance: Observable<boolean> = of(false);
 
   public getOverrides() {
@@ -23,6 +24,12 @@ class FakeContentRepository extends ContentRepository {
   }
   public saveSocialLinks(links: SocialLinks) {
     return of(links);
+  }
+  public getContact() {
+    return this.contact;
+  }
+  public saveContact(contact: ContactInfo) {
+    return of(contact);
   }
   public getMaintenance() {
     return this.maintenance;
@@ -52,6 +59,18 @@ describe('ContentStore', () => {
 
     expect(store.overrides().es?.['public.announcement']).toBe('Hola');
     expect(store.socialLinks()).toEqual(INSTAGRAM);
+  });
+
+  it('loads the contact details, falls back to none when they cannot be read, and shows the ones just saved', async () => {
+    await firstValueFrom(store.load());
+    expect(store.contact()).toEqual({ email: 'hola@baddies.com', phone: null });
+
+    repository.contact = throwError(() => new Error('down'));
+    await firstValueFrom(store.load());
+    expect(store.contact()).toEqual(NO_CONTACT);
+
+    await firstValueFrom(store.saveContact({ email: null, phone: '+58 412 555 0000' }));
+    expect(store.contact()).toEqual({ email: null, phone: '+58 412 555 0000' });
   });
 
   it('keeps the texts when only the social links cannot be read, and the other way round', async () => {

@@ -1,5 +1,5 @@
 <section class="page">
-  <cs-loading-overlay [visible]="isLoading() || savingKey() !== null || isSavingSocial() || isSavingMaintenance()" />
+  <cs-loading-overlay [visible]="isLoading() || savingKey() !== null || isSavingSocial() || isSavingContact() || isSavingMaintenance()" />
 
   <header class="page__header page__header--sticky">
     <h1 class="page__title">{{ 'backoffice.content.title' | transloco }}</h1>
@@ -91,6 +91,30 @@
       </div>
     </section>
   }
+
+  <form class="panel" [formGroup]="contactForm" (ngSubmit)="saveContact()" novalidate>
+    <h2 class="panel__header">{{ 'backoffice.content.sections.contact' | transloco }}</h2>
+    <div class="panel__body">
+      <p class="content-manager__intro">{{ 'backoffice.content.contact_hint' | transloco }}</p>
+      <div class="form-grid">
+        <mat-form-field>
+          <mat-label>{{ 'backoffice.content.contact_email' | transloco }}</mat-label>
+          <input matInput type="email" autocomplete="off" formControlName="email" />
+          <mat-error>{{ 'backoffice.content.contact_email_invalid' | transloco }}</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>{{ 'backoffice.content.contact_phone' | transloco }}</mat-label>
+          <input matInput type="tel" autocomplete="off" placeholder="+58 412 000 0000" formControlName="phone" />
+          <mat-error>{{ 'backoffice.content.contact_phone_invalid' | transloco }}</mat-error>
+        </mat-form-field>
+      </div>
+      <div class="content-manager__actions">
+        <button type="submit" mat-flat-button [disabled]="contactForm.pristine || isSavingContact()">
+          {{ 'common.save_changes' | transloco }}
+        </button>
+      </div>
+    </div>
+  </form>
 
   <form class="panel" [formGroup]="socialForm" (ngSubmit)="saveSocial()" novalidate>
     <h2 class="panel__header">{{ 'backoffice.content.sections.social' | transloco }}</h2>

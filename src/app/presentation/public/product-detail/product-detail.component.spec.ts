@@ -7,7 +7,7 @@ import { CartStore } from '../../../application/state/cart.store';
 import { Category, Color, Product, Size, Variant } from '../../../core/model/catalog.model';
 import { CategoryRepository } from '../../../core/ports/category.repository';
 import { ProductRepository } from '../../../core/ports/product.repository';
-import { NotificationService } from '../../shared/services/notification.service';
+import { CartToastService } from '../cart-toast/cart-toast.service';
 import { ProductDetailComponent } from './product-detail.component';
 
 const black: Color = { id: 'c-black', name: 'Black', code: 'BLK', hex: '#000000' };
@@ -53,7 +53,7 @@ const categories = [
 
 describe('ProductDetailComponent', () => {
   let add: ReturnType<typeof vi.fn>;
-  let success: ReturnType<typeof vi.fn>;
+  let show: ReturnType<typeof vi.fn>;
   let getPublishedById: ReturnType<typeof vi.fn>;
 
   const open = async (inputs: { id?: string; variant?: string } = { id: 'p-1' }) => {
@@ -69,7 +69,7 @@ describe('ProductDetailComponent', () => {
 
   beforeEach(() => {
     add = vi.fn();
-    success = vi.fn();
+    show = vi.fn();
     getPublishedById = vi.fn(() => of(tee(VARIANTS)));
     TestBed.configureTestingModule({
       imports: [TranslocoTestingModule.forRoot({ langs: { en: {} }, translocoConfig: { availableLangs: ['en'], defaultLang: 'en' } })],
@@ -78,7 +78,7 @@ describe('ProductDetailComponent', () => {
         { provide: ProductRepository, useValue: { getPublishedById } },
         { provide: CategoryRepository, useValue: { listAll: () => of(categories) } },
         { provide: CartStore, useValue: { add } },
-        { provide: NotificationService, useValue: { success } },
+        { provide: CartToastService, useValue: { show } },
       ],
     });
   });
@@ -139,7 +139,7 @@ describe('ProductDetailComponent', () => {
     (fixture.nativeElement.querySelector('.product-page__add') as HTMLButtonElement).click();
 
     expect(add).toHaveBeenCalledWith({ productId: 'p-1', variantId: 'pink-m', name: 'Tee pink-m', image: 'img-pink-m', unitPrice: 60, quantity: 1 });
-    expect(success).toHaveBeenCalledWith('public.product.added_to_cart');
+    expect(show).toHaveBeenCalledWith({ name: 'Tee pink-m', image: 'img-pink-m' });
   });
 
   it('says how few are left when the stock is low', async () => {

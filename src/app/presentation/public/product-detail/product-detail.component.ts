@@ -12,7 +12,7 @@ import { ProductRepository } from '../../../core/ports/product.repository';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
 import { LocalizedCurrencyPipe } from '../../shared/pipes/localized-currency.pipe';
 import { LanguageService } from '../../shared/services/language.service';
-import { NotificationService } from '../../shared/services/notification.service';
+import { CartToastService } from '../cart-toast/cart-toast.service';
 import { createVariantSelection } from '../../shared/utils/variant-selection';
 
 /** At or below this many units the page says how few are left. */
@@ -38,7 +38,7 @@ export class ProductDetailComponent {
   private readonly products = inject(ProductRepository);
   private readonly categoryRepository = inject(CategoryRepository);
   private readonly cart = inject(CartStore);
-  private readonly notifications = inject(NotificationService);
+  private readonly cartToast = inject(CartToastService);
 
   public readonly lang = inject(LanguageService).active;
 
@@ -92,6 +92,6 @@ export class ProductDetailComponent {
       unitPrice: this.price(),
       quantity: 1,
     });
-    this.notifications.success('public.product.added_to_cart');
+    this.cartToast.show({ name: variant.name, image: variant.image });
   }
 }

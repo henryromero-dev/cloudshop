@@ -1,7 +1,23 @@
 <section class="confirmation">
   @if (current(); as order) {
     <div class="confirmation__card">
-      <mat-icon class="confirmation__icon">{{ isContactOrder() ? 'support_agent' : 'check_circle' }}</mat-icon>
+      <div class="confirmation__badge">
+        <span class="confirmation__ring"></span>
+        <span class="confirmation__circle">
+          <mat-icon class="confirmation__icon">{{ isContactOrder() ? 'support_agent' : 'check' }}</mat-icon>
+        </span>
+        <span class="confirmation__confetti" aria-hidden="true">
+          @for (piece of confetti; track $index) {
+            <span
+              class="confirmation__piece"
+              [style.--angle]="piece.angle + 'deg'"
+              [style.--distance]="piece.distance + 'px'"
+              [style.--size]="piece.size + 'px'"
+              [style.--delay]="piece.delay + 'ms'"
+            ></span>
+          }
+        </span>
+      </div>
       <h1 class="confirmation__title">{{ 'public.confirmation.title' | transloco }}</h1>
       <p class="confirmation__subtitle">
         {{ (isContactOrder() ? 'public.confirmation.subtitle_contact' : 'public.confirmation.subtitle_paid') | transloco }}

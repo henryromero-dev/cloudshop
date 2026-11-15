@@ -1,14 +1,15 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CartStore } from '../../../application/state/cart.store';
 import { CartLine } from '../../../core/model/sales.model';
 import { LocalizedCurrencyPipe } from '../../shared/pipes/localized-currency.pipe';
 import { LanguageService } from '../../shared/services/language.service';
-import { CartDrawerComponent } from '../cart-drawer/cart-drawer.component';
+import { openCartDrawer } from '../cart-drawer/open-cart-drawer';
 
 const PREVIEW_LIMIT = 4;
 
@@ -16,7 +17,7 @@ const PREVIEW_LIMIT = 4;
   selector: 'cs-cart-menu',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [MatBadgeModule, MatButtonModule, MatIconModule, LocalizedCurrencyPipe, TranslocoPipe],
+  imports: [MatBadgeModule, MatButtonModule, MatIconModule, RouterLink, LocalizedCurrencyPipe, TranslocoPipe],
   templateUrl: './cart-menu.component.html',
   styleUrl: './cart-menu.component.scss',
 })
@@ -31,16 +32,9 @@ export class CartMenuComponent {
   public readonly preview = computed<CartLine[]>(() => this.cart.lines().slice(0, PREVIEW_LIMIT));
   public readonly hiddenCount = computed(() => Math.max(0, this.cart.lines().length - PREVIEW_LIMIT));
   public readonly isEmpty = computed(() => this.cart.lines().length === 0);
+  public readonly dismissed = signal(false);
 
   public openDrawer(): void {
-    this.dialog.open(CartDrawerComponent, {
-      position: { top: '0', right: '0' },
-      height: '100vh',
-      width: '440px',
-      maxWidth: '100vw',
-      panelClass: 'cart-drawer-panel',
-      enterAnimationDuration: 0,
-      exitAnimationDuration: 0,
-    });
+    openCartDrawer(this.dialog);
   }
 }

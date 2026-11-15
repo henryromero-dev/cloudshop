@@ -1,7 +1,7 @@
 import { HttpContext } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
-import { ContentLanguage, ContentOverrides, SocialLinks } from '../../core/model/content.model';
+import { ContactInfo, ContentLanguage, ContentOverrides, SocialLinks } from '../../core/model/content.model';
 import { ContentRepository } from '../../core/ports/content.repository';
 import { SKIP_ERROR_NOTIFICATION } from './api-base-url';
 import { ApiClient } from './api-client';
@@ -30,6 +30,17 @@ export class HttpContentRepository extends ContentRepository {
 
   public saveSocialLinks(links: SocialLinks): Observable<SocialLinks> {
     return this.api.put<SocialLinks>('/admin/content/social', links);
+  }
+
+  public getContact(): Observable<ContactInfo> {
+    // Without the details the footer just leaves them out, so the visitor is never bothered with an error.
+    return this.api.get<ContactInfo>('/content/contact', {
+      context: new HttpContext().set(SKIP_ERROR_NOTIFICATION, true),
+    });
+  }
+
+  public saveContact(contact: ContactInfo): Observable<ContactInfo> {
+    return this.api.put<ContactInfo>('/admin/content/contact', contact);
   }
 
   public getMaintenance(): Observable<boolean> {

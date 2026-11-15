@@ -2,28 +2,29 @@
 
 .footer {
   margin-top: $spacing-4xl;
-  color: $color-nav-item;
+  color: rgba($color-white, 0.72);
   background: $color-ink;
 
   @include respond-below($breakpoint-md) {
     margin-top: $spacing-3xl;
   }
 
+  /* The brand takes a wider first column; every other column (the ones that exist) shares the rest. */
   &__top {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: minmax(220px, 1.6fr);
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
     gap: $spacing-xl;
     max-width: $content-max-width;
     margin: 0 auto;
-    padding: $spacing-3xl $spacing-lg;
+    padding: $spacing-3xl $spacing-lg $spacing-2xl;
 
     @include respond-below($breakpoint-md) {
-      grid-template-columns: 1fr 1fr;
-      padding: $spacing-2xl $spacing-md;
-    }
-
-    @include respond-below($breakpoint-sm) {
       grid-template-columns: 1fr;
+      grid-auto-flow: row;
+      gap: 0;
+      padding: $spacing-2xl $spacing-md $spacing-md;
     }
   }
 
@@ -31,7 +32,7 @@
     @include flex-column($spacing-md);
 
     @include respond-below($breakpoint-md) {
-      grid-column: 1 / -1;
+      padding-bottom: $spacing-lg;
     }
   }
 
@@ -41,12 +42,45 @@
     line-height: 1.6;
   }
 
+  &__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
+    margin: $spacing-xs 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__social-link {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+    color: $color-white;
+    text-decoration: none;
+    border: 1px solid rgba($color-white, 0.25);
+    border-radius: $radius-round;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: $color-primary;
+      border-color: $color-primary;
+      transform: translateY(-2px);
+    }
+  }
+
   &__column {
-    @include flex-column($spacing-xs);
+    @include flex-column($spacing-sm);
+
+    @include respond-below($breakpoint-md) {
+      gap: 0;
+      border-top: 1px solid rgba($color-white, 0.12);
+    }
   }
 
   &__heading {
-    margin: 0 0 $spacing-xs;
+    margin: 0;
     font-family: $font-family-display;
     font-size: $font-size-sm;
     font-weight: $font-weight-bold;
@@ -55,8 +89,62 @@
     color: $color-white;
   }
 
+  /* A plain heading on desktop; on phones it becomes the button that folds the column open and closed. */
+  &__toggle {
+    @include button-reset;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    text-transform: inherit;
+    color: inherit;
+    pointer-events: none;
+
+    @include respond-below($breakpoint-md) {
+      padding: $spacing-md 0;
+      pointer-events: auto;
+    }
+  }
+
+  &__chevron {
+    display: none;
+    transition: transform 0.25s ease;
+
+    @include respond-below($breakpoint-md) {
+      display: inline-block;
+    }
+  }
+
+  &__column--open &__chevron {
+    transform: rotate(180deg);
+  }
+
+  &__links {
+    @include flex-column($spacing-xs);
+    align-items: flex-start;
+
+    @include respond-below($breakpoint-md) {
+      display: none;
+      padding-bottom: $spacing-md;
+    }
+  }
+
+  &__column--open &__links {
+    @include respond-below($breakpoint-md) {
+      display: flex;
+    }
+  }
+
   &__link {
+    align-self: flex-start;
+    padding: 2px 0;
+    color: inherit;
     text-decoration: none;
+    background: linear-gradient($color-primary, $color-primary) 0 100% / 0 1px no-repeat;
+    transition: color 0.2s ease, background-size 0.25s ease;
 
     /* The "cookie preferences" entry is a button (it opens a panel) that must read like the links around it. */
     &--button {
@@ -65,8 +153,21 @@
       color: inherit;
     }
 
+    &--icon {
+      display: inline-flex;
+      align-items: center;
+      gap: $spacing-xs;
+
+      .mat-icon {
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+      }
+    }
+
     &:hover {
-      color: $color-primary;
+      color: $color-white;
+      background-size: 100% 1px;
     }
   }
 
@@ -74,12 +175,83 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: $spacing-md;
-    padding: $spacing-lg $spacing-md;
-    text-align: center;
+    max-width: $content-max-width;
+    margin: 0 auto;
+    padding: $spacing-lg;
     font-size: $font-size-sm;
     color: $color-text-light;
     border-top: 1px solid rgba($color-white, 0.1);
+
+    @include respond-below($breakpoint-md) {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      padding: $spacing-lg $spacing-md;
+    }
+  }
+
+  &__rights {
+    @include respond-below($breakpoint-md) {
+      font-size: $font-size-xs;
+    }
+  }
+
+  &__legal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $spacing-lg;
+
+    /* Links, the cookie button and the back-to-top button share one centered line, so they sit at the same height. */
+    .footer__link,
+    .footer__top-button {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.4;
+    }
+
+    .footer__link {
+      padding: 4px 0;
+    }
+  }
+
+  &__top-button {
+    @include button-reset;
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-2xs;
+    padding: 6px $spacing-sm;
+    font: inherit;
+    color: $color-white;
+    border: 1px solid rgba($color-white, 0.25);
+    border-radius: $radius-pill;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    .mat-icon {
+      width: 16px;
+      height: 16px;
+      font-size: 16px;
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      background: $color-primary;
+      border-color: $color-primary;
+
+      .mat-icon {
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__link,
+  .footer__social-link,
+  .footer__top-button,
+  .footer__chevron {
+    transition: none;
   }
 }

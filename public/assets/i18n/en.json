@@ -122,7 +122,11 @@
       "tagline": "Statement pieces for everyone who never asks for permission.",
       "shop_links": "Shop links",
       "all_products": "All products",
-      "follow_us": "Follow us"
+      "follow_us": "Follow us",
+      "contact": "Contact",
+      "back_to_top": "Back to top",
+      "categories": "Categories",
+      "account_links": "Your account links"
     },
     "navbar": {
       "main_navigation": "Main navigation",
@@ -163,12 +167,16 @@
       "hero_cta_shop": "Shop now",
       "hero_cta_women": "Women",
       "hero_cta_men": "Men",
-      "marquee": "BADDIES"
+      "marquee": "BADDIES",
+      "hero_cta_collections": "View collections",
+      "view_all": "View all"
     },
     "product": {
       "add_to_cart": "Add to cart",
       "out_of_stock": "Out of stock",
-      "added_to_cart": "Product added to the cart.",
+      "added_title": "Added to cart!",
+      "added_short": "Added!",
+      "view_cart": "View cart",
       "new": "New",
       "back_to_shop": "Back to the shop",
       "in_stock": "In stock",
@@ -212,7 +220,6 @@
       "note": "Taxes included. Shipping calculated at checkout.",
       "checkout": "Checkout",
       "continue": "Continue shopping",
-      "clear": "Clear bag",
       "quantity": "Quantity",
       "increase": "Increase quantity",
       "decrease": "Decrease quantity",
@@ -245,7 +252,6 @@
       "shipping": "Shipping",
       "shipping_free": "Free",
       "free_shipping_hint": "Add {{amount}} more for free shipping.",
-      "taxes_included": "Taxes included.",
       "using_profile": "Using the details saved in your profile, {{name}}.",
       "empty_profile": "Save your details in your profile to autofill the checkout next time.",
       "edit_profile": "Edit profile",
@@ -327,7 +333,7 @@
         },
         "prices": {
           "title": "4. Prices",
-          "body": "Prices are expressed in dollars at the BCV rate, that is, using the official exchange rate of the Central Bank of Venezuela (BCV) as the reference. The total of your order, with any applicable taxes and the shipping cost, is shown before you confirm the purchase. We may change prices at any time, but your order is charged the price you see when you confirm it."
+          "body": "Prices are expressed in dollars. For currency exchange, the official exchange rate of the Central Bank of Venezuela (BCV) is taken as the reference. The total of your order, with the applicable shipping cost, is shown before you confirm the purchase. We may change prices at any time, but your order is charged the price you see when you confirm it."
         },
         "orders": {
           "title": "5. Orders",
@@ -364,10 +370,6 @@
         "changes": {
           "title": "13. Changes to these terms",
           "body": "We may update these terms at any time. The current version is the one published on this page, and it applies to orders placed since it was published."
-        },
-        "law": {
-          "title": "14. Governing law and contact",
-          "body": "These terms are governed by the laws of the Bolivarian Republic of Venezuela. If you have questions about them or about your order, write to us through the contact channels shown in the store."
         }
       }
     },
@@ -635,6 +637,7 @@
         "marquee": "Home · animated word",
         "sections": "Home · section titles",
         "collections": "Home · women and men collections",
+        "contact": "Contact (footer)",
         "social": "Follow us (footer)"
       },
       "fields": {
@@ -660,6 +663,12 @@
         "public_home_men_description": "Men · description",
         "public_home_see_collection": "Collections button"
       },
+      "contact_hint": "If you fill in the email or the phone, they show in the footer. Leave one empty and it is not shown. They are the same for every language.",
+      "contact_email": "Contact email",
+      "contact_phone": "Contact phone",
+      "contact_email_invalid": "Enter a valid email",
+      "contact_phone_invalid": "Enter a valid phone number (for example +58 412 000 0000)",
+      "contact_saved": "Contact saved.",
       "social_hint": "Paste the full address of each profile, starting with https://. A blank one is not shown in the footer. It is the same for every language.",
       "social_invalid": "Enter a full address starting with http:// or https://",
       "social_saved": "Social links saved.",

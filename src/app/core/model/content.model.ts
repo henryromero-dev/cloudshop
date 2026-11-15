@@ -74,6 +74,14 @@ export type SocialLinks = Record<SocialNetwork, string | null>;
 
 export const NO_SOCIAL_LINKS: SocialLinks = { instagram: null, tiktok: null, facebook: null, pinterest: null };
 
+/** How customers can reach the store. Each one is optional; the footer only shows the ones that are set. */
+export interface ContactInfo {
+  email: string | null;
+  phone: string | null;
+}
+
+export const NO_CONTACT: ContactInfo = { email: null, phone: null };
+
 export interface SocialLink {
   network: SocialNetwork;
   name: string;

@@ -109,10 +109,9 @@
     max-width: 100%;
     aspect-ratio: 1;
     height: auto;
-    background: $color-ink;
+    background: #e5afbe;
     border-radius: $radius-round;
     transform: translateX(-50%);
-    box-shadow: 0 0 0 14px $color-primary;
   }
 
   &__hero-photo {
@@ -170,17 +169,42 @@
   }
 
   &__section {
-    padding: $spacing-3xl 0 $spacing-xl;
+    padding: $spacing-2xl 0 $spacing-md;
 
     @include respond-below($breakpoint-md) {
-      padding: $spacing-2xl 0 $spacing-md;
+      padding: $spacing-lg 0 $spacing-xs;
     }
   }
 
   &__section-header {
+    position: relative;
     margin-bottom: $spacing-xl;
     text-align: center;
   }
+
+  &__section-link {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-ink;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: $color-primary;
+    }
+
+    @include respond-above($breakpoint-md) {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+    }
+
+    @include respond-below($breakpoint-md) {
+      display: inline-block;
+      margin-top: $spacing-xs;
+    }
+  }
+
 
   &__section-title {
     margin: 0 0 $spacing-xs;
@@ -244,21 +268,20 @@
   &__collection {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: $spacing-3xl;
+    gap: $spacing-2xl;
     align-items: center;
-    margin: $spacing-3xl 0;
+    margin: $spacing-2xl 0;
 
     @include respond-below($breakpoint-md) {
       grid-template-columns: 1fr;
-      gap: $spacing-lg;
-      margin: $spacing-xl 0;
+      gap: $spacing-md;
+      margin: $spacing-lg 0;
     }
   }
 
   &__collection-media {
     overflow: hidden;
     background: $color-bg-brand;
-    border-radius: $radius-xl;
   }
 
   &__collection-image {
@@ -288,27 +311,33 @@
   &__category {
     position: relative;
     display: block;
-    overflow: hidden;
     text-decoration: none;
-    background: $color-bg-brand;
-    border-radius: $radius-lg;
-    box-shadow: $shadow-sm;
 
-    /* Desktop only: on phones the card width comes from the carousel (`__grid-item`), not from this cap. */
+    /* A lone category would stretch across the whole row, so it is capped and centered. */
     @include respond-above($breakpoint-md) {
-      max-width: 33%;
+      &:only-child {
+        justify-self: center;
+        width: 50%;
+      }
     }
+  }
+
+  &__category-media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: $color-bg-brand;
   }
 
   &__category-image {
     display: block;
     width: 100%;
-    height: 280px;
+    height: 380px;
     object-fit: cover;
     transition: transform 0.4s ease;
 
     @include respond-below($breakpoint-sm) {
-      height: 220px;
+      height: 300px;
     }
   }
 
@@ -318,15 +347,18 @@
 
   &__category-name {
     position: absolute;
-    left: 0;
     right: 0;
     bottom: 0;
-    padding: $spacing-xl $spacing-md $spacing-md;
+    left: 0;
+    display: block;
+    padding: $spacing-2xl $spacing-md $spacing-md;
     font-family: $font-family-display;
-    font-size: $font-size-xl;
-    font-weight: $font-weight-bold;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     color: $color-white;
-    background: linear-gradient(transparent, rgba($color-ink, 0.85));
+    background: linear-gradient(transparent, rgba($color-ink, 0.6));
   }
 }
 

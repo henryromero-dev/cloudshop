@@ -1,5 +1,5 @@
 import { Observable } from 'rxjs';
-import { ContentLanguage, ContentOverrides, SocialLinks } from '../model/content.model';
+import { ContactInfo, ContentLanguage, ContentOverrides, SocialLinks } from '../model/content.model';
 
 export abstract class ContentRepository {
   /** What the store customized; everything else uses the default texts. */
@@ -10,6 +10,10 @@ export abstract class ContentRepository {
   abstract getSocialLinks(): Observable<SocialLinks>;
   /** Replaces all the links; a blank one removes that network from the footer. */
   abstract saveSocialLinks(links: SocialLinks): Observable<SocialLinks>;
+  /** The store's public email and phone. */
+  abstract getContact(): Observable<ContactInfo>;
+  /** Replaces both; a blank one removes it from the footer. */
+  abstract saveContact(contact: ContactInfo): Observable<ContactInfo>;
   /** Whether the storefront is "under construction" for visitors. */
   abstract getMaintenance(): Observable<boolean>;
   abstract saveMaintenance(enabled: boolean): Observable<boolean>;

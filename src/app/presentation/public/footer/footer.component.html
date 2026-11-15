@@ -3,34 +3,106 @@
     <div class="footer__brand">
       <cs-brand-logo tone="light" size="lg" />
       <p class="footer__tagline">{{ 'public.footer.tagline' | transloco }}</p>
+      @if (socialLinks().length) {
+        <ul class="footer__social" [attr.aria-label]="'public.footer.follow_us' | transloco">
+          @for (link of socialLinks(); track link.network) {
+            <li>
+              <a
+                class="footer__social-link"
+                [href]="link.url"
+                [attr.aria-label]="link.name"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <cs-social-icon [network]="link.network" />
+              </a>
+            </li>
+          }
+        </ul>
+      }
     </div>
-    <nav class="footer__column" [attr.aria-label]="'public.footer.shop_links' | transloco">
-      <h2 class="footer__heading">{{ 'public.navbar.shop' | transloco }}</h2>
-      <a class="footer__link" routerLink="/shop" [queryParams]="{ g: 'F' }">{{
-        'public.shop.gender_women' | transloco
-      }}</a>
-      <a class="footer__link" routerLink="/shop" [queryParams]="{ g: 'M' }">{{
-        'public.shop.gender_men' | transloco
-      }}</a>
-      <a class="footer__link" routerLink="/shop">{{ 'public.footer.all_products' | transloco }}</a>
+
+    <nav class="footer__column" [class.footer__column--open]="openColumn() === 'shop'" [attr.aria-label]="'public.footer.shop_links' | transloco">
+      <h2 class="footer__heading">
+        <button type="button" class="footer__toggle" [attr.aria-expanded]="openColumn() === 'shop'" (click)="toggle('shop')">
+          {{ 'public.navbar.shop' | transloco }}
+          <mat-icon class="footer__chevron">expand_more</mat-icon>
+        </button>
+      </h2>
+      <div class="footer__links">
+        <a class="footer__link" routerLink="/shop" [queryParams]="{ g: 'F' }">{{ 'public.shop.gender_women' | transloco }}</a>
+        <a class="footer__link" routerLink="/shop" [queryParams]="{ g: 'M' }">{{ 'public.shop.gender_men' | transloco }}</a>
+        <a class="footer__link" routerLink="/shop">{{ 'public.footer.all_products' | transloco }}</a>
+        <a class="footer__link" routerLink="/magazine">{{ 'public.magazine.title' | transloco }}</a>
+      </div>
     </nav>
-    @if (socialLinks().length) {
-      <div class="footer__column">
-        <h2 class="footer__heading">{{ 'public.footer.follow_us' | transloco }}</h2>
-        @for (link of socialLinks(); track link.network) {
-          <a class="footer__link" [href]="link.url" target="_blank" rel="noopener noreferrer">
-            {{ link.name }}
-          </a>
-        }
+
+    @if (categories.value()?.length) {
+      <nav class="footer__column" [class.footer__column--open]="openColumn() === 'categories'" [attr.aria-label]="'public.footer.categories' | transloco">
+        <h2 class="footer__heading">
+          <button type="button" class="footer__toggle" [attr.aria-expanded]="openColumn() === 'categories'" (click)="toggle('categories')">
+            {{ 'public.footer.categories' | transloco }}
+            <mat-icon class="footer__chevron">expand_more</mat-icon>
+          </button>
+        </h2>
+        <div class="footer__links">
+          @for (category of categories.value() ?? []; track category.id) {
+            <a class="footer__link" routerLink="/shop" [queryParams]="{ categoryId: category.id }">{{ category.name }}</a>
+          }
+        </div>
+      </nav>
+    }
+
+    <nav class="footer__column" [class.footer__column--open]="openColumn() === 'account'" [attr.aria-label]="'public.footer.account_links' | transloco">
+      <h2 class="footer__heading">
+        <button type="button" class="footer__toggle" [attr.aria-expanded]="openColumn() === 'account'" (click)="toggle('account')">
+          {{ 'public.navbar.account' | transloco }}
+          <mat-icon class="footer__chevron">expand_more</mat-icon>
+        </button>
+      </h2>
+      <div class="footer__links">
+        <a class="footer__link" routerLink="/profile">{{ 'public.navbar.profile' | transloco }}</a>
+        <a class="footer__link" routerLink="/orders">{{ 'public.navbar.orders' | transloco }}</a>
+      </div>
+    </nav>
+
+    @if (hasContact()) {
+      <div class="footer__column" [class.footer__column--open]="openColumn() === 'contact'">
+        <h2 class="footer__heading">
+          <button type="button" class="footer__toggle" [attr.aria-expanded]="openColumn() === 'contact'" (click)="toggle('contact')">
+            {{ 'public.footer.contact' | transloco }}
+            <mat-icon class="footer__chevron">expand_more</mat-icon>
+          </button>
+        </h2>
+        <div class="footer__links">
+          @if (email(); as address) {
+            <a class="footer__link footer__link--icon" [href]="'mailto:' + address">
+              <mat-icon>mail_outline</mat-icon>
+              {{ address }}
+            </a>
+          }
+          @if (phone(); as number) {
+            <a class="footer__link footer__link--icon" [href]="phoneHref()">
+              <mat-icon>phone</mat-icon>
+              {{ number }}
+            </a>
+          }
+        </div>
       </div>
     }
   </div>
+
   <div class="footer__legal">
-    <span>{{ 'public.footer.rights' | transloco: { year } }}</span>
-    <a class="footer__link" routerLink="/terms">{{ 'public.terms.title' | transloco }}</a>
-    <button type="button" class="footer__link footer__link--button" (click)="consent.review()">
-      {{ 'public.cookies.preferences' | transloco }}
-    </button>
-    <cs-language-switcher />
+    <span class="footer__rights">{{ 'public.footer.rights' | transloco: { year } }}</span>
+    <div class="footer__legal-actions">
+      <a class="footer__link" routerLink="/terms">{{ 'public.terms.title' | transloco }}</a>
+      <button type="button" class="footer__link footer__link--button" (click)="consent.review()">
+        {{ 'public.cookies.preferences' | transloco }}
+      </button>
+      <button type="button" class="footer__top-button" (click)="backToTop()">
+        {{ 'public.footer.back_to_top' | transloco }}
+        <mat-icon>arrow_upward</mat-icon>
+      </button>
+    </div>
   </div>
 </footer>

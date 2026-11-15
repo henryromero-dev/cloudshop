@@ -72,9 +72,8 @@
     <a mat-flat-button class="cart-drawer__checkout tone--dark" routerLink="/checkout" mat-dialog-close>
       {{ 'public.cart.checkout' | transloco }}
     </a>
-    <div class="cart-drawer__secondary">
-      <button type="button" mat-stroked-button class="tone--dark" mat-dialog-close>{{ 'public.cart.continue' | transloco }}</button>
-      <button type="button" mat-button class="tone--danger" (click)="clear()">{{ 'public.cart.clear' | transloco }}</button>
-    </div>
+    <button type="button" mat-stroked-button class="cart-drawer__continue" mat-dialog-close>
+      {{ 'public.cart.continue' | transloco }}
+    </button>
   </footer>
 }

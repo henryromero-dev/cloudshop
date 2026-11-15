@@ -146,7 +146,17 @@
     font-weight: $font-weight-black;
   }
 
+  &__actions {
+    display: grid;
+    gap: $spacing-xs;
+  }
+
+  &__checkout,
   &__view {
     width: 100%;
+  }
+
+  &__popover--dismissed {
+    display: none;
   }
 }

@@ -158,8 +158,7 @@
     height: 48px;
   }
 
-  &__secondary {
-    @include flex-row($spacing-xs);
-    justify-content: space-between;
+  &__continue {
+    width: 100%;
   }
 }

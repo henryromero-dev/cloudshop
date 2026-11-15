@@ -5,19 +5,10 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow: hidden;
-  background: $color-white;
-  border: 1px solid $color-border;
-  border-radius: $radius-lg;
-  box-shadow: $shadow-sm;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-  @media (hover: hover) {
-    &:hover {
-      transform: translateY(-4px);
-      box-shadow: $shadow-pink;
-    }
-  }
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 
   &__media {
     position: relative;
@@ -40,9 +31,9 @@
     position: absolute;
     top: $spacing-sm;
     left: $spacing-sm;
-    padding: 3px $spacing-sm;
+    padding: 2px $spacing-sm;
     font-family: $font-family-display;
-    font-size: $font-size-xs;
+    font-size: 10px;
     font-weight: $font-weight-bold;
     letter-spacing: 0.04em;
     color: $color-ink;
@@ -62,12 +53,12 @@
   &__body {
     @include flex-column($spacing-xs);
     flex: 1;
-    padding: $spacing-md;
+    padding: $spacing-sm 0 0;
   }
 
   &__brand {
     margin: 0;
-    font-size: $font-size-xs;
+    font-size: 10px;
     font-weight: $font-weight-semibold;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -77,7 +68,7 @@
   &__name {
     margin: 0;
     font-family: $font-family-display;
-    font-size: $font-size-lg;
+    font-size: $font-size-base;
     font-weight: $font-weight-semibold;
     color: $color-ink;
   }
@@ -100,7 +91,7 @@
       &::after {
         outline: 2px solid $color-primary;
         outline-offset: -2px;
-        border-radius: $radius-lg;
+        border-radius: $radius-xs;
       }
     }
   }
@@ -111,13 +102,13 @@
   }
 
   &__price-current {
-    font-size: $font-size-lg;
+    font-size: $font-size-base;
     font-weight: $font-weight-bold;
     color: $color-primary;
   }
 
   &__price-old {
-    font-size: $font-size-sm;
+    font-size: $font-size-xs;
     text-decoration: line-through;
     color: $color-text-light;
   }
@@ -140,9 +131,9 @@
     position: relative;
     z-index: 2;
     pointer-events: auto;
-    width: 22px;
-    height: 22px;
-    border: 1px solid $color-input-border;
+    width: 18px;
+    height: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
     border-radius: $radius-round;
 
     &:hover,
@@ -153,8 +144,13 @@
   }
 
   &__sizes {
-    --mat-button-toggle-height: 32px;
+    --mat-button-toggle-height: 34px;
+    --mat-button-toggle-label-text-size: #{$font-size-xs};
     --mat-button-toggle-shape: #{$radius-pill};
+    --mat-button-toggle-divider-color: transparent;
+    --mat-button-toggle-background-color: #{$color-bg-brand};
+    box-shadow: none;
+    border: 0;
     position: relative;
     z-index: 2;
     align-self: flex-start;
@@ -165,5 +161,65 @@
     position: relative;
     z-index: 2;
     width: 100%;
+    --mat-button-filled-container-height: 38px;
+    --mat-button-filled-label-text-size: #{$font-size-xs};
+    box-shadow: none;
+    font-size: $font-size-xs;
+
+    transition: background-color 0.2s ease, transform 0.15s ease;
+
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .mat-icon {
+      width: 16px;
+      height: 16px;
+      font-size: 16px;
+    }
+
+    /* Brief confirmation: the button turns brand pink, pops, and the check swells in. */
+    &--added {
+      --mat-button-filled-container-color: #{$color-primary};
+      --mat-button-filled-label-text-color: #{$color-white};
+      animation: product-card-added 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      .mat-icon {
+        animation: product-card-check 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s both;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &--added,
+      &--added .mat-icon {
+        animation: none;
+      }
+    }
+  }
+}
+
+@keyframes product-card-added {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes product-card-check {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
   }
 }

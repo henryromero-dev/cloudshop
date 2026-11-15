@@ -10,7 +10,7 @@ import { safeResource } from '../../../application/safe-resource';
 
 const FEATURED_LIMIT = 4;
 const NEW_LIMIT = 4;
-const CATEGORY_LIMIT = 3;
+const CATEGORY_LIMIT = 4;
 const MARQUEE_REPEATS = 30;
 
 @Component({

@@ -45,9 +45,16 @@
         }
       </mat-button-toggle-group>
     </div>
-    <button type="button" mat-flat-button class="product-card__add tone--dark" [disabled]="!inStock()" (click)="addToCart()">
-      <mat-icon>add_shopping_cart</mat-icon>
-      {{ (inStock() ? 'public.product.add_to_cart' : 'public.product.out_of_stock') | transloco }}
+    <button
+      type="button"
+      mat-flat-button
+      class="product-card__add tone--dark"
+      [class.product-card__add--added]="justAdded()"
+      [disabled]="!inStock()"
+      (click)="addToCart()"
+    >
+      <mat-icon>{{ justAdded() ? 'check' : 'add_shopping_cart' }}</mat-icon>
+      {{ (justAdded() ? 'public.product.added_short' : inStock() ? 'public.product.add_to_cart' : 'public.product.out_of_stock') | transloco }}
     </button>
   </div>
 </article>

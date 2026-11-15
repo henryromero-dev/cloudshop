@@ -122,7 +122,11 @@
       "tagline": "Des pièces à fort caractère pour tous ceux qui ne demandent jamais la permission.",
       "shop_links": "Liens de la boutique",
       "all_products": "Tous les produits",
-      "follow_us": "Suivez-nous"
+      "follow_us": "Suivez-nous",
+      "contact": "Contact",
+      "back_to_top": "Retour en haut",
+      "categories": "Catégories",
+      "account_links": "Liens de votre compte"
     },
     "navbar": {
       "main_navigation": "Navigation principale",
@@ -163,12 +167,16 @@
       "hero_cta_shop": "Acheter",
       "hero_cta_women": "Femme",
       "hero_cta_men": "Homme",
-      "marquee": "BADDIES"
+      "marquee": "BADDIES",
+      "hero_cta_collections": "Voir les collections",
+      "view_all": "Tout voir"
     },
     "product": {
       "add_to_cart": "Ajouter au panier",
       "out_of_stock": "Épuisé",
-      "added_to_cart": "Produit ajouté au panier.",
+      "added_title": "Ajouté au panier !",
+      "added_short": "Ajouté !",
+      "view_cart": "Voir le panier",
       "new": "Nouveau",
       "back_to_shop": "Retour à la boutique",
       "in_stock": "Disponible",
@@ -212,7 +220,6 @@
       "note": "Taxes incluses. Livraison calculée au paiement.",
       "checkout": "Paiement",
       "continue": "Continuer vos achats",
-      "clear": "Vider le sac",
       "quantity": "Quantité",
       "increase": "Augmenter la quantité",
       "decrease": "Diminuer la quantité",
@@ -245,7 +252,6 @@
       "shipping": "Livraison",
       "shipping_free": "Gratuite",
       "free_shipping_hint": "Ajoutez {{amount}} pour la livraison gratuite.",
-      "taxes_included": "Taxes incluses.",
       "using_profile": "Utilisation des informations de votre profil, {{name}}.",
       "empty_profile": "Enregistrez vos informations dans votre profil pour préremplir le paiement la prochaine fois.",
       "edit_profile": "Modifier le profil",
@@ -327,7 +333,7 @@
         },
         "prices": {
           "title": "4. Prix",
-          "body": "Les prix sont exprimés en dollars au taux BCV, c'est-à-dire en prenant pour référence le taux de change officiel de la Banque centrale du Venezuela (BCV). Le total de votre commande, avec les taxes applicables et les frais de livraison, est affiché avant de confirmer l'achat. Nous pouvons modifier les prix à tout moment, mais votre commande est facturée au prix affiché au moment de la confirmation."
+          "body": "Les prix sont exprimés en dollars. Pour le change, le taux de change officiel de la Banque centrale du Venezuela (BCV) sert de référence. Le total de votre commande, avec les frais de livraison applicables, est affiché avant de confirmer l'achat. Nous pouvons modifier les prix à tout moment, mais votre commande est facturée au prix affiché au moment de la confirmation."
         },
         "orders": {
           "title": "5. Commandes",
@@ -364,10 +370,6 @@
         "changes": {
           "title": "13. Modification des conditions",
           "body": "Nous pouvons mettre à jour ces conditions à tout moment. La version en vigueur est celle publiée sur cette page ; elle s'applique aux commandes passées depuis sa publication."
-        },
-        "law": {
-          "title": "14. Loi applicable et contact",
-          "body": "Ces conditions sont régies par les lois de la République bolivarienne du Venezuela. Pour toute question à leur sujet ou sur votre commande, écrivez-nous via les canaux de contact indiqués dans la boutique."
         }
       }
     },
@@ -635,6 +637,7 @@
         "marquee": "Accueil · mot animé",
         "sections": "Accueil · titres des sections",
         "collections": "Accueil · collections femme et homme",
+        "contact": "Contact (pied de page)",
         "social": "Suivez-nous (pied de page)"
       },
       "fields": {
@@ -660,6 +663,12 @@
         "public_home_men_description": "Homme · description",
         "public_home_see_collection": "Bouton des collections"
       },
+      "contact_hint": "Si vous renseignez l'email ou le téléphone, ils s'affichent dans le pied de page. Laissez-en un vide et il n'apparaît pas. Ils sont identiques pour toutes les langues.",
+      "contact_email": "Email de contact",
+      "contact_phone": "Téléphone de contact",
+      "contact_email_invalid": "Saisissez un email valide",
+      "contact_phone_invalid": "Saisissez un téléphone valide (par exemple +58 412 000 0000)",
+      "contact_saved": "Contact enregistré.",
       "social_hint": "Collez l'adresse complète de chaque profil, en commençant par https://. Un champ vide n'apparaît pas dans le pied de page. C'est la même pour toutes les langues.",
       "social_invalid": "Saisissez une adresse complète commençant par http:// ou https://",
       "social_saved": "Réseaux enregistrés.",

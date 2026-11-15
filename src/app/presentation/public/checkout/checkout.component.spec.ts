@@ -70,6 +70,13 @@ describe('CheckoutComponent terms', () => {
     });
   });
 
+  it('shows no "taxes included" note in the order summary, but keeps the free shipping hint', async () => {
+    const { fixture } = await open();
+    const text = fixture.nativeElement.textContent as string;
+    expect(text).not.toContain('public.checkout.taxes_included');
+    expect(text).toContain('public.checkout.free_shipping_hint');
+  });
+
   it('does not place the order until the terms are accepted, and tells the customer why', async () => {
     const { fixture, page } = await open();
 

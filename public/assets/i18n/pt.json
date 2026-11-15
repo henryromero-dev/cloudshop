@@ -122,7 +122,11 @@
       "tagline": "Peças com atitude para quem nunca pede permissão.",
       "shop_links": "Links da loja",
       "all_products": "Todos os produtos",
-      "follow_us": "Siga-nos"
+      "follow_us": "Siga-nos",
+      "contact": "Contato",
+      "back_to_top": "Voltar ao topo",
+      "categories": "Categorias",
+      "account_links": "Links da sua conta"
     },
     "navbar": {
       "main_navigation": "Navegação principal",
@@ -163,12 +167,16 @@
       "hero_cta_shop": "Comprar agora",
       "hero_cta_women": "Mulher",
       "hero_cta_men": "Homem",
-      "marquee": "BADDIES"
+      "marquee": "BADDIES",
+      "hero_cta_collections": "Ver coleções",
+      "view_all": "Ver tudo"
     },
     "product": {
       "add_to_cart": "Adicionar ao carrinho",
       "out_of_stock": "Esgotado",
-      "added_to_cart": "Produto adicionado ao carrinho.",
+      "added_title": "Adicionado ao carrinho!",
+      "added_short": "Adicionado!",
+      "view_cart": "Ver carrinho",
       "new": "Novo",
       "back_to_shop": "Voltar à loja",
       "in_stock": "Disponível",
@@ -212,7 +220,6 @@
       "note": "Impostos incluídos. Frete calculado no checkout.",
       "checkout": "Finalizar compra",
       "continue": "Continuar comprando",
-      "clear": "Esvaziar sacola",
       "quantity": "Quantidade",
       "increase": "Aumentar quantidade",
       "decrease": "Diminuir quantidade",
@@ -245,7 +252,6 @@
       "shipping": "Frete",
       "shipping_free": "Grátis",
       "free_shipping_hint": "Adicione mais {{amount}} para frete grátis.",
-      "taxes_included": "Impostos incluídos.",
       "using_profile": "Usando os dados salvos no seu perfil, {{name}}.",
       "empty_profile": "Salve seus dados no perfil para preencher o checkout automaticamente na próxima vez.",
       "edit_profile": "Editar perfil",
@@ -327,7 +333,7 @@
         },
         "prices": {
           "title": "4. Preços",
-          "body": "Os preços são expressos em dólares à taxa BCV, ou seja, tomando como referência a taxa de câmbio oficial do Banco Central da Venezuela (BCV). O total do seu pedido, com os impostos e o custo de envio aplicáveis, é mostrado antes de confirmar a compra. Podemos alterar os preços a qualquer momento, mas ao seu pedido se aplica o preço que você vê ao confirmá-lo."
+          "body": "Os preços são expressos em dólares. Para o câmbio, toma-se como referência a taxa de câmbio oficial do Banco Central da Venezuela (BCV). O total do seu pedido, com o custo de envio aplicável, é mostrado antes de confirmar a compra. Podemos alterar os preços a qualquer momento, mas ao seu pedido se aplica o preço que você vê ao confirmá-lo."
         },
         "orders": {
           "title": "5. Pedidos",
@@ -364,10 +370,6 @@
         "changes": {
           "title": "13. Alterações destes termos",
           "body": "Podemos atualizar estes termos a qualquer momento. A versão vigente é a publicada nesta página e se aplica aos pedidos feitos desde a sua publicação."
-        },
-        "law": {
-          "title": "14. Lei aplicável e contato",
-          "body": "Estes termos são regidos pelas leis da República Bolivariana da Venezuela. Se tiver dúvidas sobre eles ou sobre o seu pedido, escreva-nos pelos canais de contato mostrados na loja."
         }
       }
     },
@@ -635,6 +637,7 @@
         "marquee": "Início · palavra animada",
         "sections": "Início · títulos das seções",
         "collections": "Início · coleções feminina e masculina",
+        "contact": "Contato (rodapé)",
         "social": "Siga-nos (rodapé)"
       },
       "fields": {
@@ -660,6 +663,12 @@
         "public_home_men_description": "Homem · descrição",
         "public_home_see_collection": "Botão das coleções"
       },
+      "contact_hint": "Se você preencher o email ou o telefone, eles aparecem no rodapé. Deixe um vazio e ele não aparece. São os mesmos para todos os idiomas.",
+      "contact_email": "Email de contato",
+      "contact_phone": "Telefone de contato",
+      "contact_email_invalid": "Digite um email válido",
+      "contact_phone_invalid": "Digite um telefone válido (por exemplo +58 412 000 0000)",
+      "contact_saved": "Contato salvo.",
       "social_hint": "Cole o endereço completo de cada perfil, começando por https://. Um campo vazio não aparece no rodapé. É o mesmo para todos os idiomas.",
       "social_invalid": "Digite um endereço completo que comece com http:// ou https://",
       "social_saved": "Redes salvas.",

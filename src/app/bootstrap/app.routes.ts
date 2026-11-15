@@ -2,6 +2,11 @@ import { Routes } from '@angular/router';
 import { accountGuard, adminGuard, guestGuard } from '../presentation/guards/auth.guard';
 import { maintenancePageGuard, siteOpenGuard } from '../presentation/guards/maintenance.guard';
 
+/** The back office is for the team, not for shoppers: its code is only downloaded when someone goes there. */
+function withoutPreload(children: Routes): Routes {
+  return children.map((route) => ({ ...route, data: { ...route.data, preload: false } }));
+}
+
 export const routes: Routes = [
   {
     path: 'login',
@@ -25,11 +30,12 @@ export const routes: Routes = [
   {
     path: 'backoffice',
     canActivate: [adminGuard],
+    data: { preload: false },
     loadComponent: () =>
       import('../presentation/backoffice/layout/backoffice-layout.component').then(
         (m) => m.BackofficeLayoutComponent,
       ),
-    children: [
+    children: withoutPreload([
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {
         path: 'dashboard',
@@ -155,7 +161,7 @@ export const routes: Routes = [
             (m) => m.CustomerFormComponent,
           ),
       },
-    ],
+    ]),
   },
   {
     path: '',

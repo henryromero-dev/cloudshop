@@ -47,8 +47,4 @@ export class CartDrawerComponent {
   public remove(variantId: string): void {
     this.cart.remove(variantId);
   }
-
-  public clear(): void {
-    this.cart.clear();
-  }
 }

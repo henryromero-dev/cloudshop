@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Observable, catchError, forkJoin, map, of, tap } from 'rxjs';
-import { ContentLanguage, ContentOverrides, NO_SOCIAL_LINKS, SocialLinks } from '../../core/model/content.model';
+import { ContactInfo, ContentLanguage, ContentOverrides, NO_CONTACT, NO_SOCIAL_LINKS, SocialLinks } from '../../core/model/content.model';
 import { ContentRepository } from '../../core/ports/content.repository';
 
 /** The texts the store customized from the back office. */
@@ -10,10 +10,12 @@ export class ContentStore {
   private readonly state = signal<ContentOverrides>({});
 
   private readonly social = signal<SocialLinks>(NO_SOCIAL_LINKS);
+  private readonly contactState = signal<ContactInfo>(NO_CONTACT);
   private readonly maintenanceState = signal(false);
 
   public readonly overrides = this.state.asReadonly();
   public readonly socialLinks = this.social.asReadonly();
+  public readonly contact = this.contactState.asReadonly();
   /** True while the storefront is "under construction": visitors see a notice instead of the shop. */
   public readonly maintenance = this.maintenanceState.asReadonly();
 
@@ -25,12 +27,14 @@ export class ContentStore {
     return forkJoin([
       this.repository.getOverrides().pipe(catchError(() => of(null))),
       this.repository.getSocialLinks().pipe(catchError(() => of(null))),
+      this.repository.getContact().pipe(catchError(() => of(null))),
       // If it cannot be read the shop stays open: a failed request must never lock customers out.
       this.repository.getMaintenance().pipe(catchError(() => of(false))),
     ]).pipe(
-      tap(([overrides, links, maintenance]) => {
+      tap(([overrides, links, contact, maintenance]) => {
         this.state.set(overrides ?? {});
         this.social.set(links ?? NO_SOCIAL_LINKS);
+        this.contactState.set(contact ?? NO_CONTACT);
         this.maintenanceState.set(maintenance);
       }),
       map(() => undefined),
@@ -49,6 +53,14 @@ export class ContentStore {
   public saveSocialLinks(links: SocialLinks): Observable<void> {
     return this.repository.saveSocialLinks(links).pipe(
       tap((saved) => this.social.set(saved)),
+      map(() => undefined),
+    );
+  }
+
+  /** Replaces the footer's email and phone; a blank one removes it. */
+  public saveContact(contact: ContactInfo): Observable<void> {
+    return this.repository.saveContact(contact).pipe(
+      tap((saved) => this.contactState.set(saved)),
       map(() => undefined),
     );
   }
