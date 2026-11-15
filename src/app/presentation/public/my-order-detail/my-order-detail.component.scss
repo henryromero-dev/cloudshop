@@ -1,5 +1,12 @@
 @use 'styles/index' as *;
 
+/* Flat, with small corners, like the back office. */
+:host {
+  display: block;
+  --panel-radius: #{$radius-sm};
+  --panel-shadow: none;
+}
+
 .detail {
   max-width: 820px;
   min-height: 70vh;
@@ -44,7 +51,7 @@
     padding: $spacing-lg;
     background: $color-white;
     border: 1px solid $color-border;
-    border-radius: $radius-lg;
+    border-radius: var(--panel-radius, #{$radius-lg});
   }
 
   &__grid {
@@ -77,6 +84,10 @@
     color: $color-text-muted;
   }
 
+  &__chat {
+    margin-top: $spacing-md;
+  }
+
   &__actions {
     @include flex-row($spacing-sm);
     justify-content: flex-end;
@@ -99,7 +110,7 @@
   list-style: none;
   background: $color-bg-card;
   border: 1px solid $color-border;
-  border-radius: $radius-lg;
+  border-radius: var(--panel-radius, #{$radius-lg});
 
   @include respond-below($breakpoint-sm) {
     flex-direction: column;

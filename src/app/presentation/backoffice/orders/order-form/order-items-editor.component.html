@@ -1,0 +1,139 @@
+<section class="panel">
+  <h2 class="panel__header">{{ 'backoffice.order.cart' | transloco }}</h2>
+  <div class="panel__body">
+    @if (canEditItems()) {
+      <div class="order-items__picker">
+        <mat-form-field class="order-items__picker-field" subscriptSizing="dynamic">
+          <mat-label>{{ 'backoffice.order.search_product' | transloco }}</mat-label>
+          <input matInput type="text" autocomplete="off" [formControl]="variantSearch" [matAutocomplete]="variantAuto" />
+          <mat-autocomplete #variantAuto="matAutocomplete" [displayWith]="displayVariant">
+            @for (option of variantOptions.value() ?? []; track option.variantId) {
+              <mat-option [value]="option">
+                {{ option.name }}
+                <span class="order-items__sku">{{ option.sku }}</span>
+              </mat-option>
+            }
+          </mat-autocomplete>
+        </mat-form-field>
+        <button type="button" mat-flat-button class="order-items__picker-button" [disabled]="!selectedOption()" (click)="add()">
+          <mat-icon>add</mat-icon>
+          {{ 'backoffice.order.add_item' | transloco }}
+        </button>
+      </div>
+    }
+
+    @if (editor.isEditing() && editor.itemsLocked()) {
+      <p class="order-items__notice" role="status">
+        <mat-icon aria-hidden="true">lock</mat-icon>
+        {{ 'backoffice.order.items_locked' | transloco }}
+      </p>
+    }
+
+    <div class="data-table__wrapper">
+      <table class="data-table__table">
+        <thead>
+          <tr>
+            <th class="data-table__head order-items__col-product">{{ 'backoffice.order.product' | transloco }}</th>
+            <th class="data-table__head order-items__col-money">{{ 'backoffice.order.price' | transloco }}</th>
+            <th class="data-table__head order-items__col-number">{{ 'backoffice.order.discount_percent' | transloco }}</th>
+            <th class="data-table__head order-items__col-number">{{ 'backoffice.order.tax_percent' | transloco }}</th>
+            <th class="data-table__head order-items__col-number">{{ 'backoffice.order.quantity' | transloco }}</th>
+            <th class="data-table__head order-items__col-money">{{ 'backoffice.orders.total' | transloco }}</th>
+            <th class="data-table__head order-items__col-actions"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of editor.rows(); track row.index) {
+            <tr class="data-table__row">
+              <td class="data-table__cell order-items__product">
+                @if (row.item.image) {
+                  <img class="data-table__image" [src]="row.item.image" alt="" />
+                }
+                <span class="order-items__product-text">
+                  <span class="order-items__product-name">{{ row.item.name }}</span>
+                  @if (row.item.sku) {
+                    <span class="order-items__sku">{{ 'backoffice.order.sku' | transloco }}: {{ row.item.sku }}</span>
+                  }
+                </span>
+              </td>
+              <td [attr.data-label]="'backoffice.order.price' | transloco" class="data-table__cell">{{ row.item.price | localizedCurrency: lang() }}</td>
+              <td [attr.data-label]="'backoffice.order.discount_percent' | transloco" class="data-table__cell data-table__cell--numeric">
+                <mat-form-field class="compact-field compact-field--narrow" [class.order-items__field--invalid]="row.issues.discount" subscriptSizing="dynamic">
+                  <input
+                    matInput
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="any"
+                    [value]="row.item.discount"
+                    [disabled]="!canEditItems()"
+                    [attr.aria-invalid]="row.issues.discount"
+                    [attr.aria-label]="'backoffice.order.discount_percent' | transloco"
+                    (change)="change(row.index, 'discount', $event)"
+                  />
+                </mat-form-field>
+              </td>
+              <td [attr.data-label]="'backoffice.order.tax_percent' | transloco" class="data-table__cell data-table__cell--numeric">
+                <mat-form-field class="compact-field compact-field--narrow" [class.order-items__field--invalid]="row.issues.tax" subscriptSizing="dynamic">
+                  <input
+                    matInput
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="any"
+                    [value]="row.item.tax"
+                    [disabled]="!canEditItems()"
+                    [attr.aria-invalid]="row.issues.tax"
+                    [attr.aria-label]="'backoffice.order.tax_percent' | transloco"
+                    (change)="change(row.index, 'tax', $event)"
+                  />
+                </mat-form-field>
+              </td>
+              <td [attr.data-label]="'backoffice.order.quantity' | transloco" class="data-table__cell data-table__cell--numeric">
+                <mat-form-field class="compact-field compact-field--narrow" [class.order-items__field--invalid]="row.issues.quantity" subscriptSizing="dynamic">
+                  <input
+                    matInput
+                    type="number"
+                    min="1"
+                    [attr.max]="maxQuantity"
+                    [value]="row.item.quantity"
+                    [disabled]="!canEditItems()"
+                    [attr.aria-invalid]="row.issues.quantity"
+                    [attr.aria-label]="'backoffice.order.quantity' | transloco"
+                    (change)="change(row.index, 'quantity', $event)"
+                  />
+                </mat-form-field>
+              </td>
+              <td [attr.data-label]="'backoffice.orders.total' | transloco" class="data-table__cell order-items__line-total">{{ row.total | localizedCurrency: lang() }}</td>
+              <td class="data-table__cell data-table__cell--actions">
+                <button
+                  type="button"
+                  mat-icon-button
+                  class="tone--danger"
+                  [disabled]="!canEditItems()"
+                  [attr.aria-label]="'common.delete' | transloco"
+                  (click)="editor.removeItem(row.index)"
+                >
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      @if (editor.rows().length === 0) {
+        <p class="data-table__empty">{{ 'backoffice.order.empty_cart' | transloco }}</p>
+      }
+      @if (editor.isEditing() && editor.hasRetiredItems()) {
+        <p class="data-table__empty" role="alert">{{ 'backoffice.order.retired_items_hint' | transloco }}</p>
+      }
+    </div>
+
+    @if (editor.isEditing() && editor.hasIssues()) {
+      <p class="order-items__notice order-items__notice--error" role="alert">
+        <mat-icon aria-hidden="true">error_outline</mat-icon>
+        {{ 'backoffice.order.items_invalid' | transloco: { max: maxQuantity } }}
+      </p>
+    }
+  </div>
+</section>

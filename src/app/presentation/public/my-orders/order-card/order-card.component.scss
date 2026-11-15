@@ -1,0 +1,152 @@
+@use 'styles/index' as *;
+
+:host {
+  display: block;
+}
+
+/* Flat, with small corners, like the back office: the hover changes the border and nothing lifts or glows. */
+.order-card {
+  position: relative;
+  display: grid;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-radius: var(--panel-radius, #{$radius-lg});
+  box-shadow: var(--panel-shadow, #{$shadow-sm});
+  transition: border-color 0.15s ease;
+
+  &:hover,
+  &:focus-within {
+    border-color: $color-primary;
+  }
+
+  &__head {
+    @include flex-row($spacing-sm);
+    justify-content: space-between;
+  }
+
+  /* The link of the whole card: it stretches over it, so the chat link has to sit above it. */
+  &__link {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 2px solid $color-primary;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  &__number {
+    font-family: $font-family-display;
+    font-size: $font-size-lg;
+    color: $color-ink;
+  }
+
+  &__date {
+    font-size: $font-size-sm;
+    color: $color-text-light;
+  }
+
+  &__items {
+    @include flex-row($spacing-xs);
+    flex-wrap: wrap;
+  }
+
+  &__image {
+    width: 48px;
+    height: 58px;
+    object-fit: cover;
+    background: $color-bg-brand;
+    border-radius: $radius-xs;
+  }
+
+  &__more {
+    @include flex-row($spacing-xs);
+    justify-content: center;
+    width: 48px;
+    height: 58px;
+    font-weight: $font-weight-semibold;
+    color: $color-text-muted;
+    background: $color-bg-card;
+    border-radius: $radius-xs;
+  }
+
+  &__foot {
+    @include flex-row($spacing-sm);
+    flex-wrap: wrap;
+    padding-top: $spacing-sm;
+    border-top: 1px solid $color-border;
+  }
+
+  &__units {
+    flex: 1;
+    color: $color-text-muted;
+  }
+
+  &__chat {
+    position: relative;
+    z-index: 1;
+    @include flex-row($spacing-xs);
+    min-height: 32px;
+    padding: 0 $spacing-sm;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-primary-dark;
+    text-decoration: none;
+    border: 1px solid $color-primary;
+    border-radius: var(--panel-radius, #{$radius-sm});
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: $color-primary-soft;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
+    }
+
+    mat-icon {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
+    }
+  }
+
+  &__unread {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    line-height: 1;
+    color: $color-white;
+    background: $color-primary;
+    border-radius: $radius-pill;
+  }
+
+  &__total {
+    font-family: $font-family-display;
+    font-size: $font-size-xl;
+    color: $color-primary;
+  }
+
+  &__chevron {
+    color: $color-text-light;
+  }
+}

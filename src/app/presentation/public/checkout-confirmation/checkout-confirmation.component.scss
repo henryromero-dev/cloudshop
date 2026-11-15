@@ -142,6 +142,11 @@
     }
   }
 
+  &__chat {
+    margin-top: $spacing-lg;
+    text-align: left;
+  }
+
   &__items {
     @include flex-column($spacing-sm);
     width: 100%;

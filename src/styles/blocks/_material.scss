@@ -27,9 +27,24 @@
   }
 }
 
+/* Modals: small corners, like the panels. The drawers below set their own shape. */
+.cdk-overlay-container {
+  --mat-dialog-container-shape: #{$radius-sm};
+}
+
 .compact-field {
   --mat-form-field-container-height: 40px;
   --mat-form-field-container-vertical-padding: 8px;
+
+  /* For a number in a narrow column: the field takes the width of its cell instead of the 180px Material gives it. */
+  &--narrow {
+    width: 100%;
+
+    .mat-mdc-form-field-infix {
+      width: auto;
+      min-width: 0;
+    }
+  }
 }
 
 .full-width {

@@ -1,0 +1,66 @@
+@use 'styles/index' as *;
+
+.messages {
+  &__sr {
+    @include visually-hidden;
+  }
+
+  &__order {
+    font-family: $font-family-display;
+    font-weight: $font-weight-bold;
+    color: $color-ink;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__preview {
+    display: -webkit-box;
+    max-width: 420px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  &__you {
+    color: $color-text-light;
+  }
+
+  &__photo {
+    width: 16px;
+    height: 16px;
+    vertical-align: text-bottom;
+    font-size: 16px;
+  }
+
+  &__date {
+    display: block;
+    font-size: $font-size-xs;
+    color: $color-text-light;
+  }
+
+  &__unread {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: $color-white;
+    background: $color-primary;
+    border-radius: $radius-pill;
+  }
+
+  &__row--unread &__preview {
+    font-weight: $font-weight-semibold;
+    color: $color-ink;
+  }
+}
+
+.data-table__row {
+  cursor: pointer;
+}

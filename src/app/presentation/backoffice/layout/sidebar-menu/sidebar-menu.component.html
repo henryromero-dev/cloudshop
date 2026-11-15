@@ -34,6 +34,9 @@
       >
         <mat-icon class="sidebar-menu__icon">{{ home.icon }}</mat-icon>
         <span class="sidebar-menu__label">{{ home.labelKey | transloco }}</span>
+        @if (unreadMessages() > 0) {
+          <span class="sidebar-menu__badge" [attr.aria-label]="('chat.unread' | transloco) + ': ' + unreadMessages()">{{ unreadMessages() }}</span>
+        }
       </a>
 
       @for (group of groups(); track group.id) {

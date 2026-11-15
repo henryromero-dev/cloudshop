@@ -97,6 +97,8 @@ export interface Order extends AuditInfo, OrderTotals {
   id: string;
   number: string;
   customerId: string;
+  /** The account that placed it; empty for a guest order, which has no chat. */
+  userId?: string | null;
   status: OrderStatus;
   items: OrderItem[];
   shipping?: OrderShipping;
@@ -114,6 +116,10 @@ export interface OrderSummary {
   status: OrderStatus;
   total: number;
   createdAt: string;
+  /** Placed while signed in: only those have a chat. */
+  hasAccount: boolean;
+  /** Messages from the customer waiting for an answer. */
+  unreadMessages: number;
 }
 
 export interface CartLine {

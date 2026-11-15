@@ -1,0 +1,120 @@
+@use 'styles/index' as *;
+
+:host {
+  display: block;
+}
+
+.order-items {
+  &__picker {
+    @include flex-row($spacing-md, flex-end);
+    flex-wrap: wrap;
+    margin-bottom: $spacing-md;
+  }
+
+  &__picker-field {
+    flex: 1;
+    min-width: 240px;
+
+    @include respond-below($breakpoint-sm) {
+      min-width: 0;
+      flex-basis: 100%;
+    }
+  }
+
+  &__picker-button {
+    height: 56px;
+
+    @include respond-below($breakpoint-sm) {
+      width: 100%;
+    }
+  }
+
+  &__notice {
+    @include flex-row($spacing-xs);
+    margin: 0 0 $spacing-md;
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    background: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+
+    mat-icon {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
+    }
+
+    &--error {
+      margin: $spacing-md 0 0;
+      color: $color-error;
+      background: rgba($color-error, 0.06);
+      border-color: rgba($color-error, 0.4);
+    }
+  }
+
+  &__product {
+    @include flex-row($spacing-sm);
+
+    @include respond-below($breakpoint-md) {
+      justify-content: flex-start;
+      padding-bottom: $spacing-xs;
+      font-weight: $font-weight-semibold;
+      text-align: left;
+    }
+  }
+
+  &__product-text {
+    @include flex-column(2px);
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  &__product-name {
+    font-weight: $font-weight-semibold;
+  }
+
+  &__sku {
+    font-size: $font-size-sm;
+    color: $color-text-light;
+  }
+
+  /* Only the product has no set width: it takes what the other columns leave, and no less than it needs to be read. */
+  &__col-product {
+    @include respond-above($breakpoint-md) {
+      min-width: 260px;
+    }
+  }
+
+  &__col-money {
+    @include respond-above($breakpoint-md) {
+      width: 104px;
+      white-space: nowrap;
+    }
+  }
+
+  &__col-number {
+    @include respond-above($breakpoint-md) {
+      width: 96px;
+    }
+  }
+
+  &__col-actions {
+    @include respond-above($breakpoint-md) {
+      width: 56px;
+    }
+  }
+
+  &__line-total {
+    font-weight: $font-weight-semibold;
+  }
+
+  /* A value the API would refuse: marked where it was typed, and saving waits until it is fixed. */
+  &__field--invalid {
+    --mat-form-field-outlined-outline-color: #{$color-error};
+    --mat-form-field-outlined-hover-outline-color: #{$color-error};
+    --mat-form-field-outlined-focus-outline-color: #{$color-error};
+    --mat-form-field-outlined-disabled-outline-color: #{$color-error};
+  }
+}

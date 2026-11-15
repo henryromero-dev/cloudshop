@@ -1,9 +1,9 @@
-<form class="page" [formGroup]="form" (ngSubmit)="save()" novalidate>
+<form class="page" [formGroup]="form" (ngSubmit)="save()" novalidate [csUnsavedChanges]="hasUnsaved()">
   <cs-loading-overlay [visible]="isBusy()" />
   <header class="page__header page__header--sticky">
     <h1 class="page__title">{{ 'backoffice.settings.title' | transloco }}</h1>
     <span class="page__spacer"></span>
-    <button type="submit" mat-flat-button>{{ 'common.save_changes' | transloco }}</button>
+    <button type="submit" mat-flat-button [disabled]="!canSave()">{{ 'common.save_changes' | transloco }}</button>
   </header>
 
   <section class="panel">

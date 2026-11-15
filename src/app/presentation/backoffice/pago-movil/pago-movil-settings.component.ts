@@ -10,6 +10,8 @@ import { safeResource } from '../../../application/safe-resource';
 import { VENEZUELA_BANKS, VENEZUELA_MOBILE_PHONE } from '../../../core/model/venezuela.model';
 import { SettingsRepository } from '../../../core/ports/settings.repository';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
+import { UnsavedChangesDirective } from '../../shared/directives/unsaved-changes.directive';
+import { trackForm } from '../../shared/utils/form-state';
 import { NotificationService } from '../../shared/services/notification.service';
 
 /** The account customers send Pago Móvil payments to. The method shows up at checkout once the three fields are set. */
@@ -25,8 +27,10 @@ import { NotificationService } from '../../shared/services/notification.service'
     ReactiveFormsModule,
     TranslocoPipe,
     LoadingOverlayComponent,
+    UnsavedChangesDirective,
   ],
   templateUrl: './pago-movil-settings.component.html',
+  styleUrl: './pago-movil-settings.component.scss',
 })
 export class PagoMovilSettingsComponent {
   private readonly repository = inject(SettingsRepository);
@@ -42,6 +46,10 @@ export class PagoMovilSettingsComponent {
     document: ['', [Validators.pattern(/^[VEJGPvejgp]?-?\d{5,10}$/)]],
   });
   public readonly isSaving = signal(false);
+
+  private readonly formState = trackForm(this.form);
+  public readonly hasUnsaved = this.formState.dirty;
+  public readonly canSave = computed(() => !this.isSaving() && this.formState.valid() && this.formState.dirty());
 
   public readonly account = safeResource({ stream: () => this.repository.getPagoMovil() });
   public readonly isBusy = computed(() => this.account.isLoading() || this.isSaving());
@@ -64,8 +72,7 @@ export class PagoMovilSettingsComponent {
   }
 
   public save(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
+    if (!this.canSave()) {
       return;
     }
     const { bankCode, phone, document } = this.form.getRawValue();

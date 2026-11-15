@@ -1,0 +1,7 @@
+@use 'styles/index' as *;
+
+.messages__subtitle {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}

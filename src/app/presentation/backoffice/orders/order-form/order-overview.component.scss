@@ -1,0 +1,58 @@
+@use 'styles/index' as *;
+
+:host {
+  display: block;
+}
+
+.order-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+
+  @include respond-below($breakpoint-lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-below($breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+
+  &__card {
+    @include flex-column(2px);
+    min-width: 0;
+    padding: $spacing-md $spacing-lg;
+    background: $color-bg-card;
+    border: 1px solid $color-border;
+    border-radius: var(--panel-radius, #{$radius-lg});
+    box-shadow: var(--panel-shadow, #{$shadow-sm});
+
+    &--total {
+      background: $color-primary-soft;
+      border-color: $color-primary;
+    }
+  }
+
+  &__label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $color-text-light;
+  }
+
+  &__value {
+    font-size: $font-size-lg;
+    overflow-wrap: anywhere;
+  }
+
+  &__card--total &__value {
+    color: $color-primary-dark;
+  }
+
+  &__hint {
+    font-size: $font-size-sm;
+    color: $color-text-light;
+    overflow-wrap: anywhere;
+  }
+}

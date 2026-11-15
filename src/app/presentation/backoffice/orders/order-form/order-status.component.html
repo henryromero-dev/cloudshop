@@ -1,0 +1,82 @@
+@if (editor.isNew()) {
+  <section class="order-status">
+    <mat-form-field class="order-status__initial" subscriptSizing="dynamic">
+      <mat-label>{{ 'backoffice.order.initial_status' | transloco }}</mat-label>
+      <mat-select [value]="editor.initialStatus()" (selectionChange)="editor.initialStatus.set($event.value)">
+        @for (option of statuses; track option) {
+          <mat-option [value]="option">{{ 'backoffice.order_status.' + option | transloco }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </section>
+} @else if (editor.current()) {
+  <section class="order-status" [attr.aria-label]="'backoffice.orders.status' | transloco">
+    <div class="order-status__track">
+      @if (isCancelled()) {
+        <p class="order-status__cancelled" role="status">
+          <mat-icon>block</mat-icon>
+          {{ 'backoffice.order.cancelled_note' | transloco }}
+        </p>
+      } @else {
+        <ol class="order-status__steps" [attr.aria-label]="'backoffice.order.progress' | transloco">
+          @for (step of steps; track step; let index = $index) {
+            <li
+              class="order-status__step"
+              [class.order-status__step--done]="index < stepIndex()"
+              [class.order-status__step--current]="index === stepIndex()"
+              [attr.aria-current]="index === stepIndex() ? 'step' : null"
+            >
+              <span class="order-status__dot">
+                @if (index < stepIndex()) {
+                  <mat-icon>check</mat-icon>
+                } @else {
+                  {{ index + 1 }}
+                }
+              </span>
+              <span class="order-status__label">{{ 'backoffice.order_status.' + step | transloco }}</span>
+            </li>
+          }
+        </ol>
+      }
+    </div>
+
+    @if (editor.nextStatuses().length) {
+      <div class="order-status__actions">
+        @for (target of editor.nextStatuses(); track target; let first = $first) {
+          @if (first && target !== cancelled) {
+            <button type="button" mat-flat-button class="order-status__action" [disabled]="!editor.canChangeStatus()" (click)="move(target)">
+              <ng-container [ngTemplateOutlet]="action" [ngTemplateOutletContext]="{ $implicit: target }" />
+            </button>
+          } @else {
+            <button
+              type="button"
+              mat-stroked-button
+              class="order-status__action"
+              [class.tone--danger]="target === cancelled"
+              [disabled]="!editor.canChangeStatus()"
+              (click)="move(target)"
+            >
+              <ng-container [ngTemplateOutlet]="action" [ngTemplateOutletContext]="{ $implicit: target }" />
+            </button>
+          }
+        }
+      </div>
+    } @else if (isClosed()) {
+      <p class="order-status__note">{{ 'backoffice.order.final_note' | transloco }}</p>
+    }
+
+    @if (editor.isEditing() && editor.nextStatuses().length) {
+      <p class="order-status__note order-status__note--wide" role="status">{{ 'backoffice.order.status_editing_hint' | transloco }}</p>
+    }
+    @if (stockNoteKey(); as note) {
+      <p class="order-status__note order-status__note--wide">{{ note | transloco }}</p>
+    }
+  </section>
+}
+
+<ng-template #action let-target>
+  <span class="order-status__action-content">
+    <mat-icon>{{ iconFor(target) }}</mat-icon>
+    {{ 'backoffice.order.action.' + target | transloco }}
+  </span>
+</ng-template>

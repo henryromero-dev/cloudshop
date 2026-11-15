@@ -17,4 +17,23 @@
   &__main {
     min-width: 0;
   }
+
+  /* What keeps the product from being saved, next to what has to be fixed. */
+  &__notice {
+    @include flex-row($spacing-xs);
+    margin: 0 0 $spacing-md;
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    background: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+
+    mat-icon {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
+    }
+  }
 }

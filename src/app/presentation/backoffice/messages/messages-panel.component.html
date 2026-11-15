@@ -1,0 +1,10 @@
+<section class="panel">
+  <h2 class="panel__header">
+    {{ 'backoffice.messages.title' | transloco }}
+    @if (unread() > 0) {
+      <span class="messages-panel__unread" [attr.aria-label]="('chat.unread' | transloco) + ': ' + unread()">{{ unread() }}</span>
+    }
+    <a class="messages-panel__all" routerLink="/backoffice/messages">{{ 'backoffice.dashboard.view_all_messages' | transloco }}</a>
+  </h2>
+  <cs-messages-table [threads]="feed.threads()" [loading]="feed.loading()" />
+</section>

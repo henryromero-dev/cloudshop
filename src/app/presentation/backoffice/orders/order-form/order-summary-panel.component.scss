@@ -1,0 +1,10 @@
+@use 'styles/index' as *;
+@use './order-panels' as panels;
+
+:host {
+  display: block;
+}
+
+.order-dl {
+  @include panels.definition-list;
+}

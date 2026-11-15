@@ -1,0 +1,163 @@
+@use 'styles/index' as *;
+
+:host {
+  display: block;
+  margin-bottom: $spacing-lg;
+}
+
+.order-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-md $spacing-lg;
+  padding: $spacing-md $spacing-lg;
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: var(--panel-radius, #{$radius-lg});
+  box-shadow: var(--panel-shadow, #{$shadow-sm});
+
+  &__initial {
+    width: 260px;
+    max-width: 100%;
+  }
+
+  &__track {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+
+  &__steps {
+    display: flex;
+    gap: $spacing-sm;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include respond-below($breakpoint-sm) {
+      flex-direction: column;
+    }
+  }
+
+  &__step {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: $spacing-sm;
+    min-width: 0;
+    color: $color-text-light;
+
+    &:not(:last-child)::after {
+      content: '';
+      flex: 1;
+      align-self: center;
+      height: 2px;
+      margin: 0 $spacing-xs;
+      background: $color-border;
+
+      @include respond-below($breakpoint-sm) {
+        display: none;
+      }
+    }
+
+    &--done {
+      color: $color-text;
+
+      &:not(:last-child)::after {
+        background: $color-primary;
+      }
+    }
+
+    &--current {
+      font-weight: $font-weight-semibold;
+      color: $color-primary-dark;
+    }
+  }
+
+  &__dot {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    font-size: $font-size-sm;
+    line-height: 1;
+    background: $color-white;
+    border: 2px solid $color-border;
+    border-radius: $radius-round;
+
+    mat-icon {
+      width: 16px;
+      height: 16px;
+      font-size: 16px;
+    }
+  }
+
+  &__step--done &__dot {
+    color: $color-white;
+    background: $color-primary;
+    border-color: $color-primary;
+  }
+
+  &__step--current &__dot {
+    color: $color-primary-dark;
+    border-color: $color-primary;
+  }
+
+  /* As tall as the circle beside it, so the two are centred on the same line. */
+  &__label {
+    line-height: 28px;
+    white-space: nowrap;
+  }
+
+  &__cancelled {
+    @include flex-row($spacing-xs);
+    margin: 0;
+    font-weight: $font-weight-semibold;
+    color: $color-error;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
+
+    @include respond-below($breakpoint-sm) {
+      flex-direction: column;
+      width: 100%;
+    }
+  }
+
+  &__action {
+    height: 44px;
+  }
+
+  &__action-content {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    line-height: 1;
+
+    mat-icon {
+      display: block;
+      flex: none;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      font-size: 20px;
+    }
+  }
+
+  &__note {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-text-light;
+
+    &--wide {
+      flex: 1 1 100%;
+    }
+  }
+}

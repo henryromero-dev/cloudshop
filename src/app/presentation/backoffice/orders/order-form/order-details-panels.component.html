@@ -1,0 +1,63 @@
+@if (editor.current(); as loaded) {
+  @if (loaded.shipping; as shipping) {
+    <section class="panel">
+      <h2 class="panel__header">{{ 'backoffice.order.ship_to' | transloco }}</h2>
+      <address class="panel__body order-address">
+        <strong>{{ shipping.details.firstName }} {{ shipping.details.lastName }}</strong>
+        <span>{{ shipping.details.address }}</span>
+        <span>{{ shipping.details.city }}{{ shipping.details.state ? ', ' + shipping.details.state : '' }} {{ shipping.details.zip }}</span>
+        <span>{{ shipping.details.country }}</span>
+        <span class="order-address__contact"><mat-icon>mail_outline</mat-icon>{{ shipping.details.email }}</span>
+        @if (shipping.details.phone) {
+          <span class="order-address__contact"><mat-icon>phone</mat-icon>{{ shipping.details.phone }}</span>
+        }
+      </address>
+    </section>
+  }
+
+  @if (loaded.payment; as payment) {
+    <section class="panel">
+      <h2 class="panel__header">{{ 'backoffice.order.payment' | transloco }}</h2>
+      <dl class="panel__body order-dl">
+        <dt class="order-dl__term">{{ 'backoffice.order.payment_method' | transloco }}</dt>
+        <dd class="order-dl__value">{{ 'backoffice.payment_method.' + payment.method | transloco }}</dd>
+        @if (payment.transactionId) {
+          <dt class="order-dl__term">{{ 'public.confirmation.transaction' | transloco }}</dt>
+          <dd class="order-dl__value order-dl__value--mono">{{ payment.transactionId }}</dd>
+        }
+        @if (payment.payerEmail) {
+          <dt class="order-dl__term">{{ 'backoffice.order.payer' | transloco }}</dt>
+          <dd class="order-dl__value">{{ payment.payerEmail }}</dd>
+        }
+        @if (payment.pagoMovil; as pagoMovil) {
+          <dt class="order-dl__term">{{ 'backoffice.order.pago_movil_amount' | transloco }}</dt>
+          <dd class="order-dl__value">{{ pagoMovil.amountVes | localizedBolivares: lang() }}</dd>
+          <dt class="order-dl__term">{{ 'backoffice.order.pago_movil_rate' | transloco }}</dt>
+          <dd class="order-dl__value">{{ pagoMovil.rate }}</dd>
+          <dt class="order-dl__term">{{ 'backoffice.order.pago_movil_bank' | transloco }}</dt>
+          <dd class="order-dl__value">{{ pagoMovil.bankCode }}</dd>
+          <dt class="order-dl__term">{{ 'backoffice.order.pago_movil_phone' | transloco }}</dt>
+          <dd class="order-dl__value">{{ pagoMovil.phone }}</dd>
+        }
+        @if (payment.contactChannel) {
+          <dt class="order-dl__term">{{ 'public.checkout.contact_channel' | transloco }}</dt>
+          <dd class="order-dl__value">{{ 'public.checkout.channel.' + payment.contactChannel | transloco }}</dd>
+        }
+      </dl>
+    </section>
+  }
+
+  <section class="panel">
+    <h2 class="panel__header">{{ 'backoffice.order.history' | transloco }}</h2>
+    <dl class="panel__body order-dl">
+      <dt class="order-dl__term">{{ 'common.created_at' | transloco }}</dt>
+      <dd class="order-dl__value">{{ loaded.createdAt | localizedDate: lang() }}</dd>
+      <dt class="order-dl__term">{{ 'common.created_by' | transloco }}</dt>
+      <dd class="order-dl__value">{{ editor.createdByLabel() }}</dd>
+      <dt class="order-dl__term">{{ 'common.updated_at' | transloco }}</dt>
+      <dd class="order-dl__value">{{ loaded.updatedAt | localizedDate: lang() }}</dd>
+      <dt class="order-dl__term">{{ 'common.updated_by' | transloco }}</dt>
+      <dd class="order-dl__value">{{ editor.updatedByLabel() }}</dd>
+    </dl>
+  </section>
+}

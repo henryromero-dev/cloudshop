@@ -1,0 +1,15 @@
+@if (current() >= 0) {
+  <ol class="order-progress" [attr.aria-label]="'public.orders.progress' | transloco">
+    @for (step of steps; track step; let index = $index) {
+      <li
+        class="order-progress__step"
+        [class.order-progress__step--done]="index < current()"
+        [class.order-progress__step--current]="index === current()"
+        [attr.aria-current]="index === current() ? 'step' : null"
+      >
+        <span class="order-progress__dot" aria-hidden="true"></span>
+        <span class="order-progress__label">{{ 'backoffice.order_status.' + step | transloco }}</span>
+      </li>
+    }
+  </ol>
+}

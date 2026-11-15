@@ -1,20 +1,20 @@
-<section class="page">
-  <cs-loading-overlay [visible]="isBusy()" />
+<section class="page" [csUnsavedChanges]="editor.dirty()">
+  <cs-loading-overlay [visible]="editor.isBusy()" />
   <header class="page__header page__header--sticky">
     <h1 class="page__title">
-      @if (current(); as loaded) {
+      @if (editor.current(); as loaded) {
         {{ 'backoffice.order.title' | transloco: { number: loaded.number } }}
       } @else {
         {{ 'backoffice.order.add_title' | transloco }}
       }
     </h1>
-    @if (current(); as loaded) {
+    @if (editor.current(); as loaded) {
       <span [class]="badgeClass()">{{ 'backoffice.order_status.' + loaded.status | transloco }}</span>
     }
     <span class="page__spacer"></span>
-    @if (isEditing()) {
-      <button type="button" mat-stroked-button (click)="cancelEdit()">{{ 'common.cancel' | transloco }}</button>
-      <button type="button" mat-flat-button [disabled]="!canSave()" (click)="save()">
+    @if (editor.isEditing()) {
+      <button type="button" mat-stroked-button (click)="editor.cancelEditing()">{{ 'common.cancel' | transloco }}</button>
+      <button type="button" mat-flat-button [disabled]="!editor.canSave()" (click)="editor.save()">
         {{ 'common.save_changes' | transloco }}
       </button>
     } @else {
@@ -23,295 +23,35 @@
         <mat-icon>picture_as_pdf</mat-icon>
         {{ 'common.download_pdf' | transloco }}
       </button>
-      <button type="button" mat-flat-button (click)="isEditing.set(true)">{{ 'common.edit' | transloco }}</button>
+      <button type="button" mat-flat-button [disabled]="editor.isChangingStatus()" (click)="editor.startEditing()">
+        {{ 'common.edit' | transloco }}
+      </button>
     }
   </header>
 
-  @if (current(); as loaded) {
-    <div class="order-overview">
-      <div class="order-overview__card">
-        <span class="order-overview__label">{{ 'backoffice.orders.date' | transloco }}</span>
-        <strong class="order-overview__value">{{ loaded.createdAt | localizedDate: lang() }}</strong>
-        <span class="order-overview__hint">{{ 'backoffice.order.placed_by' | transloco }}: {{ createdByLabel() }}</span>
-      </div>
-      <div class="order-overview__card">
-        <span class="order-overview__label">{{ 'backoffice.orders.customer' | transloco }}</span>
-        <strong class="order-overview__value">{{ customerName() }}</strong>
-        <span class="order-overview__hint">{{ customerEmail() }}</span>
-      </div>
-      <div class="order-overview__card">
-        <span class="order-overview__label">{{ 'backoffice.order.payment' | transloco }}</span>
-        <strong class="order-overview__value">
-          {{ loaded.payment ? ('backoffice.payment_method.' + loaded.payment.method | transloco) : ('backoffice.order.payment_unspecified' | transloco) }}
-        </strong>
-        <span class="order-overview__hint">
-          {{ (isSettled() ? 'backoffice.order.payment_received' : 'backoffice.order.payment_pending') | transloco }}
-        </span>
-      </div>
-      <div class="order-overview__card order-overview__card--total">
-        <span class="order-overview__label">{{ 'backoffice.orders.total' | transloco }}</span>
-        <strong class="order-overview__value">{{ loaded.total | localizedCurrency: lang() }}</strong>
-        <span class="order-overview__hint">{{ 'backoffice.order.units' | transloco: { count: unitCount() } }}</span>
-      </div>
-    </div>
-
-    @if (isCancelled()) {
-      <p class="order-progress order-progress--cancelled" role="status">
-        <mat-icon>block</mat-icon>
-        {{ 'backoffice.order.cancelled_note' | transloco }}
-      </p>
-    } @else {
-      <ol class="order-progress" [attr.aria-label]="'backoffice.order.progress' | transloco">
-        @for (step of steps; track step; let index = $index) {
-          <li
-            class="order-progress__step"
-            [class.order-progress__step--done]="index < stepIndex()"
-            [class.order-progress__step--current]="index === stepIndex()"
-            [attr.aria-current]="index === stepIndex() ? 'step' : null"
-          >
-            <span class="order-progress__dot">
-              @if (index < stepIndex()) {
-                <mat-icon>check</mat-icon>
-              } @else {
-                {{ index + 1 }}
-              }
-            </span>
-            <span class="order-progress__label">{{ 'backoffice.order_status.' + step | transloco }}</span>
-          </li>
-        }
-      </ol>
-    }
-  }
+  <cs-order-overview />
+  <cs-order-status />
 
   <div class="order-form">
     <div class="order-form__main">
-      <section class="panel">
-        <h2 class="panel__header">{{ 'backoffice.order.cart' | transloco }}</h2>
-        <div class="panel__body">
-          @if (isEditing()) {
-            <div class="order-form__picker">
-              <mat-form-field class="order-form__picker-field" subscriptSizing="dynamic">
-                <mat-label>{{ 'backoffice.order.search_product' | transloco }}</mat-label>
-                <input matInput type="text" autocomplete="off" [formControl]="variantSearch" [matAutocomplete]="variantAuto" />
-                <mat-autocomplete #variantAuto="matAutocomplete" [displayWith]="displayVariant">
-                  @for (option of variantOptions.value() ?? []; track option.variantId) {
-                    <mat-option [value]="option">
-                      {{ option.name }}
-                      <span class="order-form__sku">{{ option.sku }}</span>
-                    </mat-option>
-                  }
-                </mat-autocomplete>
-              </mat-form-field>
-              <button type="button" mat-flat-button class="order-form__picker-button" [disabled]="!selectedOption()" (click)="addItem()">
-                <mat-icon>add</mat-icon>
-                {{ 'backoffice.order.add_item' | transloco }}
-              </button>
-            </div>
-          }
+      <cs-order-items-editor />
 
-          <div class="data-table__wrapper">
-            <table class="data-table__table">
-              <thead>
-                <tr>
-                  <th class="data-table__head">{{ 'backoffice.order.product' | transloco }}</th>
-                  <th class="data-table__head">{{ 'backoffice.order.price' | transloco }}</th>
-                  <th class="data-table__head">{{ 'backoffice.order.discount_percent' | transloco }}</th>
-                  <th class="data-table__head">{{ 'backoffice.order.tax_percent' | transloco }}</th>
-                  <th class="data-table__head">{{ 'backoffice.order.quantity' | transloco }}</th>
-                  <th class="data-table__head">{{ 'backoffice.orders.total' | transloco }}</th>
-                  <th class="data-table__head"></th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (row of rows(); track row.index) {
-                  <tr class="data-table__row">
-                    <td class="data-table__cell order-form__product">
-                      @if (row.item.image) {
-                        <img class="data-table__image" [src]="row.item.image" alt="" />
-                      }
-                      <span class="order-form__product-text">
-                        <span class="order-form__product-name">{{ row.item.name }}</span>
-                        @if (row.item.sku) {
-                          <span class="order-form__sku">{{ 'backoffice.order.sku' | transloco }}: {{ row.item.sku }}</span>
-                        }
-                      </span>
-                    </td>
-                    <td [attr.data-label]="'backoffice.order.price' | transloco" class="data-table__cell">{{ row.item.price | localizedCurrency: lang() }}</td>
-                    <td [attr.data-label]="'backoffice.order.discount_percent' | transloco" class="data-table__cell data-table__cell--numeric">
-                      <mat-form-field class="compact-field" subscriptSizing="dynamic">
-                        <input matInput type="number" min="0" max="100" [value]="row.item.discount" [disabled]="!isEditing()" [attr.aria-label]="'backoffice.order.discount_percent' | transloco" (change)="updateItem(row.index, 'discount', $event)" />
-                      </mat-form-field>
-                    </td>
-                    <td [attr.data-label]="'backoffice.order.tax_percent' | transloco" class="data-table__cell data-table__cell--numeric">
-                      <mat-form-field class="compact-field" subscriptSizing="dynamic">
-                        <input matInput type="number" min="0" max="100" [value]="row.item.tax" [disabled]="!isEditing()" [attr.aria-label]="'backoffice.order.tax_percent' | transloco" (change)="updateItem(row.index, 'tax', $event)" />
-                      </mat-form-field>
-                    </td>
-                    <td [attr.data-label]="'backoffice.order.quantity' | transloco" class="data-table__cell data-table__cell--numeric">
-                      <mat-form-field class="compact-field" subscriptSizing="dynamic">
-                        <input matInput type="number" min="1" [value]="row.item.quantity" [disabled]="!isEditing()" [attr.aria-label]="'backoffice.order.quantity' | transloco" (change)="updateItem(row.index, 'quantity', $event)" />
-                      </mat-form-field>
-                    </td>
-                    <td [attr.data-label]="'backoffice.orders.total' | transloco" class="data-table__cell order-form__line-total">{{ row.total | localizedCurrency: lang() }}</td>
-                    <td class="data-table__cell data-table__cell--actions">
-                      <button type="button" mat-icon-button class="tone--danger" [disabled]="!isEditing()" [attr.aria-label]="'common.delete' | transloco" (click)="removeItem(row.index)">
-                        <mat-icon>delete_outline</mat-icon>
-                      </button>
-                    </td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-            @if (rows().length === 0) {
-              <p class="data-table__empty">{{ 'backoffice.order.empty_cart' | transloco }}</p>
-            }
-            @if (isEditing() && hasRetiredItems()) {
-              <p class="data-table__empty" role="alert">{{ 'backoffice.order.retired_items_hint' | transloco }}</p>
-            }
-          </div>
-        </div>
-      </section>
+      @if (editor.current(); as loaded) {
+        @if (loaded.userId) {
+          <cs-order-chat id="order-chat" class="order-form__chat" [orderId]="loaded.id" audience="admin" />
+        } @else {
+          <p class="order-form__chat-note" role="status">
+            <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>
+            {{ 'backoffice.order.chat_guest' | transloco }}
+          </p>
+        }
+      }
     </div>
 
     <aside class="order-form__side">
-      <section class="panel">
-        <h2 class="panel__header">{{ 'backoffice.order.summary' | transloco }}</h2>
-        <dl class="panel__body order-form__totals">
-          <dt class="order-form__term">{{ 'backoffice.order.items' | transloco }}</dt>
-          <dd class="order-form__value">{{ 'backoffice.order.units' | transloco: { count: unitCount() } }}</dd>
-          <dt class="order-form__term">{{ 'backoffice.order.subtotal' | transloco }}</dt>
-          <dd class="order-form__value">{{ totals().subtotal | localizedCurrency: lang() }}</dd>
-          <dt class="order-form__term">{{ 'backoffice.order.discount' | transloco }}</dt>
-          <dd class="order-form__value" [class.order-form__value--saving]="totals().discount > 0">
-            {{ totals().discount > 0 ? '-' : '' }}{{ totals().discount | localizedCurrency: lang() }}
-          </dd>
-          <dt class="order-form__term">{{ 'backoffice.order.tax' | transloco }}</dt>
-          <dd class="order-form__value">{{ totals().tax | localizedCurrency: lang() }}</dd>
-          @if (current()?.shipping) {
-            <dt class="order-form__term">{{ 'backoffice.order.shipping' | transloco }}</dt>
-            <dd class="order-form__value">
-              {{ shippingCost() > 0 ? (shippingCost() | localizedCurrency: lang()) : ('public.checkout.shipping_free' | transloco) }}
-            </dd>
-          }
-          <dt class="order-form__term order-form__term--total">{{ 'backoffice.orders.total' | transloco }}</dt>
-          <dd class="order-form__value order-form__value--total">{{ grandTotal() | localizedCurrency: lang() }}</dd>
-        </dl>
-      </section>
-
-      <section class="panel">
-        <h2 class="panel__header">{{ 'backoffice.orders.status' | transloco }}</h2>
-        <div class="panel__body">
-          <mat-form-field class="full-width" subscriptSizing="dynamic">
-            <mat-label>{{ 'backoffice.orders.status' | transloco }}</mat-label>
-            <mat-select [value]="status()" [disabled]="!isEditing()" (selectionChange)="status.set($event.value)">
-              @for (option of statuses; track option) {
-                <mat-option [value]="option">{{ 'backoffice.order_status.' + option | transloco }}</mat-option>
-              }
-            </mat-select>
-          </mat-form-field>
-          @if (stockNoteKey(); as note) {
-            <p class="order-form__meta">{{ note | transloco }}</p>
-          }
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2 class="panel__header">{{ 'backoffice.orders.customer' | transloco }}</h2>
-        <div class="panel__body">
-          <mat-form-field class="full-width" subscriptSizing="dynamic">
-            <mat-label>{{ 'backoffice.order.select_customer' | transloco }}</mat-label>
-            <mat-select [value]="customerId()" [disabled]="!isEditing()" (selectionChange)="customerId.set($event.value)">
-              @for (customer of customerOptions(); track customer.id) {
-                <mat-option [value]="customer.id">{{ customer.label }}</mat-option>
-              }
-            </mat-select>
-          </mat-form-field>
-          @if (selectedCustomer(); as customer) {
-            <dl class="order-form__customer">
-              <dt class="order-form__term">{{ 'backoffice.customers.email' | transloco }}</dt>
-              <dd class="order-form__value">{{ customer.email }}</dd>
-              <dt class="order-form__term">{{ 'backoffice.customers.phone' | transloco }}</dt>
-              <dd class="order-form__value">{{ customer.phone }}</dd>
-              <dt class="order-form__term">{{ 'backoffice.customers.address' | transloco }}</dt>
-              <dd class="order-form__value">{{ customer.address }}</dd>
-              <dt class="order-form__term">{{ 'backoffice.order.loyalty_points' | transloco }}</dt>
-              <dd class="order-form__value">{{ customer.loyaltyPoints }}</dd>
-            </dl>
-            <a class="order-form__link" [routerLink]="['/backoffice/customer', customer.id]">
-              {{ 'backoffice.order.view_customer' | transloco }}
-              <mat-icon>arrow_forward</mat-icon>
-            </a>
-          }
-        </div>
-      </section>
-
-      @if (current()?.shipping; as shipping) {
-        <section class="panel">
-          <h2 class="panel__header">{{ 'backoffice.order.ship_to' | transloco }}</h2>
-          <address class="panel__body order-form__address">
-            <strong>{{ shipping.details.firstName }} {{ shipping.details.lastName }}</strong>
-            <span>{{ shipping.details.address }}</span>
-            <span>{{ shipping.details.city }}{{ shipping.details.state ? ', ' + shipping.details.state : '' }} {{ shipping.details.zip }}</span>
-            <span>{{ shipping.details.country }}</span>
-            <span class="order-form__address-contact">
-              <mat-icon>mail_outline</mat-icon>{{ shipping.details.email }}
-            </span>
-            @if (shipping.details.phone) {
-              <span class="order-form__address-contact">
-                <mat-icon>phone</mat-icon>{{ shipping.details.phone }}
-              </span>
-            }
-          </address>
-        </section>
-      }
-
-      @if (current()?.payment; as payment) {
-        <section class="panel">
-          <h2 class="panel__header">{{ 'backoffice.order.payment' | transloco }}</h2>
-          <dl class="panel__body order-form__customer">
-            <dt class="order-form__term">{{ 'backoffice.order.payment_method' | transloco }}</dt>
-            <dd class="order-form__value">{{ 'backoffice.payment_method.' + payment.method | transloco }}</dd>
-            @if (payment.transactionId) {
-              <dt class="order-form__term">{{ 'public.confirmation.transaction' | transloco }}</dt>
-              <dd class="order-form__value order-form__value--mono">{{ payment.transactionId }}</dd>
-            }
-            @if (payment.payerEmail) {
-              <dt class="order-form__term">{{ 'backoffice.order.payer' | transloco }}</dt>
-              <dd class="order-form__value">{{ payment.payerEmail }}</dd>
-            }
-            @if (payment.pagoMovil; as pagoMovil) {
-              <dt class="order-form__term">{{ 'backoffice.order.pago_movil_amount' | transloco }}</dt>
-              <dd class="order-form__value">{{ pagoMovil.amountVes | localizedBolivares: lang() }}</dd>
-              <dt class="order-form__term">{{ 'backoffice.order.pago_movil_rate' | transloco }}</dt>
-              <dd class="order-form__value">{{ pagoMovil.rate }}</dd>
-              <dt class="order-form__term">{{ 'backoffice.order.pago_movil_bank' | transloco }}</dt>
-              <dd class="order-form__value">{{ pagoMovil.bankCode }}</dd>
-              <dt class="order-form__term">{{ 'backoffice.order.pago_movil_phone' | transloco }}</dt>
-              <dd class="order-form__value">{{ pagoMovil.phone }}</dd>
-            }
-            @if (payment.contactChannel) {
-              <dt class="order-form__term">{{ 'public.checkout.contact_channel' | transloco }}</dt>
-              <dd class="order-form__value">{{ 'public.checkout.channel.' + payment.contactChannel | transloco }}</dd>
-            }
-          </dl>
-        </section>
-      }
-
-      @if (current(); as loaded) {
-        <section class="panel">
-          <h2 class="panel__header">{{ 'backoffice.order.history' | transloco }}</h2>
-          <dl class="panel__body order-form__customer">
-            <dt class="order-form__term">{{ 'common.created_at' | transloco }}</dt>
-            <dd class="order-form__value">{{ loaded.createdAt | localizedDate: lang() }}</dd>
-            <dt class="order-form__term">{{ 'common.created_by' | transloco }}</dt>
-            <dd class="order-form__value">{{ createdByLabel() }}</dd>
-            <dt class="order-form__term">{{ 'common.updated_at' | transloco }}</dt>
-            <dd class="order-form__value">{{ loaded.updatedAt | localizedDate: lang() }}</dd>
-            <dt class="order-form__term">{{ 'common.updated_by' | transloco }}</dt>
-            <dd class="order-form__value">{{ updatedByLabel() }}</dd>
-          </dl>
-        </section>
-      }
+      <cs-order-summary-panel />
+      <cs-order-customer-panel />
+      <cs-order-details-panels />
     </aside>
   </div>
 </section>

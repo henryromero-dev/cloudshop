@@ -1,0 +1,46 @@
+<div class="data-table__wrapper">
+  <table class="data-table__table">
+    <thead>
+      <tr>
+        <th class="data-table__head">{{ 'backoffice.messages.order' | transloco }}</th>
+        <th class="data-table__head">{{ 'backoffice.messages.customer' | transloco }}</th>
+        <th class="data-table__head">{{ 'backoffice.messages.last_message' | transloco }}</th>
+        <th class="data-table__head">{{ 'backoffice.messages.status' | transloco }}</th>
+        <th class="data-table__head"><span class="messages__sr">{{ 'chat.unread' | transloco }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (thread of threads(); track thread.orderId) {
+        <tr class="data-table__row" [class.messages__row--unread]="thread.unread > 0" (click)="open(thread)">
+          <td [attr.data-label]="'backoffice.messages.order' | transloco" class="data-table__cell">
+            <a class="messages__order" [routerLink]="['/backoffice/order', thread.orderId]" fragment="chat" (click)="$event.stopPropagation()">{{ thread.orderNumber }}</a>
+          </td>
+          <td [attr.data-label]="'backoffice.messages.customer' | transloco" class="data-table__cell">{{ thread.customerName }}</td>
+          <td [attr.data-label]="'backoffice.messages.last_message' | transloco" class="data-table__cell">
+            <span class="messages__preview">
+              @if (thread.lastMessage.sender === written.Admin) {
+                <span class="messages__you">{{ 'chat.you' | transloco }}:</span>
+              }
+              @if (thread.lastMessage.hasAttachment) {
+                <mat-icon class="messages__photo" aria-hidden="true">photo_camera</mat-icon>
+              }
+              {{ thread.lastMessage.body || (thread.lastMessage.hasAttachment ? ('chat.photo' | transloco) : '') }}
+            </span>
+            <span class="messages__date">{{ thread.lastMessage.createdAt | localizedDate: lang() }}</span>
+          </td>
+          <td [attr.data-label]="'backoffice.messages.status' | transloco" class="data-table__cell">
+            <span [class]="badges[thread.orderStatus]">{{ 'backoffice.order_status.' + thread.orderStatus | transloco }}</span>
+          </td>
+          <td class="data-table__cell data-table__cell--actions">
+            @if (thread.unread > 0) {
+              <span class="messages__unread" [attr.aria-label]="('chat.unread' | transloco) + ': ' + thread.unread">{{ thread.unread }}</span>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  @if (threads().length === 0 && !loading()) {
+    <p class="data-table__empty">{{ 'backoffice.messages.empty' | transloco }}</p>
+  }
+</div>

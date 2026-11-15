@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -15,6 +16,9 @@ import { ProductRepository } from '../../../../core/ports/product.repository';
 import { ReferenceDataRepository } from '../../../../core/ports/reference-data.repository';
 import { ImageUploadComponent } from '../../../shared/components/image-upload/image-upload.component';
 import { LoadingOverlayComponent } from '../../../shared/components/loading-overlay/loading-overlay.component';
+import { UnsavedChangesDirective } from '../../../shared/directives/unsaved-changes.directive';
+import { trackForm } from '../../../shared/utils/form-state';
+import { PRODUCT_ISSUE_KEYS, ProductIssue, productIssues } from '../../../../core/model/product-rules';
 import { ConfirmDialogService } from '../../../shared/services/confirm-dialog.service';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { ProductSummaryCardComponent } from '../product-summary-card/product-summary-card.component';
@@ -29,11 +33,20 @@ interface VariantEditor {
   variant: Variant | null;
 }
 
+const sameList = (a: readonly string[], b: readonly string[]): boolean => {
+  const sorted = [...b].sort();
+  return a.length === b.length && [...a].sort().every((value, index) => value === sorted[index]);
+};
+
+/** Variants are compared by what they hold, since an edited one is a new object. */
+const sameVariants = (a: readonly Variant[], b: readonly Variant[]): boolean =>
+  a.length === b.length && a.every((variant, index) => variant === b[index] || JSON.stringify(variant) === JSON.stringify(b[index]));
+
 @Component({
   selector: 'cs-product-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatSlideToggleModule, 
+  imports: [MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule, MatSlideToggleModule, UnsavedChangesDirective,
     ReactiveFormsModule,
     RouterLink,
     TranslocoPipe,
@@ -88,7 +101,29 @@ export class ProductFormComponent {
   public readonly isEditing = computed(() => !!this.id());
   public readonly isBusy = computed(() => this.product.isLoading() || this.isSaving());
   public readonly editorVariant = computed(() => this.variantEditor()?.variant ?? null);
-  public readonly validationKey = signal<string | null>(null);
+
+  private readonly formState = trackForm(this.form);
+  private readonly published = toSignal(this.form.controls.published.valueChanges, { initialValue: false });
+  /** Set once the product is saved or deleted and the screen is about to move on, so that is not taken for losing edits. */
+  private readonly settled = signal(false);
+
+  /** What stops the product from being saved, shown where it can be fixed instead of when Save is pressed. */
+  public readonly issues = computed(() => productIssues({ published: this.published(), variants: this.variants() }));
+  public readonly issueKey = (issue: ProductIssue): string => PRODUCT_ISSUE_KEYS[issue];
+  private readonly loadedVariants = computed(() => [...(this.current()?.variants ?? [])].sort((a, b) => a.zIndex - b.zIndex));
+  /** What is edited outside the form's own fields: the picture, the categories and the variants. */
+  private readonly extrasChanged = computed(() => {
+    const loaded = this.current();
+    return (
+      this.mainImage() !== (loaded?.mainImage ?? '') ||
+      !sameList(this.categoryIds(), loaded?.categoryIds ?? []) ||
+      !sameVariants(this.variants(), this.loadedVariants())
+    );
+  });
+  public readonly hasUnsaved = computed(() => !this.settled() && (this.formState.dirty() || this.extrasChanged()));
+  public readonly canSave = computed(
+    () => !this.isSaving() && this.formState.valid() && this.issues().length === 0 && (!this.isEditing() || this.hasUnsaved()),
+  );
 
   constructor() {
     // An id that does not exist (deleted by someone else, or a stale link): say so and go back to the list.
@@ -149,21 +184,11 @@ export class ProductFormComponent {
   }
 
   public save(): void {
-    this.validationKey.set(null);
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
+    if (!this.canSave()) {
       return;
     }
     const value = this.form.getRawValue();
     const variants = this.variants();
-    if (variants.length === 0) {
-      this.validationKey.set('backoffice.product.variant_required');
-      return;
-    }
-    if (value.published && !variants[0].active) {
-      this.validationKey.set('backoffice.product.main_variant_active');
-      return;
-    }
     const input: ProductInput = {
       id: this.id(),
       ...value,
@@ -182,6 +207,7 @@ export class ProductFormComponent {
           if (this.id()) {
             this.product.reload();
           } else {
+            this.settled.set(true);
             void this.router.navigate(['/backoffice/product', saved.id]);
           }
         },
@@ -217,6 +243,7 @@ export class ProductFormComponent {
         next: () => {
           this.isSaving.set(false);
           this.notifications.success('backoffice.products.deleted');
+          this.settled.set(true);
           this.goBack();
         },
         error: () => this.isSaving.set(false),

@@ -1,0 +1,37 @@
+@use 'styles/index' as *;
+
+/** A label and its value, side by side: the way every panel of the order screen lists its data. */
+@mixin definition-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: $spacing-xs $spacing-md;
+  margin: 0;
+
+  &__term {
+    color: $color-text-light;
+
+    &--total {
+      font-weight: $font-weight-semibold;
+    }
+  }
+
+  &__value {
+    margin: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+
+    &--total {
+      font-weight: $font-weight-bold;
+      color: $color-primary-dark;
+    }
+
+    &--saving {
+      color: $color-success;
+    }
+
+    &--mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: $font-size-sm;
+    }
+  }
+}

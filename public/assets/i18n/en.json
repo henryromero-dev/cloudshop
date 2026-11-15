@@ -50,6 +50,10 @@
       "clear": "Clear filters",
       "no_results": "No images match these filters.",
       "count": "{{count}} images"
+    },
+    "unsaved": {
+      "title": "Unsaved changes",
+      "message": "If you leave now, you will lose the changes you made to this order."
     }
   },
   "errors": {
@@ -89,7 +93,10 @@
       "payment_failed": "This payment could not be completed. Please contact us.",
       "captcha_failed": "We couldn't verify that you're human. Please try again.",
       "captcha_unavailable": "The bot check is unavailable right now. Please try again in a moment.",
-      "store_closed": "The store is under construction and is not taking orders right now. Please try again later."
+      "store_closed": "The store is under construction and is not taking orders right now. Please try again later.",
+      "chat_closed": "This order is closed, so the chat is read-only.",
+      "chat_unavailable": "Only orders placed with an account have a chat.",
+      "message_empty": "Write a message or attach a picture."
     },
     "file_too_large": "The picture is too large. Choose a smaller one.",
     "not_found": "That record no longer exists."
@@ -281,7 +288,10 @@
       "pago_movil_step_confirm": "Confirm your payment",
       "pago_movil_confirm_hint": "Enter the details your bank shows after the transfer. All fields are required.",
       "pago_movil_copy": "Copy",
-      "pago_movil_copied": "Copied"
+      "pago_movil_copied": "Copied",
+      "missing_details": "Fill in your shipping details",
+      "missing_payment": "Fill in the payment details",
+      "missing_terms": "Accept the terms"
     },
     "confirmation": {
       "title": "Thank you!",
@@ -330,7 +340,11 @@
       "discount": "Discount",
       "tax": "Tax",
       "shipping": "Shipping",
-      "free_shipping": "Free"
+      "free_shipping": "Free",
+      "download_pdf": "Download order as PDF",
+      "in_progress": "In progress",
+      "past": "Past",
+      "chat_link": "Message the store"
     },
     "terms": {
       "title": "Terms and conditions",
@@ -494,7 +508,8 @@
       "products": "Products",
       "categories": "Categories",
       "customers": "Customers",
-      "low_stock": "Low stock variants"
+      "low_stock": "Low stock variants",
+      "view_all_messages": "View all messages"
     },
     "categories": {
       "list_title": "Categories",
@@ -617,7 +632,30 @@
       "pago_movil_amount": "Amount in bolívares",
       "pago_movil_rate": "Rate used (Bs. per USD)",
       "pago_movil_bank": "Paid from bank",
-      "pago_movil_phone": "Paid from phone"
+      "pago_movil_phone": "Paid from phone",
+      "chat_guest": "This order was placed without an account, so it has no chat.",
+      "action": {
+        "paid": "Mark as paid",
+        "shipped": "Mark as shipped",
+        "delivered": "Mark as delivered",
+        "cancelled": "Cancel order"
+      },
+      "status_changed": "Order status updated.",
+      "status_editing_hint": "Save or discard your changes to the order to change its status.",
+      "final_note": "This order is closed: its status can no longer change.",
+      "initial_status": "Starting status",
+      "items_locked": "The articles of an order can only be edited while it is pending.",
+      "items_invalid": "Check the marked values: a whole quantity from 1 to {{max}}, and discount and tax between 0 and 100.",
+      "confirm": {
+        "delivered": {
+          "title": "Mark as delivered?",
+          "message": "A delivered order is final: it can no longer change status or be cancelled."
+        },
+        "cancelled": {
+          "title": "Cancel this order?",
+          "message": "The units taken from stock go back to it, and a cancelled order can no longer change status."
+        }
+      }
     },
     "order_status": {
       "pending": "Pending",
@@ -722,7 +760,8 @@
       "pago_movil_phone_error": "Use a mobile number like 04141234567.",
       "pago_movil_document_error": "Use an ID or RIF like V12345678.",
       "pago_movil_active": "Pago Móvil is offered at checkout.",
-      "pago_movil_inactive": "Not offered yet: fill in the three fields."
+      "pago_movil_inactive": "Not offered yet: fill in the three fields.",
+      "pago_movil_account": "Account that receives the payment"
     },
     "magazine": {
       "title": "Magazine",
@@ -880,6 +919,15 @@
           "zoom": "Zoom in"
         }
       }
+    },
+    "messages": {
+      "title": "Messages",
+      "subtitle": "Conversations with customers about their orders. The most recent first.",
+      "empty": "No conversations yet. They start when a customer writes about an order.",
+      "order": "Order",
+      "customer": "Customer",
+      "last_message": "Last message",
+      "status": "Status"
     }
   },
   "details": {
@@ -893,5 +941,57 @@
     "city": "City",
     "state": "State",
     "zip": "Postal code"
+  },
+  "chat": {
+    "title": {
+      "customer": "Chat with the store",
+      "admin": "Chat with the customer"
+    },
+    "subtitle": {
+      "customer": "Ask anything about this order. We reply as soon as we can.",
+      "admin": "Messages and pictures from the customer about this order."
+    },
+    "loading": "Loading messages...",
+    "empty": {
+      "customer": "No messages yet. Write to us if you have any question about this order.",
+      "admin": "The customer has not written yet. You can start the conversation."
+    },
+    "placeholder": "Write a message",
+    "send": "Send",
+    "attach": "Attach a picture",
+    "remove_image": "Remove picture",
+    "image_alt": "Attached picture",
+    "open_image": "Open picture",
+    "seen": "Seen",
+    "sent": "Sent",
+    "closed": "This order is closed, so the conversation is read-only.",
+    "image_invalid": "That file is not a picture.",
+    "image_too_large": "The picture is too big (5 MB maximum).",
+    "quick_title": "Quick replies",
+    "unread": "Unread messages",
+    "you": "You",
+    "photo": "Photo",
+    "system": {
+      "pending": "Order received",
+      "paid": "Payment confirmed",
+      "shipped": "Order shipped",
+      "delivered": "Order delivered",
+      "cancelled": "Order cancelled"
+    },
+    "quick": {
+      "customer": {
+        "when_ships": "When will my order ship?",
+        "change_address": "I want to change the delivery address.",
+        "payment_sent": "I already sent the payment, can you confirm it?",
+        "change_items": "I want to change my order."
+      },
+      "admin": {
+        "payment_received": "We received your payment, thank you. We are preparing your order.",
+        "ask_receipt": "Could you send us a screenshot of the payment?",
+        "shipped": "Your order has been shipped.",
+        "ask_address": "Could you confirm your delivery address?",
+        "thanks": "Thank you for your purchase!"
+      }
+    }
   }
 }

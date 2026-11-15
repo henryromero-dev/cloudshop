@@ -17,7 +17,7 @@
     flex-direction: column;
     overflow: hidden;
     border: 1px solid $color-border;
-    border-radius: $radius-lg;
+    border-radius: var(--panel-radius, #{$radius-lg});
     background: $color-bg-card;
     transition: border-color 0.15s ease;
 

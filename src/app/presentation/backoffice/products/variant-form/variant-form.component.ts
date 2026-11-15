@@ -4,17 +4,20 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Color, Gender, Size, Variant } from '../../../../core/model/catalog.model';
 import { ImageUploadComponent } from '../../../shared/components/image-upload/image-upload.component';
+import { UnsavedChangesDirective } from '../../../shared/directives/unsaved-changes.directive';
+import { trackForm } from '../../../shared/utils/form-state';
 
 @Component({
   selector: 'cs-variant-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatSlideToggleModule, ReactiveFormsModule, TranslocoPipe, ImageUploadComponent],
+  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatSlideToggleModule, ReactiveFormsModule, TranslocoPipe, ImageUploadComponent, UnsavedChangesDirective],
   templateUrl: './variant-form.component.html',
   styleUrl: './variant-form.component.scss',
 })
@@ -43,13 +46,19 @@ export class VariantFormComponent {
   });
 
   public readonly image = signal('');
-  public readonly imageMissing = signal(false);
   public readonly isEditing = computed(() => this.variant() !== null);
+
+  private readonly formState = trackForm(this.form);
+  private readonly active = toSignal(this.form.controls.active.valueChanges, { initialValue: true });
+  /** An active variant needs a picture: said as soon as it is active without one, not when Save is pressed. */
+  public readonly imageMissing = computed(() => this.active() && !this.image());
+  private readonly imageChanged = computed(() => this.image() !== (this.variant()?.image ?? ''));
+  public readonly dirty = computed(() => this.formState.dirty() || this.imageChanged());
+  public readonly canSave = computed(() => this.formState.valid() && !this.imageMissing() && (!this.isEditing() || this.dirty()));
 
   constructor() {
     effect(() => {
       const current = this.variant();
-      this.imageMissing.set(false);
       if (current) {
         this.form.reset({
           name: current.name,
@@ -73,19 +82,13 @@ export class VariantFormComponent {
 
   public setImage(value: string): void {
     this.image.set(value);
-    this.imageMissing.set(false);
   }
 
   public save(): void {
+    if (!this.canSave()) {
+      return;
+    }
     const value = this.form.getRawValue();
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
-    }
-    if (value.active && !this.image()) {
-      this.imageMissing.set(true);
-      return;
-    }
     const existing = this.variant();
     this.saved.emit({
       id: existing?.id ?? '',

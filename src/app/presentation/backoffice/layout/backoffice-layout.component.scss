@@ -1,5 +1,12 @@
 @use 'styles/index' as *;
 
+/* Flat, with small corners: everything in the back office that is a panel, table, card or filter bar reads these two. */
+:host {
+  display: block;
+  --panel-radius: #{$radius-sm};
+  --panel-shadow: none;
+}
+
 .backoffice-layout {
   display: flex;
   min-height: 100vh;

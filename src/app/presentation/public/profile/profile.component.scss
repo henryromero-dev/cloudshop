@@ -1,5 +1,12 @@
 @use 'styles/index' as *;
 
+/* Flat, with small corners, like the back office. */
+:host {
+  display: block;
+  --panel-radius: #{$radius-sm};
+  --panel-shadow: none;
+}
+
 .profile {
   max-width: 820px;
   min-height: 70vh;
@@ -29,7 +36,6 @@
 
   &__subtitle {
     margin: $spacing-xs 0 0;
-    color: $color-text-muted;
   }
 
   &__account {

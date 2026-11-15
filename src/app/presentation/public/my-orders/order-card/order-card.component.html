@@ -1,0 +1,35 @@
+<article class="order-card">
+  <div class="order-card__head">
+    <a class="order-card__link" [routerLink]="['/orders', order().id]">
+      <strong class="order-card__number">{{ order().number }}</strong>
+    </a>
+    <span [class]="badge()">{{ 'backoffice.order_status.' + order().status | transloco }}</span>
+  </div>
+  <span class="order-card__date">{{ order().createdAt | localizedDate: lang() }}</span>
+
+  <cs-order-progress [status]="order().status" />
+
+  <div class="order-card__items">
+    @for (item of thumbnails(); track $index) {
+      <img class="order-card__image" [src]="item.image" [alt]="item.name" />
+    }
+    @if (hiddenItems() > 0) {
+      <span class="order-card__more">+{{ hiddenItems() }}</span>
+    }
+  </div>
+
+  <div class="order-card__foot">
+    <span class="order-card__units">{{ 'public.orders.units' | transloco: { count: units() } }}</span>
+    @if (isOpen()) {
+      <a class="order-card__chat" [routerLink]="['/orders', order().id]" fragment="chat">
+        <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>
+        {{ 'public.orders.chat_link' | transloco }}
+        @if (unread() > 0) {
+          <span class="order-card__unread" [attr.aria-label]="('chat.unread' | transloco) + ': ' + unread()">{{ unread() }}</span>
+        }
+      </a>
+    }
+    <strong class="order-card__total">{{ order().total | localizedCurrency: lang() }}</strong>
+    <mat-icon class="order-card__chevron" aria-hidden="true">chevron_right</mat-icon>
+  </div>
+</article>

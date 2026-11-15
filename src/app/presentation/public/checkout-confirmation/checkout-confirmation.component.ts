@@ -6,8 +6,10 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { of } from 'rxjs';
 import { PaymentMethod } from '../../../core/model/sales.model';
+import { AuthStore } from '../../../application/state/auth.store';
 import { CheckoutRepository } from '../../../core/ports/checkout.repository';
 import { saveBlob } from '../../shared/utils/save-blob';
+import { OrderChatComponent } from '../../shared/components/order-chat/order-chat.component';
 import { LocalizedBolivaresPipe } from '../../shared/pipes/localized-bolivares.pipe';
 import { LocalizedCurrencyPipe } from '../../shared/pipes/localized-currency.pipe';
 import { LanguageService } from '../../shared/services/language.service';
@@ -30,12 +32,13 @@ const CONFETTI = Array.from({ length: CONFETTI_COUNT }, (_, index) => ({
   selector: 'cs-checkout-confirmation',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [RouterLink, MatButtonModule, MatIconModule, TranslocoPipe, LocalizedCurrencyPipe, LocalizedBolivaresPipe],
+  imports: [RouterLink, MatButtonModule, MatIconModule, TranslocoPipe, LocalizedCurrencyPipe, LocalizedBolivaresPipe, OrderChatComponent],
   templateUrl: './checkout-confirmation.component.html',
   styleUrl: './checkout-confirmation.component.scss',
 })
 export class CheckoutConfirmationComponent {
   private readonly checkout = inject(CheckoutRepository);
+  private readonly auth = inject(AuthStore);
 
   constructor() {
     // The customer pays from the bottom of the checkout page; the celebration must start in view.
@@ -59,6 +62,12 @@ export class CheckoutConfirmationComponent {
       this.checkout.downloadOrderPdf(order.id).subscribe((pdf) => saveBlob(pdf, `${order.number}.pdf`));
     }
   }
+
+  /** Only the account that placed the order has a chat; a guest order has none. */
+  public readonly canChat = computed(() => {
+    const userId = this.current()?.userId;
+    return !!userId && userId === this.auth.user()?.id;
+  });
 
   public readonly isContactOrder = computed(
     () => this.current()?.payment?.method === PaymentMethod.Contact,

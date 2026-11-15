@@ -1,5 +1,12 @@
 @use 'styles/index' as *;
 
+/* Flat, with small corners, like the back office. */
+:host {
+  display: block;
+  --panel-radius: #{$radius-sm};
+  --panel-shadow: none;
+}
+
 .checkout {
   max-width: $content-max-width;
   min-height: 70vh;
@@ -77,7 +84,7 @@
     font-size: $font-size-sm;
     color: $color-text-muted;
     background: $color-primary-soft;
-    border-radius: $radius-md;
+    border-radius: var(--panel-radius, #{$radius-md});
   }
 
   &__notice-link {
@@ -94,7 +101,7 @@
   &__method {
     padding: $spacing-xs $spacing-sm;
     border: 1px solid $color-border;
-    border-radius: $radius-md;
+    border-radius: var(--panel-radius, #{$radius-md});
   }
 
   &__method-title {
@@ -104,8 +111,6 @@
 
   &__method-hint {
     display: block;
-    font-size: $font-size-sm;
-    color: $color-text-light;
   }
 
   &__paypal {
@@ -125,7 +130,7 @@
       padding: $spacing-sm $spacing-md;
       color: $color-error;
       background: rgba($color-error, 0.08);
-      border-radius: $radius-md;
+      border-radius: var(--panel-radius, #{$radius-md});
     }
   }
 
@@ -144,7 +149,6 @@
   &__contact-text {
     margin: 0 0 $spacing-sm;
     line-height: 1.6;
-    color: $color-text-muted;
   }
 
   &__place {
@@ -224,8 +228,11 @@
 
   &__hint {
     margin: $spacing-sm 0 0;
-    font-size: $font-size-xs;
-    color: $color-text-light;
+  }
+
+  &__blockers {
+    margin: 0 0 $spacing-md;
+    padding-left: $spacing-lg;
   }
 }
 
@@ -264,7 +271,7 @@
     padding: $spacing-md;
     background: $color-bg;
     border: 1px solid $color-border;
-    border-radius: $radius-lg;
+    border-radius: var(--panel-radius, #{$radius-lg});
   }
 
   &__title {
@@ -292,7 +299,6 @@
   &__text {
     margin: 0;
     line-height: 1.55;
-    color: $color-text-muted;
   }
 
   &__amount {
@@ -300,7 +306,7 @@
     justify-content: space-between;
     padding: $spacing-md;
     background: $color-primary-soft;
-    border-radius: $radius-md;
+    border-radius: var(--panel-radius, #{$radius-md});
   }
 
   &__amount-value {
@@ -333,7 +339,7 @@
     margin: 0;
     background: $color-white;
     border: 1px solid $color-border;
-    border-radius: $radius-md;
+    border-radius: var(--panel-radius, #{$radius-md});
   }
 
   &__row {
@@ -363,7 +369,7 @@
     width: 36px;
     height: 36px;
     color: $color-text-muted;
-    border-radius: $radius-md;
+    border-radius: var(--panel-radius, #{$radius-md});
     transition:
       color 0.15s ease,
       background-color 0.15s ease;

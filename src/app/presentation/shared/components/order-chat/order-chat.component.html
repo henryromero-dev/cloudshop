@@ -1,0 +1,112 @@
+<section class="chat" [attr.aria-label]="'chat.title.' + audience() | transloco">
+  <header class="chat__header">
+    <span class="chat__header-icon" aria-hidden="true"><mat-icon>forum</mat-icon></span>
+    <div class="chat__header-text">
+      <h2 class="chat__title">{{ 'chat.title.' + audience() | transloco }}</h2>
+      <p class="chat__subtitle">{{ 'chat.subtitle.' + audience() | transloco }}</p>
+    </div>
+  </header>
+
+  <div #thread class="chat__thread" role="log" aria-live="polite" (scroll)="onScroll()">
+    @if (!loaded()) {
+      <p class="chat__status">{{ 'chat.loading' | transloco }}</p>
+    } @else if (!rows().length) {
+      <p class="chat__status">{{ 'chat.empty.' + audience() | transloco }}</p>
+    }
+
+    @for (row of rows(); track row.message.id) {
+      @if (row.newDay) {
+        <p class="chat__day">{{ day(row.message.createdAt) }}</p>
+      }
+
+      @if (row.system) {
+        <p class="chat__system">{{ 'chat.system.' + row.message.body | transloco }} · {{ time(row.message.createdAt) }}</p>
+      } @else {
+        <div class="chat__row" [class.chat__row--own]="row.own">
+          <div class="chat__bubble" [class.chat__bubble--own]="row.own">
+            @if (row.message.hasAttachment) {
+              @if (pictures()[row.message.id]; as url) {
+                <button type="button" class="chat__picture" [attr.aria-label]="'chat.open_image' | transloco" (click)="openImage(url)">
+                  <img [src]="url" [alt]="'chat.image_alt' | transloco" />
+                </button>
+              } @else {
+                <span class="chat__picture chat__picture--loading" aria-hidden="true"><mat-icon>image</mat-icon></span>
+              }
+            }
+            @if (row.message.body) {
+              <p class="chat__text">{{ row.message.body }}</p>
+            }
+            <span class="chat__meta">
+              {{ time(row.message.createdAt) }}
+              @if (row.own) {
+                <mat-icon
+                  class="chat__tick"
+                  [class.chat__tick--seen]="!!row.message.readAt"
+                  [attr.aria-label]="(row.message.readAt ? 'chat.seen' : 'chat.sent') | transloco"
+                  [attr.title]="(row.message.readAt ? 'chat.seen' : 'chat.sent') | transloco"
+                  >{{ row.message.readAt ? 'done_all' : 'done' }}</mat-icon
+                >
+              }
+            </span>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  @if (open()) {
+    @if (showQuickReplies()) {
+      <div class="chat__quick" role="group" [attr.aria-label]="'chat.quick_title' | transloco">
+        @for (reply of quickReplies(); track reply) {
+          <button type="button" class="chat__chip" (click)="useQuickReply(reply)">
+            {{ 'chat.quick.' + audience() + '.' + reply | transloco }}
+          </button>
+        }
+      </div>
+    }
+
+    @if (imagePreview(); as preview) {
+      <div class="chat__preview">
+        <img class="chat__preview-image" [src]="preview" [alt]="'chat.image_alt' | transloco" />
+        <button type="button" class="chat__preview-remove" [attr.aria-label]="'chat.remove_image' | transloco" (click)="clearImage()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    }
+
+    <div class="chat__composer">
+      <button type="button" class="chat__icon-button" [attr.aria-label]="'chat.attach' | transloco" (click)="fileInput.click()">
+        <mat-icon>attach_file</mat-icon>
+      </button>
+      <input #fileInput type="file" accept="image/*" hidden (change)="pick($event)" />
+      <textarea
+        #composer
+        class="chat__input"
+        rows="1"
+        [formControl]="draft"
+        [attr.maxlength]="maxLength"
+        [attr.aria-label]="'chat.placeholder' | transloco"
+        [placeholder]="'chat.placeholder' | transloco"
+        (keydown.enter)="onEnter($event)"
+        (paste)="onPaste($event)"
+      ></textarea>
+      <button type="button" class="chat__send" [disabled]="!canSend()" [attr.aria-label]="'chat.send' | transloco" (click)="send()">
+        <mat-icon>send</mat-icon>
+      </button>
+    </div>
+  } @else if (loaded()) {
+    <p class="chat__closed" role="status">
+      <mat-icon aria-hidden="true">lock</mat-icon>
+      {{ 'chat.closed' | transloco }}
+    </p>
+  }
+
+  @if (lightbox(); as url) {
+    <div class="chat__lightbox" role="dialog" aria-modal="true" [attr.aria-label]="'chat.image_alt' | transloco" (click)="closeImage()">
+      <button #closeButton type="button" class="chat__lightbox-close" [attr.aria-label]="'common.close' | transloco" (click)="closeImage()">
+        <mat-icon>close</mat-icon>
+      </button>
+      <img class="chat__lightbox-image" [src]="url" [alt]="'chat.image_alt' | transloco" (click)="$event.stopPropagation()" />
+    </div>
+  }
+</section>

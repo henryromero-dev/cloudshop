@@ -13,6 +13,8 @@ import { Category, CategoryInput } from '../../../../core/model/catalog.model';
 import { CategoryRepository } from '../../../../core/ports/category.repository';
 import { ImageUploadComponent } from '../../../shared/components/image-upload/image-upload.component';
 import { LoadingOverlayComponent } from '../../../shared/components/loading-overlay/loading-overlay.component';
+import { UnsavedChangesDirective } from '../../../shared/directives/unsaved-changes.directive';
+import { trackForm } from '../../../shared/utils/form-state';
 import { LocalizedDatePipe } from '../../../shared/pipes/localized-date.pipe';
 import { ConfirmDialogService } from '../../../shared/services/confirm-dialog.service';
 import { LanguageService } from '../../../shared/services/language.service';
@@ -31,6 +33,7 @@ import { safeResource } from '../../../../application/safe-resource';
     LocalizedDatePipe,
     ImageUploadComponent,
     LoadingOverlayComponent,
+    UnsavedChangesDirective,
   ],
   templateUrl: './category-form.component.html',
   styleUrl: './category-form.component.scss',
@@ -68,6 +71,15 @@ export class CategoryFormComponent {
   public readonly isBusy = computed(() => this.category.isLoading() || this.isSaving());
   public readonly current = computed<Category | null>(() => this.category.value() ?? null);
 
+  private readonly formState = trackForm(this.form);
+  /** Set once the record is saved and the screen is about to move to it, so that is not taken for losing edits. */
+  private readonly settled = signal(false);
+  private readonly imageChanged = computed(() => this.image() !== (this.current()?.image ?? null));
+  public readonly hasUnsaved = computed(() => !this.settled() && (this.formState.dirty() || this.imageChanged()));
+  public readonly canSave = computed(
+    () => !this.isSaving() && this.formState.valid() && (!this.isEditing() || this.formState.dirty() || this.imageChanged()),
+  );
+
   constructor() {
     // An id that does not exist (deleted by someone else, or a stale link): say so and go back to the list.
     effect(() => {
@@ -98,8 +110,7 @@ export class CategoryFormComponent {
   }
 
   public save(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
+    if (!this.canSave()) {
       return;
     }
     const value = this.form.getRawValue();
@@ -127,6 +138,7 @@ export class CategoryFormComponent {
           if (this.id()) {
             this.category.reload();
           } else {
+            this.settled.set(true);
             void this.router.navigate(['/backoffice/category', saved.id]);
           }
         },
@@ -158,6 +170,7 @@ export class CategoryFormComponent {
         next: () => {
           this.isSaving.set(false);
           this.notifications.success('backoffice.categories.deleted');
+          this.settled.set(true);
           void this.router.navigate(['/backoffice/categories']);
         },
         error: () => this.isSaving.set(false),

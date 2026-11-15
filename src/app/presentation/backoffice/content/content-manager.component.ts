@@ -20,8 +20,10 @@ import {
   SocialLinks,
 } from '../../../core/model/content.model';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
+import { UnsavedChangesDirective } from '../../shared/directives/unsaved-changes.directive';
 import { ContentTranslations } from '../../shared/i18n/content-translations';
 import { NotificationService } from '../../shared/services/notification.service';
+import { trackForm } from '../../shared/utils/form-state';
 
 /**
  * Lets the store change the words of the header bar and the home page. Only texts: the layout never changes.
@@ -41,6 +43,7 @@ import { NotificationService } from '../../shared/services/notification.service'
     MatInputModule,
     TranslocoPipe,
     LoadingOverlayComponent,
+    UnsavedChangesDirective,
   ],
   templateUrl: './content-manager.component.html',
   styleUrl: './content-manager.component.scss',
@@ -83,6 +86,23 @@ export class ContentManagerComponent {
   public readonly savingKey = signal<string | null>(null);
   /** What is being typed and not saved yet, by language and key. */
   private readonly drafts = signal<Record<string, string>>({});
+
+  private readonly maintenanceState = trackForm(this.maintenance);
+  private readonly contactState = trackForm(this.contactForm);
+  private readonly socialState = trackForm(this.socialForm);
+  /** A text that was typed and differs from the saved one, in any language. */
+  private readonly hasDirtyTexts = computed(() =>
+    Object.entries(this.drafts()).some(([slot, draft]) => {
+      const [lang, ...rest] = slot.split('|');
+      const key = rest.join('|');
+      const saved = this.store.overrides()[lang as ContentLanguage]?.[key] ?? this.translations.defaultText(lang as ContentLanguage, key);
+      return draft.trim() !== saved;
+    }),
+  );
+  /** Anything typed on this screen and not saved yet, in any of its blocks. */
+  public readonly hasUnsaved = computed(
+    () => this.maintenanceState.dirty() || this.contactState.dirty() || this.socialState.dirty() || this.hasDirtyTexts(),
+  );
 
   /** The language file has to be loaded to know the default text of each field. */
   public readonly loaded = safeResource({

@@ -4,7 +4,7 @@
   <header class="profile__header">
     <div>
       <h1 class="profile__title">{{ 'public.profile.title' | transloco }}</h1>
-      <p class="profile__subtitle">{{ 'public.profile.subtitle' | transloco }}</p>
+      <p class="hint profile__subtitle">{{ 'public.profile.subtitle' | transloco }}</p>
     </div>
     @if (user(); as current) {
       <p class="profile__account">
@@ -15,12 +15,12 @@
     }
   </header>
 
-  <form class="profile__form" [formGroup]="details" (ngSubmit)="save()" novalidate>
+  <form class="profile__form" [formGroup]="details" (ngSubmit)="save()" novalidate [csUnsavedChanges]="hasUnsaved()">
     <cs-customer-details-form [group]="details" />
 
     <div class="profile__actions">
       <a mat-stroked-button routerLink="/shop">{{ 'public.checkout.back_to_shop' | transloco }}</a>
-      <button type="submit" mat-flat-button>{{ 'common.save_changes' | transloco }}</button>
+      <button type="submit" mat-flat-button [disabled]="!canSave()">{{ 'common.save_changes' | transloco }}</button>
     </div>
   </form>
 </section>

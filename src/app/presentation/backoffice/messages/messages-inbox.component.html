@@ -1,0 +1,19 @@
+<section class="page">
+  <cs-loading-overlay [visible]="loading()" />
+  <header class="page__header">
+    <div>
+      <h1 class="page__title">{{ 'backoffice.messages.title' | transloco }}</h1>
+      <p class="messages__subtitle">{{ 'backoffice.messages.subtitle' | transloco }}</p>
+    </div>
+  </header>
+
+  <cs-messages-table [threads]="threads()" [loading]="loading()" />
+
+  <cs-pagination
+    [total]="total()"
+    [page]="page()"
+    [pageSize]="pageSize()"
+    (pageChange)="page.set($event)"
+    (pageSizeChange)="changePageSize($event)"
+  />
+</section>

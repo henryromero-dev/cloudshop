@@ -50,7 +50,7 @@
             >
               <mat-radio-button class="checkout__method" [value]="methods.PayPal">
                 <span class="checkout__method-title">{{ 'public.checkout.method_paypal' | transloco }}</span>
-                <span class="checkout__method-hint">{{ 'public.checkout.method_paypal_hint' | transloco }}</span>
+                <span class="hint checkout__method-hint">{{ 'public.checkout.method_paypal_hint' | transloco }}</span>
               </mat-radio-button>
               @if (binanceEnabled()) {
                 <mat-radio-button class="checkout__method" [value]="methods.Binance">
@@ -82,6 +82,14 @@
               }
             </div>
 
+            @if (blockers().length) {
+              <ul class="hint checkout__blockers" aria-live="polite">
+                @for (key of blockers(); track key) {
+                  <li>{{ key | transloco }}</li>
+                }
+              </ul>
+            }
+
             @if (method() === methods.PayPal) {
               <div class="checkout__paypal">
                 @switch (paypalState()) {
@@ -107,8 +115,8 @@
               </div>
             } @else if (method() === methods.Binance) {
               <div class="checkout__contact">
-                <p class="checkout__contact-text">{{ 'public.checkout.binance_explainer' | transloco }}</p>
-                <button type="button" mat-flat-button class="checkout__place tone--dark" [disabled]="!canPay()" (click)="payWithBinance()">
+                <p class="hint checkout__contact-text">{{ 'public.checkout.binance_explainer' | transloco }}</p>
+                <button type="button" mat-flat-button class="checkout__place tone--dark" [disabled]="!canSubmit()" (click)="payWithBinance()">
                   {{ 'public.checkout.pay_with_binance' | transloco }}
                 </button>
               </div>
@@ -119,7 +127,7 @@
                     <span class="pago-movil__number" aria-hidden="true">1</span>
                     {{ 'public.checkout.pago_movil_step_send' | transloco }}
                   </h3>
-                  <p class="pago-movil__text">{{ 'public.checkout.pago_movil_steps' | transloco }}</p>
+                  <p class="hint pago-movil__text">{{ 'public.checkout.pago_movil_steps' | transloco }}</p>
 
                   @if (pagoMovilAmount(); as amount) {
                     <div class="pago-movil__amount">
@@ -163,7 +171,7 @@
                     <span class="pago-movil__number" aria-hidden="true">2</span>
                     {{ 'public.checkout.pago_movil_step_confirm' | transloco }}
                   </h3>
-                  <p class="pago-movil__text">{{ 'public.checkout.pago_movil_confirm_hint' | transloco }}</p>
+                  <p class="hint pago-movil__text">{{ 'public.checkout.pago_movil_confirm_hint' | transloco }}</p>
 
                   <div class="form-grid">
                     <mat-form-field class="form-grid__wide" subscriptSizing="dynamic">
@@ -197,7 +205,7 @@
                   </div>
                 </section>
 
-                <button type="button" mat-flat-button class="checkout__place tone--dark" [disabled]="!canPay() || pagoMovilForm.invalid" (click)="submitPagoMovilOrder()">
+                <button type="button" mat-flat-button class="checkout__place tone--dark" [disabled]="!canSubmit()" (click)="submitPagoMovilOrder()">
                   {{ 'public.checkout.pago_movil_submit' | transloco }}
                 </button>
               </div>
@@ -212,7 +220,7 @@
                     }
                   </mat-select>
                 </mat-form-field>
-                <button type="button" mat-flat-button class="checkout__place tone--dark" [disabled]="!canPay()" (click)="submitContactOrder()">
+                <button type="button" mat-flat-button class="checkout__place tone--dark" [disabled]="!canSubmit()" (click)="submitContactOrder()">
                   {{ 'public.checkout.place_order' | transloco }}
                 </button>
               </div>
@@ -253,7 +261,7 @@
             </dl>
 
             @if (!isFreeShipping()) {
-              <p class="checkout__hint">
+              <p class="hint checkout__hint">
                 {{ 'public.checkout.free_shipping_hint' | transloco: { amount: (freeShippingRemaining() | localizedCurrency: lang()) } }}
               </p>
             }

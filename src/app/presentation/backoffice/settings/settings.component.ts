@@ -8,6 +8,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { safeResource } from '../../../application/safe-resource';
 import { SettingsRepository } from '../../../core/ports/settings.repository';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
+import { UnsavedChangesDirective } from '../../shared/directives/unsaved-changes.directive';
+import { trackForm } from '../../shared/utils/form-state';
 import { NotificationService } from '../../shared/services/notification.service';
 
 /** Store-wide parameters. For now: the email that is told about every new purchase. */
@@ -15,7 +17,7 @@ import { NotificationService } from '../../shared/services/notification.service'
   selector: 'cs-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, ReactiveFormsModule, TranslocoPipe, LoadingOverlayComponent],
+  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, ReactiveFormsModule, TranslocoPipe, LoadingOverlayComponent, UnsavedChangesDirective],
   templateUrl: './settings.component.html',
 })
 export class SettingsComponent {
@@ -28,6 +30,10 @@ export class SettingsComponent {
     orderNotificationEmail: ['', [Validators.email, Validators.maxLength(254)]],
   });
   public readonly isSaving = signal(false);
+
+  private readonly formState = trackForm(this.form);
+  public readonly hasUnsaved = this.formState.dirty;
+  public readonly canSave = computed(() => !this.isSaving() && this.formState.valid() && this.formState.dirty());
 
   public readonly settings = safeResource({ stream: () => this.repository.get() });
   public readonly isBusy = computed(() => this.settings.isLoading() || this.isSaving());
@@ -42,8 +48,7 @@ export class SettingsComponent {
   }
 
   public save(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
+    if (!this.canSave()) {
       return;
     }
     const email = this.form.controls.orderNotificationEmail.value.trim();

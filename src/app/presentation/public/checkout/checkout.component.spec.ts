@@ -120,4 +120,46 @@ describe('CheckoutComponent terms', () => {
     page.acceptTerms(true);
     expect(validate()).toBe(true);
   });
+
+  describe('what is left before paying', () => {
+    const payButton = (fixture: Awaited<ReturnType<typeof open>>['fixture']) =>
+      fixture.nativeElement.querySelector('.checkout__place') as HTMLButtonElement;
+
+    it('lists the terms while they are not accepted, and the button stays off', async () => {
+      const { fixture, page } = await open();
+      fixture.detectChanges();
+
+      expect(page.blockers()).toEqual(['public.checkout.missing_terms']);
+      expect(fixture.nativeElement.querySelector('.checkout__blockers')?.textContent).toContain('public.checkout.missing_terms');
+      expect(payButton(fixture).disabled).toBe(true);
+    });
+
+    it('lists the shipping details too when they are incomplete, before the terms', async () => {
+      const { page } = await open();
+      page.details.reset({ ...details, firstName: '' });
+
+      expect(page.blockers()).toEqual(['public.checkout.missing_details', 'public.checkout.missing_terms']);
+    });
+
+    it('turns the button on, and the list away, once everything is filled in', async () => {
+      const { fixture, page } = await open();
+      page.acceptTerms(true);
+      fixture.detectChanges();
+
+      expect(page.blockers()).toEqual([]);
+      expect(fixture.nativeElement.querySelector('.checkout__blockers')).toBeNull();
+      expect(payButton(fixture).disabled).toBe(false);
+    });
+
+    it('asks for the payment details only when paying with Pago Móvil', async () => {
+      const { page } = await open();
+      page.acceptTerms(true);
+      page.method.set(PaymentMethod.PagoMovil);
+
+      expect(page.blockers()).toEqual(['public.checkout.missing_payment']);
+
+      page.pagoMovilForm.setValue({ reference: '123456', bankCode: '0105', phone: '04141234567' });
+      expect(page.blockers()).toEqual([]);
+    });
+  });
 });

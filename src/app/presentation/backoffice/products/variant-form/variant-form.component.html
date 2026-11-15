@@ -1,4 +1,4 @@
-<section class="panel" [formGroup]="form">
+<section class="panel" [formGroup]="form" [csUnsavedChanges]="dirty()">
   <div class="panel__header">
     {{ (isEditing() ? 'backoffice.variant.edit_title' : 'backoffice.variant.add_title') | transloco }}
   </div>
@@ -76,7 +76,7 @@
     <div class="page__header variant-form__actions">
       <span class="page__spacer"></span>
       <button type="button" mat-stroked-button (click)="cancelled.emit()">{{ 'common.cancel' | transloco }}</button>
-      <button type="button" mat-flat-button (click)="save()">{{ 'backoffice.variant.save' | transloco }}</button>
+      <button type="button" mat-flat-button [disabled]="!canSave()" (click)="save()">{{ 'backoffice.variant.save' | transloco }}</button>
     </div>
   </div>
 </section>

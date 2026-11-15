@@ -1,0 +1,29 @@
+<section class="panel">
+  <h2 class="panel__header">{{ 'backoffice.orders.customer' | transloco }}</h2>
+  <div class="panel__body">
+    <mat-form-field class="full-width" subscriptSizing="dynamic">
+      <mat-label>{{ 'backoffice.order.select_customer' | transloco }}</mat-label>
+      <mat-select [value]="editor.customerId()" [disabled]="!editor.isEditing()" (selectionChange)="editor.customerId.set($event.value)">
+        @for (customer of editor.customerOptions(); track customer.id) {
+          <mat-option [value]="customer.id">{{ customer.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    @if (editor.selectedCustomer(); as customer) {
+      <dl class="order-dl">
+        <dt class="order-dl__term">{{ 'backoffice.customers.email' | transloco }}</dt>
+        <dd class="order-dl__value">{{ customer.email }}</dd>
+        <dt class="order-dl__term">{{ 'backoffice.customers.phone' | transloco }}</dt>
+        <dd class="order-dl__value">{{ customer.phone }}</dd>
+        <dt class="order-dl__term">{{ 'backoffice.customers.address' | transloco }}</dt>
+        <dd class="order-dl__value">{{ customer.address }}</dd>
+        <dt class="order-dl__term">{{ 'backoffice.order.loyalty_points' | transloco }}</dt>
+        <dd class="order-dl__value">{{ customer.loyaltyPoints }}</dd>
+      </dl>
+      <a class="order-customer__link" [routerLink]="['/backoffice/customer', customer.id]">
+        {{ 'backoffice.order.view_customer' | transloco }}
+        <mat-icon>arrow_forward</mat-icon>
+      </a>
+    }
+  </div>
+</section>

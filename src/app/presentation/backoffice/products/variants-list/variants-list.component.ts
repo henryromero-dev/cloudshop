@@ -11,6 +11,8 @@ interface VariantRow {
   variant: Variant;
   index: number;
   price: number;
+  /** Colour and size, which tell variants of a product apart: "Rojo · M". */
+  attributes: string;
 }
 
 @Component({
@@ -19,6 +21,7 @@ interface VariantRow {
   standalone: true,
   imports: [MatButtonModule, MatIconModule, TranslocoPipe, LocalizedCurrencyPipe],
   templateUrl: './variants-list.component.html',
+  styleUrl: './variants-list.component.scss',
 })
 export class VariantsListComponent {
   public readonly variants = input.required<Variant[]>();
@@ -30,6 +33,11 @@ export class VariantsListComponent {
   public readonly lang = inject(LanguageService).active;
 
   public readonly rows = computed<VariantRow[]>(() =>
-    this.variants().map((variant, index) => ({ variant, index, price: finalPrice(variant) })),
+    this.variants().map((variant, index) => ({
+      variant,
+      index,
+      price: finalPrice(variant),
+      attributes: [variant.color?.name, variant.size?.code].filter(Boolean).join(' · '),
+    })),
   );
 }

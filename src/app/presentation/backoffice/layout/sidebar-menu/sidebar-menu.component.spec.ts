@@ -2,11 +2,13 @@ import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { TranslocoTestingModule } from '@jsverse/transloco';
+import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthStore } from '../../../../application/state/auth.store';
 import { UserRole } from '../../../../core/model/auth.model';
 import { DEFAULT_MENU_PREFERENCES, MenuPreferences } from '../../../../core/model/menu-preferences.model';
 import { MenuPreferencesStoragePort } from '../../../../core/ports/menu-preferences-storage.port';
+import { OrderChatRepository } from '../../../../core/ports/order-chat.repository';
 import { MENU_GROUPS } from './sidebar-menu.model';
 import { SidebarMenuComponent } from './sidebar-menu.component';
 
@@ -17,6 +19,7 @@ describe('SidebarMenuComponent', () => {
   let stored: MenuPreferences;
   let write: ReturnType<typeof vi.fn>;
   let logout: ReturnType<typeof vi.fn>;
+  let unreadThreads: number;
   let router: Router;
 
   const create = async (): Promise<ComponentFixture<SidebarMenuComponent>> => {
@@ -43,6 +46,7 @@ describe('SidebarMenuComponent', () => {
     stored = DEFAULT_MENU_PREFERENCES;
     write = vi.fn((preferences: MenuPreferences) => (stored = preferences));
     logout = vi.fn();
+    unreadThreads = 0;
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({ langs: { en: {} }, translocoConfig: { availableLangs: ['en'], defaultLang: 'en' } }),
@@ -51,6 +55,7 @@ describe('SidebarMenuComponent', () => {
         provideRouter([{ path: '**', component: BlankPage }]),
         { provide: AuthStore, useValue: { user: signal({ displayName: 'Ada Lovelace', role: UserRole.Admin }), logout } },
         { provide: MenuPreferencesStoragePort, useValue: { read: () => stored, write } },
+        { provide: OrderChatRepository, useValue: { unreadThreads: () => of(unreadThreads) } },
       ],
     });
     router = TestBed.inject(Router);
@@ -70,6 +75,36 @@ describe('SidebarMenuComponent', () => {
     expect(query(fixture, '.sidebar-menu__avatar').textContent?.trim()).toBe('AL');
     expect(query(fixture, '.sidebar-menu__user-name').textContent?.trim()).toBe('Ada Lovelace');
     expect(query(fixture, '.sidebar-menu__user-role').textContent).toContain('public.profile.role.admin');
+  });
+
+  describe('messages counter', () => {
+    it('shows, on the Panel, how many conversations wait for an answer', async () => {
+      unreadThreads = 3;
+      const fixture = await create();
+      // The counter is asked for on a timer, so it arrives a moment after the sidebar is drawn.
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      fixture.detectChanges();
+
+      const badge = query(fixture, '.sidebar-menu__badge');
+      expect(badge.closest('a')?.getAttribute('href')).toBe('/backoffice/dashboard');
+      expect(badge.textContent?.trim()).toBe('3');
+      expect(badge.getAttribute('aria-label')).toBe('chat.unread: 3');
+    });
+
+    it('shows no badge when nothing is waiting', async () => {
+      const fixture = await create();
+
+      expect(html(fixture).querySelector('.sidebar-menu__badge')).toBeNull();
+    });
+
+    it('has no entry of its own in the menu: the Panel stays the current page while the messages page is open', async () => {
+      const fixture = await create();
+      await navigate(fixture, '/backoffice/messages');
+
+      const current = queryAll(fixture, '[aria-current="page"]');
+      expect(current.map((link) => link.getAttribute('href'))).toEqual(['/backoffice/dashboard']);
+      expect(queryAll(fixture, 'a[href="/backoffice/messages"]')).toHaveLength(0);
+    });
   });
 
   describe('current page', () => {

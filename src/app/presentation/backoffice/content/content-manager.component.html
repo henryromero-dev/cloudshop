@@ -1,4 +1,4 @@
-<section class="page">
+<section class="page" [csUnsavedChanges]="hasUnsaved()">
   <cs-loading-overlay [visible]="isLoading() || savingKey() !== null || isSavingSocial() || isSavingContact() || isSavingMaintenance()" />
 
   <header class="page__header page__header--sticky">

@@ -1,0 +1,12 @@
+@use 'styles/index' as *;
+
+/* The panel's title says what it is; the line under it explains, and is kept apart from the fields it is about. */
+.pago-movil {
+  &__intro {
+    margin-bottom: $spacing-lg;
+  }
+
+  &__status {
+    margin-top: $spacing-sm;
+  }
+}

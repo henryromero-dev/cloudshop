@@ -1,0 +1,28 @@
+@if (editor.current(); as loaded) {
+  <div class="order-overview">
+    <div class="order-overview__card">
+      <span class="order-overview__label">{{ 'backoffice.orders.date' | transloco }}</span>
+      <strong class="order-overview__value">{{ loaded.createdAt | localizedDate: lang() }}</strong>
+      <span class="order-overview__hint">{{ 'backoffice.order.placed_by' | transloco }}: {{ editor.createdByLabel() }}</span>
+    </div>
+    <div class="order-overview__card">
+      <span class="order-overview__label">{{ 'backoffice.orders.customer' | transloco }}</span>
+      <strong class="order-overview__value">{{ editor.customerName() }}</strong>
+      <span class="order-overview__hint">{{ editor.customerEmail() }}</span>
+    </div>
+    <div class="order-overview__card">
+      <span class="order-overview__label">{{ 'backoffice.order.payment' | transloco }}</span>
+      <strong class="order-overview__value">
+        {{ loaded.payment ? ('backoffice.payment_method.' + loaded.payment.method | transloco) : ('backoffice.order.payment_unspecified' | transloco) }}
+      </strong>
+      <span class="order-overview__hint">
+        {{ (isSettled() ? 'backoffice.order.payment_received' : 'backoffice.order.payment_pending') | transloco }}
+      </span>
+    </div>
+    <div class="order-overview__card order-overview__card--total">
+      <span class="order-overview__label">{{ 'backoffice.orders.total' | transloco }}</span>
+      <strong class="order-overview__value">{{ loaded.total | localizedCurrency: lang() }}</strong>
+      <span class="order-overview__hint">{{ 'backoffice.order.units' | transloco: { count: editor.unitCount() } }}</span>
+    </div>
+  </div>
+}

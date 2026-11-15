@@ -32,6 +32,21 @@
             <td [attr.data-label]="'backoffice.orders.date' | transloco" class="data-table__cell">{{ order.createdAt | localizedDate: lang() }}</td>
             <td [attr.data-label]="'backoffice.orders.total' | transloco" class="data-table__cell">{{ order.total | localizedCurrency: lang() }}</td>
             <td class="data-table__cell data-table__cell--actions">
+              @if (order.hasAccount) {
+                <a
+                  mat-icon-button
+                  class="orders-chat"
+                  [routerLink]="['/backoffice/order', order.id]"
+                  fragment="chat"
+                  [attr.title]="'chat.title.admin' | transloco"
+                  [attr.aria-label]="('chat.title.admin' | transloco) + (order.unreadMessages > 0 ? ': ' + order.unreadMessages : '')"
+                >
+                  <mat-icon>forum</mat-icon>
+                  @if (order.unreadMessages > 0) {
+                    <span class="orders-chat__badge">{{ order.unreadMessages }}</span>
+                  }
+                </a>
+              }
               <button type="button" mat-icon-button class="tone--info" [attr.aria-label]="'common.edit' | transloco" (click)="edit(order)">
                 <mat-icon>edit</mat-icon>
               </button>

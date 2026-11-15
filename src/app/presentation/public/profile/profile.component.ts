@@ -8,9 +8,11 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { AuthStore } from '../../../application/state/auth.store';
 import { ProfileRepository } from '../../../core/ports/profile.repository';
 import { CustomerDetailsFormComponent } from '../../shared/components/customer-details-form/customer-details-form.component';
+import { UnsavedChangesDirective } from '../../shared/directives/unsaved-changes.directive';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
 import { NotificationService } from '../../shared/services/notification.service';
 import { createCustomerDetailsForm, toDetailsFormValue } from '../../shared/utils/customer-details.form';
+import { trackForm } from '../../shared/utils/form-state';
 import { safeResource } from '../../../application/safe-resource';
 
 @Component({
@@ -25,6 +27,7 @@ import { safeResource } from '../../../application/safe-resource';
     TranslocoPipe,
     CustomerDetailsFormComponent,
     LoadingOverlayComponent,
+    UnsavedChangesDirective,
   ],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss',
@@ -38,12 +41,17 @@ export class ProfileComponent {
   public readonly user = this.auth.user;
   public readonly details = createCustomerDetailsForm(inject(FormBuilder));
   public readonly isSaving = signal(false);
+  private readonly formState = trackForm(this.details);
 
   public readonly profile = safeResource({
     params: () => this.user() ?? undefined,
     stream: () => this.profiles.get(),
   });
 
+  /** What was typed and not saved yet: leaving the screen asks first. */
+  public readonly hasUnsaved = computed(() => this.formState.dirty());
+  /** Saving makes sense only with something changed, and everything it needs filled in. */
+  public readonly canSave = computed(() => !this.isSaving() && this.formState.dirty() && this.formState.valid());
   public readonly isBusy = computed(() => this.profile.isLoading() || this.isSaving());
 
   constructor() {
@@ -56,12 +64,14 @@ export class ProfileComponent {
   }
 
   public save(): void {
-    const user = this.user();
-    if (!user) {
+    if (!this.user()) {
       return;
     }
     if (this.details.invalid) {
       this.details.markAllAsTouched();
+      return;
+    }
+    if (!this.canSave()) {
       return;
     }
     this.isSaving.set(true);

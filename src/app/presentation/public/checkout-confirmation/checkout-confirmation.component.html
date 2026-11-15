@@ -67,10 +67,14 @@
       <div class="confirmation__actions">
         <button type="button" mat-stroked-button (click)="downloadPdf()">
           <mat-icon>picture_as_pdf</mat-icon>
-          {{ 'common.download_pdf' | transloco }}
+          {{ 'public.orders.download_pdf' | transloco }}
         </button>
         <a mat-flat-button class="tone--dark" routerLink="/shop">{{ 'public.cart.continue' | transloco }}</a>
       </div>
+
+      @if (canChat()) {
+        <cs-order-chat class="confirmation__chat" [orderId]="order.id" audience="customer" />
+      }
     </div>
   } @else if (!order.isLoading()) {
     <div class="confirmation__card">

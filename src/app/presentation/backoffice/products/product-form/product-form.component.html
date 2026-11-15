@@ -1,4 +1,4 @@
-<section class="page">
+<section class="page" [csUnsavedChanges]="hasUnsaved()">
   <cs-loading-overlay [visible]="isBusy()" />
   <header class="page__header page__header--sticky" [formGroup]="form">
     <h1 class="page__title">
@@ -9,13 +9,9 @@
     <mat-slide-toggle formControlName="published">{{ 'backoffice.products.published' | transloco }}</mat-slide-toggle>
     @if (!variantEditor()) {
       <a mat-stroked-button routerLink="/backoffice/products">{{ 'common.cancel' | transloco }}</a>
-      <button type="button" mat-flat-button (click)="save()">{{ 'common.save_changes' | transloco }}</button>
+      <button type="button" mat-flat-button [disabled]="!canSave()" (click)="save()">{{ 'common.save_changes' | transloco }}</button>
     }
   </header>
-
-  @if (validationKey(); as key) {
-    <p class="page__error" role="alert">{{ key | transloco }}</p>
-  }
 
   <div class="product-form" [class.product-form--split]="isEditing()">
     @if (current(); as loaded) {
@@ -93,6 +89,12 @@
               (cancelled)="cancelVariant()"
             />
           } @else {
+            @for (issue of issues(); track issue) {
+              <p class="product-form__notice" role="status">
+                <mat-icon aria-hidden="true">info_outline</mat-icon>
+                {{ issueKey(issue) | transloco }}
+              </p>
+            }
             <cs-variants-list
               [variants]="variants()"
               (create)="startVariant()"

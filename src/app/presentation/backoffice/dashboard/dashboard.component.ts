@@ -6,6 +6,7 @@ import { DashboardRepository } from '../../../core/ports/dashboard.repository';
 import { LanguageService } from '../../shared/services/language.service';
 import { LocalizedCurrencyPipe } from '../../shared/pipes/localized-currency.pipe';
 import { safeResource } from '../../../application/safe-resource';
+import { MessagesPanelComponent } from '../messages/messages-panel.component';
 
 interface StatCard {
   labelKey: string;
@@ -18,7 +19,7 @@ interface StatCard {
   selector: 'cs-dashboard',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [RouterLink, MatIconModule, TranslocoPipe],
+  imports: [RouterLink, MatIconModule, TranslocoPipe, MessagesPanelComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })

@@ -3,38 +3,41 @@
 
   <header class="orders__header">
     <h1 class="orders__title">{{ 'public.orders.title' | transloco }}</h1>
-    <p class="orders__subtitle">{{ 'public.orders.subtitle' | transloco }}</p>
+    <p class="hint orders__subtitle">{{ 'public.orders.subtitle' | transloco }}</p>
   </header>
 
   @if (list().length) {
-    <ul class="orders__list">
-      @for (order of list(); track order.id) {
-        <li>
-          <a class="order-card" [routerLink]="['/orders', order.id]">
-            <div class="order-card__head">
-              <strong class="order-card__number">{{ order.number }}</strong>
-              <span [class]="badges[order.status]">{{ 'backoffice.order_status.' + order.status | transloco }}</span>
-            </div>
-            <span class="order-card__date">{{ order.createdAt | localizedDate: lang() }}</span>
+    @if (openOrders().length) {
+      <section class="orders__group" aria-labelledby="orders-open">
+        @if (showGroupTitles()) {
+          <h2 class="orders__group-title" id="orders-open">
+            {{ 'public.orders.in_progress' | transloco }}
+            <span class="orders__count">{{ openOrders().length }}</span>
+          </h2>
+        }
+        <ul class="orders__list">
+          @for (order of openOrders(); track order.id) {
+            <li><cs-order-card [order]="order" [unread]="unreadByOrder().get(order.id) ?? 0" /></li>
+          }
+        </ul>
+      </section>
+    }
 
-            <div class="order-card__items">
-              @for (item of thumbnails(order); track $index) {
-                <img class="order-card__image" [src]="item.image" [alt]="item.name" />
-              }
-              @if (hiddenItems(order) > 0) {
-                <span class="order-card__more">+{{ hiddenItems(order) }}</span>
-              }
-            </div>
-
-            <div class="order-card__foot">
-              <span class="order-card__units">{{ 'public.orders.units' | transloco: { count: unitCount(order) } }}</span>
-              <strong class="order-card__total">{{ order.total | localizedCurrency: lang() }}</strong>
-              <mat-icon class="order-card__chevron" aria-hidden="true">chevron_right</mat-icon>
-            </div>
-          </a>
-        </li>
-      }
-    </ul>
+    @if (pastOrders().length) {
+      <section class="orders__group" aria-labelledby="orders-past">
+        @if (showGroupTitles()) {
+          <h2 class="orders__group-title" id="orders-past">
+            {{ 'public.orders.past' | transloco }}
+            <span class="orders__count">{{ pastOrders().length }}</span>
+          </h2>
+        }
+        <ul class="orders__list">
+          @for (order of pastOrders(); track order.id) {
+            <li><cs-order-card [order]="order" [unread]="unreadByOrder().get(order.id) ?? 0" /></li>
+          }
+        </ul>
+      </section>
+    }
   } @else if (!orders.isLoading()) {
     <div class="orders__empty">
       <mat-icon class="orders__empty-icon">receipt_long</mat-icon>

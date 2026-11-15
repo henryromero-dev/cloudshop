@@ -20,7 +20,8 @@ export const DASHBOARD_ITEM: MenuItem = {
   labelKey: 'backoffice.menu.dashboard',
   icon: 'dashboard',
   route: '/backoffice/dashboard',
-  match: ['/backoffice/dashboard'],
+  // The Messages page is a part of the Panel: its table is there, and "see all" leads to the rest of it.
+  match: ['/backoffice/dashboard', '/backoffice/messages'],
 };
 
 export const MENU_GROUPS: readonly MenuGroup[] = [

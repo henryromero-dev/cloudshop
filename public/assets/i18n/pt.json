@@ -50,6 +50,10 @@
       "clear": "Limpar filtros",
       "no_results": "Nenhuma imagem corresponde a esses filtros.",
       "count": "{{count}} imagens"
+    },
+    "unsaved": {
+      "title": "Alterações não salvas",
+      "message": "Se você sair agora, perderá as alterações feitas neste pedido."
     }
   },
   "errors": {
@@ -89,7 +93,10 @@
       "payment_failed": "Não foi possível concluir este pagamento. Entre em contato conosco.",
       "captcha_failed": "Não conseguimos verificar que você é uma pessoa. Tente novamente.",
       "captcha_unavailable": "A verificação anti-bots está indisponível agora. Tente novamente em instantes.",
-      "store_closed": "A loja está em construção e não está recebendo pedidos no momento. Tente novamente mais tarde."
+      "store_closed": "A loja está em construção e não está recebendo pedidos no momento. Tente novamente mais tarde.",
+      "chat_closed": "Este pedido está encerrado, então o chat é somente leitura.",
+      "chat_unavailable": "Somente pedidos feitos com uma conta têm chat.",
+      "message_empty": "Escreva uma mensagem ou anexe uma imagem."
     },
     "file_too_large": "A imagem é muito grande. Escolha uma menor.",
     "not_found": "Esse registro não existe mais."
@@ -281,7 +288,10 @@
       "pago_movil_step_confirm": "Confirme seu pagamento",
       "pago_movil_confirm_hint": "Digite os dados que seu banco mostra após a transferência. Todos os campos são obrigatórios.",
       "pago_movil_copy": "Copiar",
-      "pago_movil_copied": "Copiado"
+      "pago_movil_copied": "Copiado",
+      "missing_details": "Preencha seus dados de envio",
+      "missing_payment": "Preencha os dados do pagamento",
+      "missing_terms": "Aceite os termos"
     },
     "confirmation": {
       "title": "Obrigado!",
@@ -330,7 +340,11 @@
       "discount": "Desconto",
       "tax": "Impostos",
       "shipping": "Frete",
-      "free_shipping": "Grátis"
+      "free_shipping": "Grátis",
+      "download_pdf": "Baixar pedido em PDF",
+      "in_progress": "Em andamento",
+      "past": "Anteriores",
+      "chat_link": "Escrever para a loja"
     },
     "terms": {
       "title": "Termos e condições",
@@ -494,7 +508,8 @@
       "products": "Produtos",
       "categories": "Categorias",
       "customers": "Clientes",
-      "low_stock": "Variantes com pouco estoque"
+      "low_stock": "Variantes com pouco estoque",
+      "view_all_messages": "Ver todas as mensagens"
     },
     "categories": {
       "list_title": "Categorias",
@@ -617,7 +632,30 @@
       "pago_movil_amount": "Valor em bolívares",
       "pago_movil_rate": "Taxa usada (Bs. por USD)",
       "pago_movil_bank": "Pagou pelo banco",
-      "pago_movil_phone": "Pagou pelo telefone"
+      "pago_movil_phone": "Pagou pelo telefone",
+      "chat_guest": "Este pedido foi feito sem conta, então não tem chat.",
+      "action": {
+        "paid": "Marcar como pago",
+        "shipped": "Marcar como enviado",
+        "delivered": "Marcar como entregue",
+        "cancelled": "Cancelar pedido"
+      },
+      "status_changed": "Status do pedido atualizado.",
+      "status_editing_hint": "Salve ou descarte as alterações do pedido para poder mudar o status.",
+      "final_note": "Este pedido está encerrado: o status não pode mais mudar.",
+      "initial_status": "Status inicial",
+      "items_locked": "Os itens de um pedido só podem ser editados enquanto ele está pendente.",
+      "items_invalid": "Confira os valores marcados: uma quantidade inteira de 1 a {{max}}, e desconto e imposto entre 0 e 100.",
+      "confirm": {
+        "delivered": {
+          "title": "Marcar como entregue?",
+          "message": "Um pedido entregue é definitivo: não pode mais mudar de status nem ser cancelado."
+        },
+        "cancelled": {
+          "title": "Cancelar este pedido?",
+          "message": "As unidades retiradas do estoque voltam a ele, e um pedido cancelado não pode mais mudar de status."
+        }
+      }
     },
     "order_status": {
       "pending": "Pendente",
@@ -722,7 +760,8 @@
       "pago_movil_phone_error": "Use um celular como 04141234567.",
       "pago_movil_document_error": "Use um documento ou RIF como V12345678.",
       "pago_movil_active": "Pago Móvil é oferecido no checkout.",
-      "pago_movil_inactive": "Ainda não é oferecido: preencha os três campos."
+      "pago_movil_inactive": "Ainda não é oferecido: preencha os três campos.",
+      "pago_movil_account": "Conta que recebe o pagamento"
     },
     "magazine": {
       "title": "Revista",
@@ -880,6 +919,15 @@
           "zoom": "Aproximar"
         }
       }
+    },
+    "messages": {
+      "title": "Mensagens",
+      "subtitle": "Conversas com clientes sobre seus pedidos. As mais recentes primeiro.",
+      "empty": "Ainda não há conversas. Elas começam quando um cliente escreve sobre um pedido.",
+      "order": "Pedido",
+      "customer": "Cliente",
+      "last_message": "Última mensagem",
+      "status": "Status"
     }
   },
   "details": {
@@ -893,5 +941,57 @@
     "city": "Cidade",
     "state": "Estado",
     "zip": "CEP / Código postal"
+  },
+  "chat": {
+    "title": {
+      "customer": "Chat com a loja",
+      "admin": "Chat com o cliente"
+    },
+    "subtitle": {
+      "customer": "Pergunte o que quiser sobre este pedido. Respondemos assim que possível.",
+      "admin": "Mensagens e fotos do cliente sobre este pedido."
+    },
+    "loading": "Carregando mensagens...",
+    "empty": {
+      "customer": "Ainda não há mensagens. Escreva-nos se tiver qualquer dúvida sobre este pedido.",
+      "admin": "O cliente ainda não escreveu. Você pode iniciar a conversa."
+    },
+    "placeholder": "Escreva uma mensagem",
+    "send": "Enviar",
+    "attach": "Anexar uma imagem",
+    "remove_image": "Remover imagem",
+    "image_alt": "Imagem anexa",
+    "open_image": "Abrir imagem",
+    "seen": "Visto",
+    "sent": "Enviado",
+    "closed": "Este pedido já está encerrado, então a conversa é somente leitura.",
+    "image_invalid": "Esse arquivo não é uma imagem.",
+    "image_too_large": "A imagem é muito grande (máximo 5 MB).",
+    "quick_title": "Respostas rápidas",
+    "unread": "Mensagens não lidas",
+    "you": "Você",
+    "photo": "Foto",
+    "system": {
+      "pending": "Pedido recebido",
+      "paid": "Pagamento confirmado",
+      "shipped": "Pedido enviado",
+      "delivered": "Pedido entregue",
+      "cancelled": "Pedido cancelado"
+    },
+    "quick": {
+      "customer": {
+        "when_ships": "Quando meu pedido será enviado?",
+        "change_address": "Quero mudar o endereço de entrega.",
+        "payment_sent": "Já enviei o pagamento, podem confirmar?",
+        "change_items": "Quero modificar meu pedido."
+      },
+      "admin": {
+        "payment_received": "Recebemos seu pagamento, obrigado. Estamos preparando seu pedido.",
+        "ask_receipt": "Poderia nos enviar a captura do pagamento?",
+        "shipped": "Seu pedido já foi enviado.",
+        "ask_address": "Poderia confirmar seu endereço de entrega?",
+        "thanks": "Obrigado pela sua compra!"
+      }
+    }
   }
 }

@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { accountGuard, adminGuard, guestGuard } from '../presentation/guards/auth.guard';
 import { maintenancePageGuard, siteOpenGuard } from '../presentation/guards/maintenance.guard';
+import { unsavedChangesGuard } from '../presentation/guards/unsaved-changes.guard';
 
 /** The back office is for the team, not for shoppers: its code is only downloaded when someone goes there. */
 function withoutPreload(children: Routes): Routes {
@@ -60,6 +61,7 @@ export const routes: Routes = [
       },
       {
         path: 'category',
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('../presentation/backoffice/categories/category-form/category-form.component').then(
             (m) => m.CategoryFormComponent,
@@ -67,6 +69,7 @@ export const routes: Routes = [
       },
       {
         path: 'category/:id',
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('../presentation/backoffice/categories/category-form/category-form.component').then(
             (m) => m.CategoryFormComponent,
@@ -81,6 +84,7 @@ export const routes: Routes = [
       },
       {
         path: 'product',
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('../presentation/backoffice/products/product-form/product-form.component').then(
             (m) => m.ProductFormComponent,
@@ -88,6 +92,7 @@ export const routes: Routes = [
       },
       {
         path: 'product/:id',
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('../presentation/backoffice/products/product-form/product-form.component').then(
             (m) => m.ProductFormComponent,
@@ -102,6 +107,7 @@ export const routes: Routes = [
       },
       {
         path: 'order',
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('../presentation/backoffice/orders/order-form/order-form.component').then(
             (m) => m.OrderFormComponent,
@@ -109,6 +115,7 @@ export const routes: Routes = [
       },
       {
         path: 'order/:id',
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('../presentation/backoffice/orders/order-form/order-form.component').then(
             (m) => m.OrderFormComponent,
@@ -116,18 +123,28 @@ export const routes: Routes = [
       },
       {
         path: 'settings',
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('../presentation/backoffice/settings/settings.component').then((m) => m.SettingsComponent),
       },
       {
         path: 'pago-movil',
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('../presentation/backoffice/pago-movil/pago-movil-settings.component').then(
             (m) => m.PagoMovilSettingsComponent,
           ),
       },
       {
+        path: 'messages',
+        loadComponent: () =>
+          import('../presentation/backoffice/messages/messages-inbox.component').then(
+            (m) => m.MessagesInboxComponent,
+          ),
+      },
+      {
         path: 'content',
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('../presentation/backoffice/content/content-manager.component').then(
             (m) => m.ContentManagerComponent,
@@ -156,6 +173,7 @@ export const routes: Routes = [
       },
       {
         path: 'customer',
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('../presentation/backoffice/customers/customer-form/customer-form.component').then(
             (m) => m.CustomerFormComponent,
@@ -163,6 +181,7 @@ export const routes: Routes = [
       },
       {
         path: 'customer/:id',
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('../presentation/backoffice/customers/customer-form/customer-form.component').then(
             (m) => m.CustomerFormComponent,
@@ -187,6 +206,7 @@ export const routes: Routes = [
       {
         path: 'profile',
         canActivate: [accountGuard],
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('../presentation/public/profile/profile.component').then((m) => m.ProfileComponent),
       },

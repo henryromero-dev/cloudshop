@@ -14,7 +14,7 @@
     text-align: center;
     background: $color-white;
     border: 1px dashed $color-input-border;
-    border-radius: $radius-lg;
+    border-radius: var(--panel-radius, #{$radius-lg});
   }
 
   &__kpis {
@@ -33,8 +33,8 @@
     padding: $spacing-lg;
     background: $color-white;
     border: 1px solid $color-border;
-    border-radius: $radius-lg;
-    box-shadow: $shadow-sm;
+    border-radius: var(--panel-radius, #{$radius-lg});
+    box-shadow: var(--panel-shadow, #{$shadow-sm});
 
     @include respond-below($breakpoint-sm) {
       padding: $spacing-md;

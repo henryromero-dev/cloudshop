@@ -57,6 +57,8 @@ describe('ProfileComponent', () => {
   it('saves what the customer typed when the save button is pressed', async () => {
     const fixture = await open();
     fixture.componentInstance.details.setValue(typed);
+    fixture.componentInstance.details.markAsDirty();
+    fixture.detectChanges();
 
     (fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement).click();
     await fixture.whenStable();
@@ -68,6 +70,7 @@ describe('ProfileComponent', () => {
   it('needs a state before it can be saved', async () => {
     const fixture = await open();
     fixture.componentInstance.details.setValue({ ...typed, state: '' });
+    fixture.detectChanges();
 
     (fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement).click();
     await fixture.whenStable();
@@ -81,6 +84,8 @@ describe('ProfileComponent', () => {
     expect(fixture.componentInstance.details.controls.country.value).toBe('VE');
 
     fixture.componentInstance.details.patchValue({ state: 'Zulia' });
+    fixture.componentInstance.details.markAsDirty();
+    fixture.detectChanges();
     (fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement).click();
     await fixture.whenStable();
 
@@ -94,5 +99,60 @@ describe('ProfileComponent', () => {
     await fixture.whenStable();
 
     expect(save).not.toHaveBeenCalled();
+  });
+
+  describe('the save button and leaving', () => {
+    const button = (fixture: Awaited<ReturnType<typeof open>>) => fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement;
+
+    it('is off until something is changed, even if what was saved is complete', async () => {
+      stored = { ...typed };
+      const fixture = await open();
+
+      expect(button(fixture).disabled).toBe(true);
+      expect(fixture.componentInstance.hasUnsaved()).toBe(false);
+    });
+
+    it('turns on with a valid change, and asks before leaving with it unsaved', async () => {
+      stored = { ...typed };
+      const fixture = await open();
+      fixture.componentInstance.details.controls.city.setValue('Maracaibo');
+      fixture.componentInstance.details.markAsDirty();
+      fixture.detectChanges();
+
+      expect(button(fixture).disabled).toBe(false);
+      expect(fixture.componentInstance.hasUnsaved()).toBe(true);
+    });
+
+    it('stays off while the change leaves something required empty', async () => {
+      stored = { ...typed };
+      const fixture = await open();
+      fixture.componentInstance.details.controls.firstName.setValue('');
+      fixture.componentInstance.details.markAsDirty();
+      fixture.detectChanges();
+
+      expect(button(fixture).disabled).toBe(true);
+    });
+
+    it('goes back to off, with nothing left to ask about, once saved', async () => {
+      stored = { ...typed };
+      const fixture = await open();
+      fixture.componentInstance.details.controls.city.setValue('Maracaibo');
+      fixture.componentInstance.details.markAsDirty();
+      fixture.detectChanges();
+
+      fixture.componentInstance.save();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(save).toHaveBeenCalledOnce();
+      expect(button(fixture).disabled).toBe(true);
+      expect(fixture.componentInstance.hasUnsaved()).toBe(false);
+    });
+
+    it('says what the screen is for with the hint style of the rest of the app', async () => {
+      const fixture = await open();
+
+      expect(fixture.nativeElement.querySelector('.profile__subtitle')?.classList.contains('hint')).toBe(true);
+    });
   });
 });

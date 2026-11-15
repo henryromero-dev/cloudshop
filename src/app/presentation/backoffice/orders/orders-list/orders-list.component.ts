@@ -31,6 +31,7 @@ interface OrderRow extends OrderSummary {
     LocalizedDatePipe,
   ],
   templateUrl: './orders-list.component.html',
+  styleUrl: './orders-list.component.scss',
 })
 export class OrdersListComponent {
   private readonly repository = inject(OrderRepository);

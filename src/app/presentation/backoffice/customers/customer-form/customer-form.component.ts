@@ -10,6 +10,8 @@ import { of } from 'rxjs';
 import { CustomerInput } from '../../../../core/model/sales.model';
 import { CustomerRepository } from '../../../../core/ports/customer.repository';
 import { LoadingOverlayComponent } from '../../../shared/components/loading-overlay/loading-overlay.component';
+import { UnsavedChangesDirective } from '../../../shared/directives/unsaved-changes.directive';
+import { trackForm } from '../../../shared/utils/form-state';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { safeResource } from '../../../../application/safe-resource';
 
@@ -17,7 +19,7 @@ import { safeResource } from '../../../../application/safe-resource';
   selector: 'cs-customer-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, ReactiveFormsModule, RouterLink, TranslocoPipe, LoadingOverlayComponent],
+  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, ReactiveFormsModule, RouterLink, TranslocoPipe, LoadingOverlayComponent, UnsavedChangesDirective],
   templateUrl: './customer-form.component.html',
 })
 export class CustomerFormComponent {
@@ -47,6 +49,12 @@ export class CustomerFormComponent {
   public readonly isEditing = computed(() => !!this.id());
   public readonly isBusy = computed(() => this.customer.isLoading() || this.isSaving());
 
+  private readonly formState = trackForm(this.form);
+  /** Set once the record is saved and the screen is about to move to it, so that is not taken for losing edits. */
+  private readonly settled = signal(false);
+  public readonly hasUnsaved = computed(() => !this.settled() && this.formState.dirty());
+  public readonly canSave = computed(() => !this.isSaving() && this.formState.valid() && (!this.isEditing() || this.formState.dirty()));
+
   constructor() {
     // An id that does not exist (deleted by someone else, or a stale link): say so and go back to the list.
     effect(() => {
@@ -71,8 +79,7 @@ export class CustomerFormComponent {
   }
 
   public save(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
+    if (!this.canSave()) {
       return;
     }
     const input: CustomerInput = { id: this.id(), ...this.form.getRawValue() };
@@ -87,6 +94,7 @@ export class CustomerFormComponent {
           if (this.id()) {
             this.customer.reload();
           } else {
+            this.settled.set(true);
             void this.router.navigate(['/backoffice/customer', saved.id]);
           }
         },

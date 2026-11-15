@@ -1,0 +1,28 @@
+@use 'styles/index' as *;
+@use './order-panels' as panels;
+
+:host {
+  display: contents;
+}
+
+.order-dl {
+  @include panels.definition-list;
+}
+
+.order-address {
+  @include flex-column(2px);
+  font-style: normal;
+
+  &__contact {
+    @include flex-row($spacing-xs);
+    margin-top: $spacing-xs;
+    font-size: $font-size-sm;
+    color: $color-text-light;
+
+    mat-icon {
+      width: 16px;
+      height: 16px;
+      font-size: 16px;
+    }
+  }
+}

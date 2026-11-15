@@ -39,6 +39,7 @@ import { LocalizedCurrencyPipe } from '../../shared/pipes/localized-currency.pip
 import { LanguageService } from '../../shared/services/language.service';
 import { NotificationService } from '../../shared/services/notification.service';
 import { createCustomerDetailsForm, toDetailsFormValue } from '../../shared/utils/customer-details.form';
+import { trackForm } from '../../shared/utils/form-state';
 import { safeResource } from '../../../application/safe-resource';
 
 type PaypalState = 'loading' | 'ready' | 'unavailable' | 'error';
@@ -133,6 +134,23 @@ export class CheckoutComponent {
     return code ? `errors.code.${code}` : 'errors.unexpected';
   });
   public readonly canPay = computed(() => this.summary() !== null && !this.isProcessing());
+  private readonly detailsState = trackForm(this.details);
+  /** What still stands between the customer and paying, in the order they will want to do it. Empty when nothing does. */
+  public readonly blockers = computed(() => {
+    const missing: string[] = [];
+    if (!this.detailsState.valid()) {
+      missing.push('public.checkout.missing_details');
+    }
+    if (this.method() === PaymentMethod.PagoMovil && !this.pagoMovilState.valid()) {
+      missing.push('public.checkout.missing_payment');
+    }
+    if (!this.termsAccepted()) {
+      missing.push('public.checkout.missing_terms');
+    }
+    return missing;
+  });
+  /** The buttons that pay stay off until there is nothing left to fill in, instead of failing when pressed. */
+  public readonly canSubmit = computed(() => this.canPay() && this.blockers().length === 0);
   public readonly isFreeShipping = computed(() => (this.summary()?.shippingCost ?? 0) === 0);
   public readonly freeShippingRemaining = computed(() => {
     const threshold = this.config.value()?.freeShippingThreshold ?? 0;
@@ -231,6 +249,8 @@ export class CheckoutComponent {
     bankCode: ['', [Validators.required]],
     phone: ['', [Validators.required, Validators.pattern(VENEZUELA_MOBILE_PHONE)]],
   });
+
+  private readonly pagoMovilState = trackForm(this.pagoMovilForm);
 
   /** What the customer has to send, at the rate the store shows. The order itself fixes the amount on the server. */
   public readonly pagoMovilAmount = computed(() => {

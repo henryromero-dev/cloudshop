@@ -116,9 +116,13 @@
     <div class="detail__actions">
       <button type="button" mat-stroked-button (click)="downloadPdf()">
         <mat-icon>picture_as_pdf</mat-icon>
-        {{ 'common.download_pdf' | transloco }}
+        {{ 'public.orders.download_pdf' | transloco }}
       </button>
     </div>
+
+    @if (canChat()) {
+      <cs-order-chat id="order-chat" class="detail__chat" [orderId]="order.id" audience="customer" />
+    }
   } @else if (!order.isLoading()) {
     <div class="detail__missing">
       <p>{{ 'public.confirmation.not_found' | transloco }}</p>

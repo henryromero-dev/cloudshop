@@ -1,0 +1,58 @@
+@use 'styles/index' as *;
+
+/*
+ * What identifies a variant (picture, name, code, colour and size) shares one cell, so the table has few columns and
+ * fits next to the summary of the product without scrolling sideways: the buttons to edit and delete are always in view.
+ * The first column takes what the others leave. Below the medium breakpoint the table turns into cards.
+ */
+@include respond-above($breakpoint-md) {
+  .variants {
+    &__col-variant {
+      min-width: 200px;
+    }
+
+    &__col-short {
+      width: 72px;
+      white-space: nowrap;
+    }
+
+    &__col-money {
+      width: 100px;
+      white-space: nowrap;
+    }
+
+    &__col-actions {
+      width: 104px;
+      white-space: nowrap;
+    }
+  }
+}
+
+.variants {
+  &__variant {
+    @include flex-row($spacing-sm);
+
+    @include respond-below($breakpoint-md) {
+      justify-content: flex-start;
+      padding-bottom: $spacing-xs;
+      text-align: left;
+    }
+  }
+
+  &__text {
+    @include flex-column(2px);
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  &__name {
+    font-weight: $font-weight-semibold;
+    overflow-wrap: anywhere;
+  }
+
+  &__detail {
+    font-size: $font-size-sm;
+    color: $color-text-light;
+    overflow-wrap: anywhere;
+  }
+}

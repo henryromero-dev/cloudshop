@@ -1,0 +1,23 @@
+<section class="panel">
+  <h2 class="panel__header">{{ 'backoffice.order.summary' | transloco }}</h2>
+  <dl class="panel__body order-dl">
+    <dt class="order-dl__term">{{ 'backoffice.order.items' | transloco }}</dt>
+    <dd class="order-dl__value">{{ 'backoffice.order.units' | transloco: { count: editor.unitCount() } }}</dd>
+    <dt class="order-dl__term">{{ 'backoffice.order.subtotal' | transloco }}</dt>
+    <dd class="order-dl__value">{{ editor.totals().subtotal | localizedCurrency: lang() }}</dd>
+    <dt class="order-dl__term">{{ 'backoffice.order.discount' | transloco }}</dt>
+    <dd class="order-dl__value" [class.order-dl__value--saving]="editor.totals().discount > 0">
+      {{ editor.totals().discount > 0 ? '-' : '' }}{{ editor.totals().discount | localizedCurrency: lang() }}
+    </dd>
+    <dt class="order-dl__term">{{ 'backoffice.order.tax' | transloco }}</dt>
+    <dd class="order-dl__value">{{ editor.totals().tax | localizedCurrency: lang() }}</dd>
+    @if (editor.current()?.shipping) {
+      <dt class="order-dl__term">{{ 'backoffice.order.shipping' | transloco }}</dt>
+      <dd class="order-dl__value">
+        {{ editor.shippingCost() > 0 ? (editor.shippingCost() | localizedCurrency: lang()) : ('public.checkout.shipping_free' | transloco) }}
+      </dd>
+    }
+    <dt class="order-dl__term order-dl__term--total">{{ 'backoffice.orders.total' | transloco }}</dt>
+    <dd class="order-dl__value order-dl__value--total">{{ editor.grandTotal() | localizedCurrency: lang() }}</dd>
+  </dl>
+</section>

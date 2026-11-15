@@ -12,16 +12,19 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { filter, map, startWith } from 'rxjs';
+import { filter, map, startWith, timer } from 'rxjs';
 import { AuthStore } from '../../../../application/state/auth.store';
+import { UnreadMessagesStore } from '../../../../application/state/unread-messages.store';
 import { MenuPreferencesStoragePort } from '../../../../core/ports/menu-preferences-storage.port';
 import { BrandLogoComponent } from '../../../shared/components/brand-logo/brand-logo.component';
 import { DASHBOARD_ITEM, MENU_GROUPS, isGroupActive, isItemActive, pathOf } from './sidebar-menu.model';
+
+const UNREAD_POLL_MS = 30_000;
 
 @Component({
   selector: 'cs-sidebar-menu',
@@ -37,6 +40,7 @@ import { DASHBOARD_ITEM, MENU_GROUPS, isGroupActive, isItemActive, pathOf } from
 })
 export class SidebarMenuComponent {
   private readonly auth = inject(AuthStore);
+  private readonly unreadStore = inject(UnreadMessagesStore);
   private readonly router = inject(Router);
   private readonly storage = inject(MenuPreferencesStoragePort);
   private readonly injector = inject(Injector);
@@ -74,6 +78,8 @@ export class SidebarMenuComponent {
 
   public readonly dashboard = computed(() => ({ ...DASHBOARD_ITEM, active: isItemActive(DASHBOARD_ITEM, this.path()) }));
 
+  public readonly unreadMessages = this.unreadStore.threads;
+
   public readonly groups = computed(() => {
     const path = this.path();
     return MENU_GROUPS.map((group) => ({
@@ -86,6 +92,10 @@ export class SidebarMenuComponent {
   });
 
   constructor() {
+    timer(0, UNREAD_POLL_MS)
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.unreadStore.refresh());
+
     // Arriving in a section (a link, a redirect, the back button) opens its group and closes whatever was open.
     effect(() => this.openGroupId.set(this.currentGroupId()));
 

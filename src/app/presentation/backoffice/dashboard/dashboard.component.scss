@@ -6,6 +6,10 @@
     color: $color-text-muted;
   }
 
+  &__messages {
+    margin-top: $spacing-lg;
+  }
+
   &__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -26,13 +30,12 @@
     }
     background: $color-white;
     border: 1px solid $color-border;
-    border-radius: $radius-lg;
-    box-shadow: $shadow-sm;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border-radius: var(--panel-radius, #{$radius-lg});
+    box-shadow: var(--panel-shadow, #{$shadow-sm});
+    transition: border-color 0.15s ease;
 
     &:hover {
-      transform: translateY(-3px);
-      box-shadow: $shadow-pink;
+      border-color: $color-primary;
     }
   }
 
