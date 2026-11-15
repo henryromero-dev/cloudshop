@@ -1,152 +1,521 @@
 @use 'styles/index' as *;
 
+$line: rgba($color-white, 0.08);
+$hover: rgba($color-white, 0.06);
+$bar-height: 60px;
+$drawer-width: min(88vw, 320px);
+$ease: 0.22s ease;
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: -2px;
+  }
+}
+
+/** The icon rail: desktop only, on a sidebar the user folded. Below `md` the drawer always shows labels. */
+@mixin compact {
+  @include respond-above($breakpoint-md) {
+    :host(.is-compact) & {
+      @content;
+    }
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip-path: inset(50%);
+}
+
+:host {
+  display: block;
+  width: $sidebar-width;
+  transition: width $ease;
+
+  @include respond-below($breakpoint-md) {
+    width: auto;
+  }
+}
+
+:host(.is-compact) {
+  @include respond-above($breakpoint-md) {
+    width: $sidebar-width-compact;
+  }
+}
+
 .sidebar-menu {
+  position: sticky;
+  top: 0;
   display: flex;
   flex-direction: column;
   height: 100vh;
-  position: sticky;
-  top: 0;
-  padding: $spacing-md;
-  overflow-y: auto;
   color: $color-nav-item;
-  background: $color-nav-bg;
+  background:
+    radial-gradient(120% 50% at 0% 0%, rgba($color-primary, 0.16), transparent 60%),
+    $color-nav-bg;
+  border-right: 1px solid $line;
 
   @include respond-below($breakpoint-md) {
     position: static;
     height: auto;
-    max-height: 100vh;
-    padding: $spacing-xs $spacing-md;
+    border-right: 0;
+    border-bottom: 1px solid $line;
   }
 
   &__bar {
     @include flex-row($spacing-md);
     justify-content: space-between;
-    display: contents;
+    min-height: $bar-height;
+    padding: $spacing-lg $spacing-md $spacing-md;
 
     @include respond-below($breakpoint-md) {
-      display: flex;
+      padding: $spacing-xs $spacing-md;
+    }
+
+    @include compact {
+      justify-content: center;
+      padding-inline: $spacing-xs;
     }
   }
 
-  &__toggle {
+  &__brand {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 $spacing-xs;
+    border-radius: $radius-md;
+
+    @include focus-ring;
+  }
+
+  &__monogram {
     display: none;
-    --mat-icon-button-icon-color: #{$color-white};
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-md;
+    font-family: $font-family-display;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-black;
+    color: $color-white;
+    background: $color-primary;
+    box-shadow: $shadow-pink;
+  }
+
+  &__logo {
+    @include compact {
+      display: none;
+    }
+  }
+
+  &__monogram {
+    @include compact {
+      display: grid;
+    }
+  }
+
+  &__drawer-toggle {
+    @include button-reset;
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-md;
+    color: $color-white;
+
+    &:hover {
+      background: $hover;
+    }
+
+    @include focus-ring;
 
     @include respond-below($breakpoint-md) {
-      display: inline-flex;
+      display: grid;
+    }
+  }
+
+  &__backdrop {
+    display: none;
+
+    @include respond-below($breakpoint-md) {
+      position: fixed;
+      inset: $bar-height 0 0;
+      z-index: 1;
+      display: block;
+      background: $color-overlay;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity $ease;
+    }
+  }
+
+  &--open &__backdrop {
+    @include respond-below($breakpoint-md) {
+      opacity: 1;
+      pointer-events: auto;
     }
   }
 
   &__panel {
-    @include flex-column(0);
+    display: flex;
     flex: 1;
+    flex-direction: column;
     min-height: 0;
 
     @include respond-below($breakpoint-md) {
-      display: none;
-      overflow-y: auto;
-      padding-bottom: $spacing-md;
+      position: fixed;
+      inset: $bar-height auto 0 0;
+      z-index: 2;
+      width: $drawer-width;
+      padding-bottom: env(safe-area-inset-bottom);
+      visibility: hidden;
+      background: $color-nav-bg;
+      border-right: 1px solid $line;
+      box-shadow: $shadow-md;
+      transform: translateX(-102%);
+      transition:
+        transform $ease,
+        visibility 0s linear 0.22s;
     }
   }
 
   &--open &__panel {
     @include respond-below($breakpoint-md) {
-      display: flex;
-    }
-  }
-
-  &__brand {
-    display: block;
-    padding: $spacing-md 0 $spacing-lg;
-    text-align: center;
-
-    @include respond-below($breakpoint-md) {
-      padding: $spacing-xs 0;
+      visibility: visible;
+      transform: none;
+      transition:
+        transform $ease,
+        visibility 0s;
     }
   }
 
   &__nav {
-    @include flex-column($spacing-2xs);
+    display: flex;
     flex: 1;
-  }
+    flex-direction: column;
+    gap: $spacing-2xs;
+    min-height: 0;
+    padding: 0 $spacing-sm $spacing-md;
+    overflow-y: auto;
+    scrollbar-color: rgba($color-white, 0.2) transparent;
+    scrollbar-width: thin;
 
-  &__group {
-    margin-top: $spacing-sm;
-  }
-
-  &__group-title {
-    @include flex-row($spacing-sm);
-    padding: $spacing-xs $spacing-sm;
-    font-weight: $font-weight-semibold;
-    cursor: pointer;
-    list-style: none;
-
-    &::-webkit-details-marker {
-      display: none;
+    @include compact {
+      padding-inline: $spacing-xs;
     }
-
-    &:hover {
-      color: $color-nav-item-hover;
-    }
-  }
-
-  &__chevron {
-    margin-left: auto;
-    transition: transform 0.2s ease;
-  }
-
-  &__group[open] &__chevron {
-    transform: rotate(180deg);
   }
 
   &__link {
-    @include flex-row($spacing-sm);
-    min-height: 40px;
-    padding: $spacing-xs $spacing-sm;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    min-height: 42px;
+    padding: 0 $spacing-sm;
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
     color: $color-nav-item;
     text-decoration: none;
     border-radius: $radius-md;
-    transition: background-color 0.15s ease;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
 
     &:hover {
       color: $color-nav-item-hover;
-      background: rgba($color-white, 0.06);
+      background: $hover;
     }
 
+    @include focus-ring;
+
     &--nested {
-      padding-left: $spacing-xl;
+      min-height: 38px;
       font-size: $font-size-sm;
     }
 
     &--active {
       color: $color-white;
-      background: rgba($color-primary, 0.9);
+      background: rgba($color-primary, 0.18);
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 9px auto 9px 0;
+        width: 3px;
+        background: $color-primary;
+        border-radius: $radius-pill;
+      }
+
+      &:hover {
+        background: rgba($color-primary, 0.24);
+      }
+    }
+
+    @include compact {
+      justify-content: center;
+      min-height: 44px;
+      padding: 0;
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    font-size: 22px;
+  }
+
+  &__link--active &__icon {
+    color: $color-primary;
+  }
+
+  &__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @include compact {
+      @include visually-hidden;
+    }
+  }
+
+  &__group {
+    margin-top: $spacing-md;
+
+    @include compact {
+      padding-top: $spacing-xs;
+      margin-top: $spacing-xs;
+      border-top: 1px solid $line;
+    }
+  }
+
+  &__group-title {
+    @include button-reset;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    width: 100%;
+    min-height: 36px;
+    padding: 0 $spacing-sm;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba($color-white, 0.5);
+    border-radius: $radius-md;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $color-white;
+    }
+
+    @include focus-ring;
+
+    @include compact {
+      display: none;
+    }
+  }
+
+  &__group--active &__group-title {
+    color: $color-white;
+  }
+
+  &__group--active &__group-title &__icon {
+    color: $color-primary;
+  }
+
+  &__chevron {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-left: auto;
+    font-size: 20px;
+    transition: transform $ease;
+  }
+
+  &__group-title[aria-expanded='false'] &__chevron {
+    transform: rotate(-90deg);
+  }
+
+  &__group-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows $ease;
+
+    &--open {
+      grid-template-rows: 1fr;
+    }
+  }
+
+  &__group-items {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-2xs;
+    min-height: 0;
+    padding-left: $spacing-xs;
+    margin-left: 21px;
+    overflow: hidden;
+    border-left: 1px solid $line;
+
+    @include compact {
+      padding-left: 0;
+      margin-left: 0;
+      border-left: 0;
     }
   }
 
   &__footer {
-    @include flex-column($spacing-sm);
-    padding-top: $spacing-md;
-    border-top: 1px solid rgba($color-white, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+    padding: $spacing-sm;
+    border-top: 1px solid $line;
+
+    @include compact {
+      padding-inline: $spacing-xs;
+    }
   }
 
-  &__footer-row {
-    @include flex-row($spacing-sm);
-    justify-content: space-between;
-  }
-
-  &__footer-link {
-    font-size: $font-size-sm;
+  &__compact-toggle {
+    @include button-reset;
+    display: grid;
+    align-self: flex-end;
+    place-items: center;
+    width: 36px;
+    height: 36px;
     color: $color-nav-item;
+    border-radius: $radius-md;
+
+    &:hover {
+      color: $color-white;
+      background: $hover;
+    }
+
+    @include focus-ring;
+
+    @include respond-below($breakpoint-md) {
+      display: none;
+    }
+
+    @include compact {
+      align-self: center;
+    }
+  }
+
+  &__compact-icon {
+    transition: transform $ease;
+
+    @include compact {
+      transform: rotate(180deg);
+    }
   }
 
   &__user {
-    margin: 0;
-    font-weight: $font-weight-semibold;
-    color: $color-nav-item-hover;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-xs $spacing-sm;
+    background: rgba($color-white, 0.05);
+    border-radius: $radius-md;
+
+    @include compact {
+      justify-content: center;
+      padding: $spacing-xs 0;
+      background: none;
+    }
   }
 
-  &__logout {
-    width: 100%;
+  &__avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    color: $color-white;
+    background: linear-gradient(135deg, $color-primary, $color-accent);
+    border-radius: $radius-round;
+  }
+
+  &__user-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+
+    @include compact {
+      display: none;
+    }
+  }
+
+  &__user-name {
+    overflow: hidden;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-white;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__user-role {
+    font-size: $font-size-xs;
+    color: $color-nav-item;
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-xs;
+
+    @include compact {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__action {
+    @include button-reset;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-xs;
+    min-height: 40px;
+    padding: 0 $spacing-xs;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-nav-item;
+    text-decoration: none;
+    border: 1px solid $line;
+    border-radius: $radius-md;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+
+    &:hover {
+      color: $color-white;
+      border-color: rgba($color-white, 0.2);
+      background: $hover;
+    }
+
+    @include focus-ring;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host,
+  .sidebar-menu,
+  .sidebar-menu * {
+    transition: none !important;
   }
 }

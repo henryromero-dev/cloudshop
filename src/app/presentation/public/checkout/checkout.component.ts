@@ -11,11 +11,12 @@ import {
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { DOCUMENT } from '@angular/common';
-import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { Router, RouterLink } from '@angular/router';
@@ -26,12 +27,14 @@ import { CartStore } from '../../../application/state/cart.store';
 import { CartItem } from '../../../core/model/checkout';
 import { EMPTY_PROFILE } from '../../../core/model/profile.model';
 import { ContactChannel, Order, PaymentMethod } from '../../../core/model/sales.model';
+import { VENEZUELA_BANKS, VENEZUELA_MOBILE_PHONE } from '../../../core/model/venezuela.model';
 import { CheckoutRepository } from '../../../core/ports/checkout.repository';
 import { PaymentGateway } from '../../../core/ports/payment.gateway';
 import { ProfileRepository } from '../../../core/ports/profile.repository';
 import { problemOf } from '../../../infrastructure/http/http-error';
 import { CustomerDetailsFormComponent } from '../../shared/components/customer-details-form/customer-details-form.component';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
+import { LocalizedBolivaresPipe } from '../../shared/pipes/localized-bolivares.pipe';
 import { LocalizedCurrencyPipe } from '../../shared/pipes/localized-currency.pipe';
 import { LanguageService } from '../../shared/services/language.service';
 import { NotificationService } from '../../shared/services/notification.service';
@@ -51,10 +54,12 @@ type PaypalState = 'loading' | 'ready' | 'unavailable' | 'error';
     MatCheckboxModule,
     MatFormFieldModule,
     MatIconModule,
+    MatInputModule,
     MatRadioModule,
     MatSelectModule,
     TranslocoPipe,
     LocalizedCurrencyPipe,
+    LocalizedBolivaresPipe,
     LoadingOverlayComponent,
     CustomerDetailsFormComponent,
   ],
@@ -218,6 +223,52 @@ export class CheckoutComponent {
   }
 
   public readonly binanceEnabled = computed(() => this.config.value()?.binanceEnabled ?? false);
+
+  public readonly banks = VENEZUELA_BANKS;
+  public readonly pagoMovil = computed(() => this.config.value()?.pagoMovil ?? null);
+  public readonly pagoMovilForm = this.formBuilder.nonNullable.group({
+    reference: ['', [Validators.required, Validators.pattern(/^\d{4,20}$/)]],
+    bankCode: ['', [Validators.required]],
+    phone: ['', [Validators.required, Validators.pattern(VENEZUELA_MOBILE_PHONE)]],
+  });
+
+  /** What the customer has to send, at the rate the store shows. The order itself fixes the amount on the server. */
+  public readonly pagoMovilAmount = computed(() => {
+    const pagoMovil = this.pagoMovil();
+    const total = this.summary()?.total;
+    return pagoMovil && total !== undefined ? Math.round(Math.round(total * 100) * pagoMovil.rate) / 100 : null;
+  });
+
+  /** Banks in Venezuela take the amount with a decimal comma, whatever language the page is in. */
+  public copyAmount(amount: number): void {
+    this.copy(
+      new Intl.NumberFormat('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }).format(amount),
+    );
+  }
+
+  public copy(value: string): void {
+    void this.document.defaultView?.navigator.clipboard
+      ?.writeText(value)
+      .then(() => this.notifications.success('public.checkout.pago_movil_copied'))
+      .catch(() => undefined);
+  }
+
+  public submitPagoMovilOrder(): void {
+    if (this.isProcessing() || !this.validate()) {
+      return;
+    }
+    if (this.pagoMovilForm.invalid) {
+      this.pagoMovilForm.markAllAsTouched();
+      return;
+    }
+    this.finish(
+      this.checkout.placePagoMovilOrder({
+        items: this.items(),
+        shipping: this.details.getRawValue(),
+        ...this.pagoMovilForm.getRawValue(),
+      }),
+    );
+  }
 
   /**
    * Sends the customer to Binance to pay. The bag is kept until the payment is confirmed

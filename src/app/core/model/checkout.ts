@@ -34,6 +34,26 @@ export interface CheckoutConfig {
   paypalClientId: string | null;
   /** Whether the server has Binance Pay credentials, i.e. whether to offer it. */
   binanceEnabled: boolean;
+  /** Where and how much to send by Pago Móvil, or `null` when the store does not offer it. */
+  pagoMovil: PagoMovilConfig | null;
+}
+
+export interface PagoMovilConfig {
+  bankCode: string;
+  bankName: string;
+  phone: string;
+  document: string;
+  /** Bolívares per dollar. */
+  rate: number;
+  rateUpdatedAt: string;
+}
+
+export interface PagoMovilOrderCommand {
+  items: CartItem[];
+  shipping: ShippingDetails;
+  reference: string;
+  bankCode: string;
+  phone: string;
 }
 
 export interface BinancePayment {

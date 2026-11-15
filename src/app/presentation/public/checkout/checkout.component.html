@@ -58,6 +58,12 @@
                   <span class="checkout__method-hint">{{ 'public.checkout.method_binance_hint' | transloco }}</span>
                 </mat-radio-button>
               }
+              @if (pagoMovil()) {
+                <mat-radio-button class="checkout__method" [value]="methods.PagoMovil">
+                  <span class="checkout__method-title">{{ 'public.checkout.method_pago_movil' | transloco }}</span>
+                  <span class="checkout__method-hint">{{ 'public.checkout.method_pago_movil_hint' | transloco }}</span>
+                </mat-radio-button>
+              }
               <mat-radio-button class="checkout__method" [value]="methods.Contact">
                 <span class="checkout__method-title">{{ 'public.checkout.method_contact' | transloco }}</span>
                 <span class="checkout__method-hint">{{ 'public.checkout.method_contact_hint' | transloco }}</span>
@@ -104,6 +110,95 @@
                 <p class="checkout__contact-text">{{ 'public.checkout.binance_explainer' | transloco }}</p>
                 <button type="button" mat-flat-button class="checkout__place tone--dark" [disabled]="!canPay()" (click)="payWithBinance()">
                   {{ 'public.checkout.pay_with_binance' | transloco }}
+                </button>
+              </div>
+            } @else if (method() === methods.PagoMovil && pagoMovil(); as account) {
+              <div class="pago-movil">
+                <section class="pago-movil__step">
+                  <h3 class="pago-movil__title">
+                    <span class="pago-movil__number" aria-hidden="true">1</span>
+                    {{ 'public.checkout.pago_movil_step_send' | transloco }}
+                  </h3>
+                  <p class="pago-movil__text">{{ 'public.checkout.pago_movil_steps' | transloco }}</p>
+
+                  @if (pagoMovilAmount(); as amount) {
+                    <div class="pago-movil__amount">
+                      <div>
+                        <span class="pago-movil__label">{{ 'public.checkout.pago_movil_amount' | transloco }}</span>
+                        <strong class="pago-movil__amount-value">{{ amount | localizedBolivares: lang() }}</strong>
+                      </div>
+                      <button type="button" class="pago-movil__copy" [attr.aria-label]="'public.checkout.pago_movil_copy' | transloco" (click)="copyAmount(amount)">
+                        <mat-icon>content_copy</mat-icon>
+                      </button>
+                    </div>
+                  }
+
+                  <dl class="pago-movil__rows">
+                    <div class="pago-movil__row">
+                      <dt class="pago-movil__label">{{ 'public.checkout.pago_movil_bank' | transloco }}</dt>
+                      <dd class="pago-movil__value">{{ account.bankCode }} · {{ account.bankName }}</dd>
+                      <button type="button" class="pago-movil__copy" [attr.aria-label]="'public.checkout.pago_movil_copy' | transloco" (click)="copy(account.bankCode)">
+                        <mat-icon>content_copy</mat-icon>
+                      </button>
+                    </div>
+                    <div class="pago-movil__row">
+                      <dt class="pago-movil__label">{{ 'public.checkout.pago_movil_phone' | transloco }}</dt>
+                      <dd class="pago-movil__value">{{ account.phone }}</dd>
+                      <button type="button" class="pago-movil__copy" [attr.aria-label]="'public.checkout.pago_movil_copy' | transloco" (click)="copy(account.phone)">
+                        <mat-icon>content_copy</mat-icon>
+                      </button>
+                    </div>
+                    <div class="pago-movil__row">
+                      <dt class="pago-movil__label">{{ 'public.checkout.pago_movil_document' | transloco }}</dt>
+                      <dd class="pago-movil__value">{{ account.document }}</dd>
+                      <button type="button" class="pago-movil__copy" [attr.aria-label]="'public.checkout.pago_movil_copy' | transloco" (click)="copy(account.document)">
+                        <mat-icon>content_copy</mat-icon>
+                      </button>
+                    </div>
+                  </dl>
+                </section>
+
+                <section class="pago-movil__step" [formGroup]="pagoMovilForm">
+                  <h3 class="pago-movil__title">
+                    <span class="pago-movil__number" aria-hidden="true">2</span>
+                    {{ 'public.checkout.pago_movil_step_confirm' | transloco }}
+                  </h3>
+                  <p class="pago-movil__text">{{ 'public.checkout.pago_movil_confirm_hint' | transloco }}</p>
+
+                  <div class="form-grid">
+                    <mat-form-field class="form-grid__wide" subscriptSizing="dynamic">
+                      <mat-label>{{ 'public.checkout.pago_movil_reference' | transloco }}</mat-label>
+                      <input matInput inputmode="numeric" autocomplete="off" maxlength="20" formControlName="reference" />
+                      <mat-hint>{{ 'public.checkout.pago_movil_reference_hint' | transloco }}</mat-hint>
+                      @if (pagoMovilForm.controls.reference.hasError('required')) {
+                        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+                      } @else {
+                        <mat-error>{{ 'public.checkout.pago_movil_invalid_reference' | transloco }}</mat-error>
+                      }
+                    </mat-form-field>
+                    <mat-form-field>
+                      <mat-label>{{ 'public.checkout.pago_movil_payer_bank' | transloco }}</mat-label>
+                      <mat-select formControlName="bankCode">
+                        @for (bank of banks; track bank.code) {
+                          <mat-option [value]="bank.code">{{ bank.code }} · {{ bank.name }}</mat-option>
+                        }
+                      </mat-select>
+                      <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field subscriptSizing="dynamic">
+                      <mat-label>{{ 'public.checkout.pago_movil_payer_phone' | transloco }}</mat-label>
+                      <input matInput type="tel" autocomplete="tel" placeholder="04141234567" formControlName="phone" />
+                      @if (pagoMovilForm.controls.phone.hasError('required')) {
+                        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+                      } @else {
+                        <mat-error>{{ 'public.checkout.pago_movil_invalid_phone' | transloco }}</mat-error>
+                      }
+                    </mat-form-field>
+                  </div>
+                </section>
+
+                <button type="button" mat-flat-button class="checkout__place tone--dark" [disabled]="!canPay() || pagoMovilForm.invalid" (click)="submitPagoMovilOrder()">
+                  {{ 'public.checkout.pago_movil_submit' | transloco }}
                 </button>
               </div>
             } @else {

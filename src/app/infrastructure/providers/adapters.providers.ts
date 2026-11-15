@@ -2,6 +2,7 @@ import { Provider } from '@angular/core';
 import { AuthRepository } from '../../core/ports/auth.repository';
 import { ContentRepository } from '../../core/ports/content.repository';
 import { CartStoragePort } from '../../core/ports/cart-storage.port';
+import { MenuPreferencesStoragePort } from '../../core/ports/menu-preferences-storage.port';
 import { CartRepository } from '../../core/ports/cart.repository';
 import { CategoryRepository } from '../../core/ports/category.repository';
 import { CheckoutRepository } from '../../core/ports/checkout.repository';
@@ -35,6 +36,7 @@ import { HttpReferenceDataRepository } from '../http/http-reference-data.reposit
 import { HttpSettingsRepository } from '../http/http-settings.repository';
 import { PaypalPaymentGateway } from '../payments/paypal.payment-gateway';
 import { LocalCartStorage } from '../storage/local-cart.storage';
+import { LocalMenuPreferencesStorage } from '../storage/local-menu-preferences.storage';
 import { LocalSessionStorage } from '../storage/local-session.storage';
 
 /**
@@ -61,5 +63,6 @@ export function provideAdapters(apiUrl: string): Provider[] {
     { provide: SettingsRepository, useClass: HttpSettingsRepository },
     { provide: CartStoragePort, useClass: LocalCartStorage },
     { provide: SessionStoragePort, useClass: LocalSessionStorage },
+    { provide: MenuPreferencesStoragePort, useClass: LocalMenuPreferencesStorage },
   ];
 }

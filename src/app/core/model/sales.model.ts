@@ -38,6 +38,7 @@ export interface OrderItem {
 export const PaymentMethod = {
   PayPal: 'paypal',
   Binance: 'binance',
+  PagoMovil: 'pago_movil',
   Contact: 'contact',
 } as const;
 export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod];
@@ -67,11 +68,22 @@ export interface OrderShipping {
   details: ShippingDetails;
 }
 
+export interface PagoMovilPayment {
+  /** Bolívares the customer has to send, fixed when the order was placed. */
+  amountVes: number;
+  /** Bolívares per dollar used for that amount. */
+  rate: number;
+  bankCode: string;
+  /** Empty when the order is read with only its link (a guest). */
+  phone: string;
+}
+
 export interface OrderPayment {
   method: PaymentMethod;
   transactionId: string | null;
   payerEmail: string | null;
   contactChannel: ContactChannel | null;
+  pagoMovil?: PagoMovilPayment;
 }
 
 export interface OrderTotals {

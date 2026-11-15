@@ -1,65 +1,129 @@
-<aside class="sidebar-menu" [class.sidebar-menu--open]="menuOpen()">
+<aside class="sidebar-menu" [class.sidebar-menu--open]="drawerOpen()">
   <div class="sidebar-menu__bar">
     <a class="sidebar-menu__brand" routerLink="/backoffice/dashboard">
-      <cs-brand-logo tone="light" size="md" />
+      <cs-brand-logo class="sidebar-menu__logo" tone="light" size="md" />
+      <span class="sidebar-menu__monogram" aria-hidden="true">B</span>
     </a>
     <button
+      #drawerToggle
       type="button"
-      mat-icon-button
-      class="sidebar-menu__toggle"
+      class="sidebar-menu__drawer-toggle"
       aria-controls="backoffice-menu"
-      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-expanded]="drawerOpen()"
       [attr.aria-label]="'backoffice.menu.navigation' | transloco"
-      (click)="toggleMenu()"
+      (click)="toggleDrawer()"
     >
-      <mat-icon>{{ menuOpen() ? 'close' : 'menu' }}</mat-icon>
+      <mat-icon>{{ drawerOpen() ? 'close' : 'menu' }}</mat-icon>
     </button>
   </div>
 
-  <div class="sidebar-menu__panel" id="backoffice-menu" (click)="closeOnNavigate($event)">
-  <nav class="sidebar-menu__nav" [attr.aria-label]="'backoffice.menu.navigation' | transloco">
-    <a
-      class="sidebar-menu__link"
-      routerLink="/backoffice/dashboard"
-      routerLinkActive="sidebar-menu__link--active"
-    >
-      <mat-icon>dashboard</mat-icon>
-      <span>{{ 'backoffice.menu.dashboard' | transloco }}</span>
-    </a>
+  <div class="sidebar-menu__backdrop" aria-hidden="true" (click)="closeDrawer()"></div>
 
-    @for (group of groups; track group.labelKey) {
-      <details class="sidebar-menu__group" open>
-        <summary class="sidebar-menu__group-title">
-          <mat-icon>{{ group.icon }}</mat-icon>
-          <span>{{ group.labelKey | transloco }}</span>
-          <mat-icon class="sidebar-menu__chevron">expand_more</mat-icon>
-        </summary>
-        @for (item of group.items; track item.route) {
-          <a
-            class="sidebar-menu__link sidebar-menu__link--nested"
-            [routerLink]="item.route"
-            routerLinkActive="sidebar-menu__link--active"
-            [routerLinkActiveOptions]="{ exact: item.exact }"
+  <div class="sidebar-menu__panel" id="backoffice-menu">
+    <nav class="sidebar-menu__nav" [attr.aria-label]="'backoffice.menu.navigation' | transloco">
+      @let home = dashboard();
+      <a
+        #firstLink
+        class="sidebar-menu__link"
+        [class.sidebar-menu__link--active]="home.active"
+        [routerLink]="home.route"
+        [attr.aria-current]="home.active ? 'page' : null"
+        [matTooltip]="home.labelKey | transloco"
+        matTooltipPosition="right"
+        [matTooltipDisabled]="!compact()"
+      >
+        <mat-icon class="sidebar-menu__icon">{{ home.icon }}</mat-icon>
+        <span class="sidebar-menu__label">{{ home.labelKey | transloco }}</span>
+      </a>
+
+      @for (group of groups(); track group.id) {
+        <section class="sidebar-menu__group" [class.sidebar-menu__group--active]="group.active">
+          <button
+            type="button"
+            class="sidebar-menu__group-title"
+            [attr.aria-expanded]="group.expanded"
+            [attr.aria-controls]="'menu-group-' + group.id"
+            (click)="toggleGroup(group.id)"
           >
-            <mat-icon>{{ item.icon }}</mat-icon>
-            <span>{{ item.labelKey | transloco }}</span>
-          </a>
-        }
-      </details>
-    }
-  </nav>
+            <mat-icon class="sidebar-menu__icon">{{ group.icon }}</mat-icon>
+            <span class="sidebar-menu__label">{{ group.labelKey | transloco }}</span>
+            <mat-icon class="sidebar-menu__chevron">expand_more</mat-icon>
+          </button>
 
-  <div class="sidebar-menu__footer">
-    @if (user(); as current) {
-      <p class="sidebar-menu__user">{{ current.displayName }}</p>
-    }
-    <div class="sidebar-menu__footer-row">
-      <a class="sidebar-menu__footer-link" routerLink="/">{{ 'backoffice.menu.view_shop' | transloco }}</a>
+          <div
+            class="sidebar-menu__group-body"
+            [class.sidebar-menu__group-body--open]="group.expanded"
+            [id]="'menu-group-' + group.id"
+            [attr.inert]="group.expanded ? null : ''"
+          >
+            <div class="sidebar-menu__group-items">
+              @for (item of group.items; track item.route) {
+                <a
+                  class="sidebar-menu__link sidebar-menu__link--nested"
+                  [class.sidebar-menu__link--active]="item.active"
+                  [routerLink]="item.route"
+                  [attr.aria-current]="item.active ? 'page' : null"
+                  [matTooltip]="(group.labelKey | transloco) + ' · ' + (item.labelKey | transloco)"
+                  matTooltipPosition="right"
+                  [matTooltipDisabled]="!compact()"
+                >
+                  <mat-icon class="sidebar-menu__icon">{{ item.icon }}</mat-icon>
+                  <span class="sidebar-menu__label">{{ item.labelKey | transloco }}</span>
+                </a>
+              }
+            </div>
+          </div>
+        </section>
+      }
+    </nav>
+
+    <div class="sidebar-menu__footer">
+      @let compactLabel = (compact() ? 'backoffice.menu.expand_menu' : 'backoffice.menu.collapse_menu') | transloco;
+      <button
+        type="button"
+        class="sidebar-menu__compact-toggle"
+        [attr.aria-label]="compactLabel"
+        [attr.aria-pressed]="compact()"
+        [matTooltip]="compactLabel"
+        matTooltipPosition="right"
+        (click)="toggleCompact()"
+      >
+        <mat-icon class="sidebar-menu__icon sidebar-menu__compact-icon">keyboard_double_arrow_left</mat-icon>
+      </button>
+
+      @if (user(); as current) {
+        <div class="sidebar-menu__user">
+          <span class="sidebar-menu__avatar" aria-hidden="true">{{ initials() }}</span>
+          <span class="sidebar-menu__user-text">
+            <span class="sidebar-menu__user-name">{{ current.displayName }}</span>
+            <span class="sidebar-menu__user-role">{{ 'public.profile.role.' + current.role | transloco }}</span>
+          </span>
+        </div>
+      }
+
+      <div class="sidebar-menu__actions">
+        <a
+          class="sidebar-menu__action"
+          routerLink="/"
+          [matTooltip]="'backoffice.menu.view_shop' | transloco"
+          matTooltipPosition="right"
+          [matTooltipDisabled]="!compact()"
+        >
+          <mat-icon class="sidebar-menu__icon">storefront</mat-icon>
+          <span class="sidebar-menu__label">{{ 'backoffice.menu.view_shop' | transloco }}</span>
+        </a>
+        <button
+          type="button"
+          class="sidebar-menu__action"
+          [matTooltip]="'backoffice.menu.logout' | transloco"
+          matTooltipPosition="right"
+          [matTooltipDisabled]="!compact()"
+          (click)="logout()"
+        >
+          <mat-icon class="sidebar-menu__icon">logout</mat-icon>
+          <span class="sidebar-menu__label">{{ 'backoffice.menu.logout' | transloco }}</span>
+        </button>
+      </div>
     </div>
-    <button type="button" mat-stroked-button class="tone--inverse sidebar-menu__logout" (click)="logout()">
-      <mat-icon>logout</mat-icon>
-      {{ 'backoffice.menu.logout' | transloco }}
-    </button>
-  </div>
   </div>
 </aside>

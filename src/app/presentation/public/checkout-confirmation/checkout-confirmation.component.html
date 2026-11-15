@@ -19,9 +19,7 @@
         </span>
       </div>
       <h1 class="confirmation__title">{{ 'public.confirmation.title' | transloco }}</h1>
-      <p class="confirmation__subtitle">
-        {{ (isContactOrder() ? 'public.confirmation.subtitle_contact' : 'public.confirmation.subtitle_paid') | transloco }}
-      </p>
+      <p class="confirmation__subtitle">{{ subtitleKey() | transloco }}</p>
 
       <dl class="confirmation__details">
         <dt class="confirmation__term">{{ 'public.confirmation.order_number' | transloco }}</dt>
@@ -33,6 +31,10 @@
           @if (payment.transactionId) {
             <dt class="confirmation__term">{{ 'public.confirmation.transaction' | transloco }}</dt>
             <dd class="confirmation__value">{{ payment.transactionId }}</dd>
+          }
+          @if (payment.pagoMovil; as pagoMovil) {
+            <dt class="confirmation__term">{{ 'public.confirmation.pago_movil_amount' | transloco }}</dt>
+            <dd class="confirmation__value">{{ pagoMovil.amountVes | localizedBolivares: lang() }}</dd>
           }
           @if (payment.contactChannel) {
             <dt class="confirmation__term">{{ 'public.confirmation.contact_via' | transloco }}</dt>

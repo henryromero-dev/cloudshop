@@ -262,7 +262,26 @@
       "method_binance": "Binance Pay",
       "method_binance_hint": "Payez en crypto depuis votre application Binance. Le total est prélevé en USDT, à parité avec le dollar.",
       "binance_explainer": "Vous serez redirigé vers Binance pour payer. Ensuite vous revenez ici et votre commande est confirmée automatiquement.",
-      "pay_with_binance": "Payer avec Binance"
+      "pay_with_binance": "Payer avec Binance",
+      "method_pago_movil": "Pago Móvil",
+      "method_pago_movil_hint": "Payez en bolívares depuis l'application de votre banque. Vous envoyez l'argent, puis vous nous indiquez la référence.",
+      "pago_movil_steps": "Envoyez le montant exact par Pago Móvil depuis l’application de votre banque vers ce compte.",
+      "pago_movil_amount": "Montant à envoyer",
+      "pago_movil_bank": "Banque",
+      "pago_movil_phone": "Téléphone",
+      "pago_movil_document": "Pièce d’identité / RIF",
+      "pago_movil_reference": "Numéro de référence",
+      "pago_movil_reference_hint": "Le numéro de 4 à 20 chiffres affiché par votre banque après le virement.",
+      "pago_movil_payer_bank": "Banque depuis laquelle vous avez payé",
+      "pago_movil_payer_phone": "Téléphone depuis lequel vous avez payé",
+      "pago_movil_submit": "J'ai déjà payé",
+      "pago_movil_invalid_reference": "Saisissez de 4 à 20 chiffres.",
+      "pago_movil_invalid_phone": "Saisissez un mobile comme 04141234567.",
+      "pago_movil_step_send": "Faites le paiement",
+      "pago_movil_step_confirm": "Confirmez votre paiement",
+      "pago_movil_confirm_hint": "Saisissez les informations affichées par votre banque après le virement. Tous les champs sont obligatoires.",
+      "pago_movil_copy": "Copier",
+      "pago_movil_copied": "Copié"
     },
     "confirmation": {
       "title": "Merci !",
@@ -273,7 +292,9 @@
       "transaction": "ID de transaction",
       "contact_via": "Nous vous contacterons par",
       "ship_to": "Livrer à",
-      "not_found": "Nous n'avons pas trouvé cette commande."
+      "not_found": "Nous n'avons pas trouvé cette commande.",
+      "subtitle_pago_movil": "Votre commande est enregistrée. Nous confirmerons votre Pago Móvil dès que nous le verrons sur notre compte.",
+      "pago_movil_amount": "Montant envoyé"
     },
     "profile": {
       "title": "Mon profil",
@@ -438,7 +459,10 @@
       "texts": "Textes du site",
       "settings": "Paramètres",
       "notifications": "Notifications",
-      "magazine": "Magazine"
+      "magazine": "Magazine",
+      "pago_movil": "Pago Móvil",
+      "collapse_menu": "Icônes seules",
+      "expand_menu": "Afficher les noms"
     },
     "analytics": {
       "title": "Visites",
@@ -589,7 +613,11 @@
       "history": "Historique",
       "retired_items_hint": "Cette commande contient des articles de produits supprimés. Retirez ces lignes pour pouvoir enregistrer.",
       "stock_not_taken": "Le stock de cette commande n’a pas encore été déduit. Il l’est quand vous sortez la commande de « En attente » (par exemple vers « Payée »).",
-      "stock_held": "Cette commande retient du stock. Si vous l’annulez, les unités retournent en stock."
+      "stock_held": "Cette commande retient du stock. Si vous l’annulez, les unités retournent en stock.",
+      "pago_movil_amount": "Montant en bolívares",
+      "pago_movil_rate": "Taux utilisé (Bs. par USD)",
+      "pago_movil_bank": "A payé depuis la banque",
+      "pago_movil_phone": "A payé depuis le téléphone"
     },
     "order_status": {
       "pending": "En attente",
@@ -619,7 +647,8 @@
     "payment_method": {
       "paypal": "PayPal",
       "contact": "Contact pour payer",
-      "binance": "Binance Pay"
+      "binance": "Binance Pay",
+      "pago_movil": "Pago Móvil"
     },
     "content": {
       "title": "Textes du site",
@@ -684,7 +713,16 @@
       "notifications": "Notifications",
       "order_email": "E-mail pour les alertes d'achat",
       "order_email_hint": "Reçoit un avis à chaque achat. Vide : aucun avis.",
-      "saved": "Paramètres enregistrés."
+      "saved": "Paramètres enregistrés.",
+      "pago_movil": "Pago Móvil",
+      "pago_movil_hint": "Où les clients envoient l’argent. Les trois champs sont nécessaires pour proposer Pago Móvil au paiement.",
+      "pago_movil_bank": "Banque",
+      "pago_movil_phone": "Téléphone",
+      "pago_movil_document": "Pièce d’identité ou RIF",
+      "pago_movil_phone_error": "Utilisez un mobile comme 04141234567.",
+      "pago_movil_document_error": "Utilisez une pièce d’identité ou un RIF comme V12345678.",
+      "pago_movil_active": "Pago Móvil est proposé au paiement.",
+      "pago_movil_inactive": "Pas encore proposé : remplissez les trois champs."
     },
     "magazine": {
       "title": "Magazine",

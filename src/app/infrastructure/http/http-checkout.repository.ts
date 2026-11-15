@@ -7,6 +7,7 @@ import {
   CartItem,
   CheckoutConfig,
   ContactOrderCommand,
+  PagoMovilOrderCommand,
   PaypalPayment,
   PaypalPaymentCommand,
   Quote,
@@ -39,6 +40,10 @@ export class HttpCheckoutRepository extends CheckoutRepository {
 
   public placeContactOrder(command: ContactOrderCommand): Observable<Order> {
     return this.api.post<OrderDto>('/checkout/orders', command).pipe(map(toOrder));
+  }
+
+  public placePagoMovilOrder(command: PagoMovilOrderCommand): Observable<Order> {
+    return this.api.post<OrderDto>('/checkout/pago-movil/orders', command).pipe(map(toOrder));
   }
 
   public createPaypalPayment(command: PaypalPaymentCommand): Observable<PaypalPayment> {

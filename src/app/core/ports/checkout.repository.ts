@@ -5,6 +5,7 @@ import {
   CartItem,
   CheckoutConfig,
   ContactOrderCommand,
+  PagoMovilOrderCommand,
   PaypalPayment,
   PaypalPaymentCommand,
   Quote,
@@ -15,6 +16,7 @@ export abstract class CheckoutRepository {
   abstract getConfig(): Observable<CheckoutConfig>;
   abstract quote(items: CartItem[]): Observable<Quote>;
   abstract placeContactOrder(command: ContactOrderCommand): Observable<Order>;
+  abstract placePagoMovilOrder(command: PagoMovilOrderCommand): Observable<Order>;
   abstract createPaypalPayment(command: PaypalPaymentCommand): Observable<PaypalPayment>;
   abstract capturePaypalPayment(providerOrderId: string): Observable<Order>;
   abstract createBinancePayment(command: BinancePaymentCommand): Observable<BinancePayment>;

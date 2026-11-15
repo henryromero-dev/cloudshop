@@ -8,6 +8,7 @@ import { of } from 'rxjs';
 import { PaymentMethod } from '../../../core/model/sales.model';
 import { CheckoutRepository } from '../../../core/ports/checkout.repository';
 import { saveBlob } from '../../shared/utils/save-blob';
+import { LocalizedBolivaresPipe } from '../../shared/pipes/localized-bolivares.pipe';
 import { LocalizedCurrencyPipe } from '../../shared/pipes/localized-currency.pipe';
 import { LanguageService } from '../../shared/services/language.service';
 import { safeResource } from '../../../application/safe-resource';
@@ -29,7 +30,7 @@ const CONFETTI = Array.from({ length: CONFETTI_COUNT }, (_, index) => ({
   selector: 'cs-checkout-confirmation',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [RouterLink, MatButtonModule, MatIconModule, TranslocoPipe, LocalizedCurrencyPipe],
+  imports: [RouterLink, MatButtonModule, MatIconModule, TranslocoPipe, LocalizedCurrencyPipe, LocalizedBolivaresPipe],
   templateUrl: './checkout-confirmation.component.html',
   styleUrl: './checkout-confirmation.component.scss',
 })
@@ -62,4 +63,15 @@ export class CheckoutConfirmationComponent {
   public readonly isContactOrder = computed(
     () => this.current()?.payment?.method === PaymentMethod.Contact,
   );
+
+  public readonly subtitleKey = computed(() => {
+    switch (this.current()?.payment?.method) {
+      case PaymentMethod.Contact:
+        return 'public.confirmation.subtitle_contact';
+      case PaymentMethod.PagoMovil:
+        return 'public.confirmation.subtitle_pago_movil';
+      default:
+        return 'public.confirmation.subtitle_paid';
+    }
+  });
 }

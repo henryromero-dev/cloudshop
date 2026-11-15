@@ -120,6 +120,13 @@ export const routes: Routes = [
           import('../presentation/backoffice/settings/settings.component').then((m) => m.SettingsComponent),
       },
       {
+        path: 'pago-movil',
+        loadComponent: () =>
+          import('../presentation/backoffice/pago-movil/pago-movil-settings.component').then(
+            (m) => m.PagoMovilSettingsComponent,
+          ),
+      },
+      {
         path: 'content',
         loadComponent: () =>
           import('../presentation/backoffice/content/content-manager.component').then(

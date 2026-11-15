@@ -18,6 +18,7 @@ import { ProductRepository, ProductVariantOption } from '../../../../core/ports/
 import { LoadingOverlayComponent } from '../../../shared/components/loading-overlay/loading-overlay.component';
 import { saveBlob } from '../../../shared/utils/save-blob';
 import { ORDER_STATUS_BADGE } from '../../../shared/utils/order-status-badge';
+import { LocalizedBolivaresPipe } from '../../../shared/pipes/localized-bolivares.pipe';
 import { LocalizedCurrencyPipe } from '../../../shared/pipes/localized-currency.pipe';
 import { LocalizedDatePipe } from '../../../shared/pipes/localized-date.pipe';
 import { LanguageService } from '../../../shared/services/language.service';
@@ -50,6 +51,7 @@ interface ItemRow {
     TranslocoPipe,
     LoadingOverlayComponent,
     LocalizedCurrencyPipe,
+    LocalizedBolivaresPipe,
     LocalizedDatePipe,
   ],
   templateUrl: './order-form.component.html',

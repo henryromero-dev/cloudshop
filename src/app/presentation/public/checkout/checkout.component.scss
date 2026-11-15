@@ -250,3 +250,138 @@
   font-size: $font-size-sm;
   color: $color-error;
 }
+
+.pago-movil {
+  @include flex-column($spacing-md);
+  padding-top: $spacing-sm;
+
+  .form-grid {
+    row-gap: $spacing-md;
+  }
+
+  &__step {
+    @include flex-column($spacing-sm);
+    padding: $spacing-md;
+    background: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+  }
+
+  &__title {
+    @include flex-row($spacing-sm);
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-ink;
+  }
+
+  &__number {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    color: $color-white;
+    background: $color-ink;
+    border-radius: $radius-round;
+  }
+
+  &__text {
+    margin: 0;
+    line-height: 1.55;
+    color: $color-text-muted;
+  }
+
+  &__amount {
+    @include flex-row($spacing-md);
+    justify-content: space-between;
+    padding: $spacing-md;
+    background: $color-primary-soft;
+    border-radius: $radius-md;
+  }
+
+  &__amount-value {
+    display: block;
+    margin-top: $spacing-2xs;
+    font-family: $font-family-display;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-black;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: $color-primary-dark;
+
+    @include respond-below($breakpoint-sm) {
+      font-size: $font-size-xl;
+    }
+  }
+
+  &__label {
+    display: block;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $color-text-light;
+  }
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(72px, 110px) minmax(0, 1fr) auto;
+    gap: $spacing-sm;
+    align-items: center;
+    padding: $spacing-2xs $spacing-xs $spacing-2xs $spacing-md;
+
+    & + & {
+      border-top: 1px solid $color-border;
+    }
+  }
+
+  &__value {
+    margin: 0;
+    font-weight: $font-weight-semibold;
+    color: $color-text;
+    overflow-wrap: anywhere;
+  }
+
+  &__copy {
+    @include button-reset;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: $color-text-muted;
+    border-radius: $radius-md;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+
+    &:hover {
+      color: $color-ink;
+      background: rgba($color-ink, 0.06);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
+    }
+
+    mat-icon {
+      width: 20px;
+      height: 20px;
+      font-size: 20px;
+    }
+  }
+}

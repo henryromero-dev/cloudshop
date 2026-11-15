@@ -262,7 +262,26 @@
       "method_binance": "Binance Pay",
       "method_binance_hint": "Paga con cripto desde tu app de Binance. El total se cobra en USDT, uno a uno con el dólar.",
       "binance_explainer": "Te llevaremos a Binance para pagar. Al terminar vuelves aquí y tu pedido se confirma automáticamente.",
-      "pay_with_binance": "Pagar con Binance"
+      "pay_with_binance": "Pagar con Binance",
+      "method_pago_movil": "Pago Móvil",
+      "method_pago_movil_hint": "Paga en bolívares desde la app de tu banco. Envías el dinero y luego nos indicas la referencia.",
+      "pago_movil_steps": "Envía el monto exacto por Pago Móvil desde la app de tu banco a esta cuenta.",
+      "pago_movil_amount": "Monto a enviar",
+      "pago_movil_bank": "Banco",
+      "pago_movil_phone": "Teléfono",
+      "pago_movil_document": "Cédula / RIF",
+      "pago_movil_reference": "Número de referencia",
+      "pago_movil_reference_hint": "El número de 4 a 20 dígitos que muestra tu banco tras la transferencia.",
+      "pago_movil_payer_bank": "Banco desde el que pagaste",
+      "pago_movil_payer_phone": "Teléfono desde el que pagaste",
+      "pago_movil_submit": "Ya pagué",
+      "pago_movil_invalid_reference": "Escribe de 4 a 20 dígitos.",
+      "pago_movil_invalid_phone": "Escribe un móvil como 04141234567.",
+      "pago_movil_step_send": "Haz el pago",
+      "pago_movil_step_confirm": "Confirma tu pago",
+      "pago_movil_confirm_hint": "Escribe los datos que te muestra tu banco tras la transferencia. Todos los campos son obligatorios.",
+      "pago_movil_copy": "Copiar",
+      "pago_movil_copied": "Copiado"
     },
     "confirmation": {
       "title": "¡Gracias!",
@@ -273,7 +292,9 @@
       "transaction": "ID de transacción",
       "contact_via": "Te contactaremos por",
       "ship_to": "Enviar a",
-      "not_found": "No encontramos ese pedido."
+      "not_found": "No encontramos ese pedido.",
+      "subtitle_pago_movil": "Tu pedido está registrado. Confirmaremos tu Pago Móvil en cuanto lo veamos en nuestra cuenta.",
+      "pago_movil_amount": "Monto enviado"
     },
     "profile": {
       "title": "Mi perfil",
@@ -438,7 +459,10 @@
       "texts": "Textos del sitio",
       "settings": "Ajustes",
       "notifications": "Notificaciones",
-      "magazine": "Revista"
+      "magazine": "Revista",
+      "pago_movil": "Pago Móvil",
+      "collapse_menu": "Solo iconos",
+      "expand_menu": "Mostrar nombres"
     },
     "analytics": {
       "title": "Visitas",
@@ -589,7 +613,11 @@
       "history": "Historial",
       "retired_items_hint": "Este pedido contiene artículos de productos que fueron eliminados. Quita esas líneas para poder guardar.",
       "stock_not_taken": "El stock de este pedido todavía no se ha descontado. Se descuenta cuando sacas el pedido de Pendiente (por ejemplo a Pagado).",
-      "stock_held": "Este pedido tiene stock descontado. Si lo cancelas, las unidades vuelven al stock."
+      "stock_held": "Este pedido tiene stock descontado. Si lo cancelas, las unidades vuelven al stock.",
+      "pago_movil_amount": "Monto en bolívares",
+      "pago_movil_rate": "Tasa usada (Bs. por USD)",
+      "pago_movil_bank": "Pagó desde el banco",
+      "pago_movil_phone": "Pagó desde el teléfono"
     },
     "order_status": {
       "pending": "Pendiente",
@@ -619,7 +647,8 @@
     "payment_method": {
       "paypal": "PayPal",
       "contact": "Contactar para pagar",
-      "binance": "Binance Pay"
+      "binance": "Binance Pay",
+      "pago_movil": "Pago Móvil"
     },
     "content": {
       "title": "Textos del sitio",
@@ -684,7 +713,16 @@
       "notifications": "Notificaciones",
       "order_email": "Correo para avisos de compra",
       "order_email_hint": "Recibe un aviso por cada compra. Vacío: sin avisos.",
-      "saved": "Ajustes guardados."
+      "saved": "Ajustes guardados.",
+      "pago_movil": "Pago Móvil",
+      "pago_movil_hint": "Donde los clientes envían el dinero. Hacen falta los tres campos para ofrecer Pago Móvil en el checkout.",
+      "pago_movil_bank": "Banco",
+      "pago_movil_phone": "Teléfono",
+      "pago_movil_document": "Cédula o RIF",
+      "pago_movil_phone_error": "Usa un móvil como 04141234567.",
+      "pago_movil_document_error": "Usa una cédula o RIF como V12345678.",
+      "pago_movil_active": "Pago Móvil se ofrece en el checkout.",
+      "pago_movil_inactive": "Aún no se ofrece: completa los tres campos."
     },
     "magazine": {
       "title": "Revista",

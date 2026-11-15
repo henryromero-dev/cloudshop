@@ -262,7 +262,26 @@
       "method_binance": "Binance Pay",
       "method_binance_hint": "Pay with crypto from your Binance app. The total is charged in USDT, one to one with the dollar.",
       "binance_explainer": "You will be taken to Binance to pay. When you finish, you come back here and your order is confirmed automatically.",
-      "pay_with_binance": "Pay with Binance"
+      "pay_with_binance": "Pay with Binance",
+      "method_pago_movil": "Pago Móvil",
+      "method_pago_movil_hint": "Pay in bolívares from your bank app. You send the money, then tell us the reference.",
+      "pago_movil_steps": "Send the exact amount with Pago Móvil from your bank app to this account.",
+      "pago_movil_amount": "Amount to send",
+      "pago_movil_bank": "Bank",
+      "pago_movil_phone": "Phone",
+      "pago_movil_document": "ID / RIF",
+      "pago_movil_reference": "Reference number",
+      "pago_movil_reference_hint": "The 4 to 20 digit number your bank shows after the transfer.",
+      "pago_movil_payer_bank": "Bank you paid from",
+      "pago_movil_payer_phone": "Phone you paid from",
+      "pago_movil_submit": "I already paid",
+      "pago_movil_invalid_reference": "Enter 4 to 20 digits.",
+      "pago_movil_invalid_phone": "Enter a mobile number like 04141234567.",
+      "pago_movil_step_send": "Make the payment",
+      "pago_movil_step_confirm": "Confirm your payment",
+      "pago_movil_confirm_hint": "Enter the details your bank shows after the transfer. All fields are required.",
+      "pago_movil_copy": "Copy",
+      "pago_movil_copied": "Copied"
     },
     "confirmation": {
       "title": "Thank you!",
@@ -273,7 +292,9 @@
       "transaction": "Transaction ID",
       "contact_via": "We will contact you via",
       "ship_to": "Ship to",
-      "not_found": "We could not find that order."
+      "not_found": "We could not find that order.",
+      "subtitle_pago_movil": "Your order is registered. We will confirm your Pago Móvil as soon as we see it in our account.",
+      "pago_movil_amount": "Amount sent"
     },
     "profile": {
       "title": "My profile",
@@ -438,7 +459,10 @@
       "texts": "Site texts",
       "settings": "Settings",
       "notifications": "Notifications",
-      "magazine": "Magazine"
+      "magazine": "Magazine",
+      "pago_movil": "Pago Móvil",
+      "collapse_menu": "Icons only",
+      "expand_menu": "Show labels"
     },
     "analytics": {
       "title": "Visits",
@@ -589,7 +613,11 @@
       "history": "History",
       "retired_items_hint": "This order contains items of products that were removed. Remove those lines to be able to save.",
       "stock_not_taken": "The stock of this order has not been taken yet. It is taken when you move the order out of Pending (for example to Paid).",
-      "stock_held": "This order holds stock. If you cancel it, the units go back to stock."
+      "stock_held": "This order holds stock. If you cancel it, the units go back to stock.",
+      "pago_movil_amount": "Amount in bolívares",
+      "pago_movil_rate": "Rate used (Bs. per USD)",
+      "pago_movil_bank": "Paid from bank",
+      "pago_movil_phone": "Paid from phone"
     },
     "order_status": {
       "pending": "Pending",
@@ -619,7 +647,8 @@
     "payment_method": {
       "paypal": "PayPal",
       "contact": "Contact to pay",
-      "binance": "Binance Pay"
+      "binance": "Binance Pay",
+      "pago_movil": "Pago Móvil"
     },
     "content": {
       "title": "Site texts",
@@ -684,7 +713,16 @@
       "notifications": "Notifications",
       "order_email": "Email for purchase alerts",
       "order_email_hint": "Gets a notice for each purchase. Empty: no notices.",
-      "saved": "Settings saved."
+      "saved": "Settings saved.",
+      "pago_movil": "Pago Móvil",
+      "pago_movil_hint": "Where customers send the money. All three fields are needed to offer Pago Móvil at checkout.",
+      "pago_movil_bank": "Bank",
+      "pago_movil_phone": "Phone",
+      "pago_movil_document": "ID or RIF",
+      "pago_movil_phone_error": "Use a mobile number like 04141234567.",
+      "pago_movil_document_error": "Use an ID or RIF like V12345678.",
+      "pago_movil_active": "Pago Móvil is offered at checkout.",
+      "pago_movil_inactive": "Not offered yet: fill in the three fields."
     },
     "magazine": {
       "title": "Magazine",

@@ -10,7 +10,7 @@
   }
 
   &__sidebar {
-    flex: 0 0 $sidebar-width;
+    flex: 0 0 auto;
 
     @include respond-below($breakpoint-md) {
       display: block;

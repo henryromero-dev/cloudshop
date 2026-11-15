@@ -279,6 +279,16 @@
               <dt class="order-form__term">{{ 'backoffice.order.payer' | transloco }}</dt>
               <dd class="order-form__value">{{ payment.payerEmail }}</dd>
             }
+            @if (payment.pagoMovil; as pagoMovil) {
+              <dt class="order-form__term">{{ 'backoffice.order.pago_movil_amount' | transloco }}</dt>
+              <dd class="order-form__value">{{ pagoMovil.amountVes | localizedBolivares: lang() }}</dd>
+              <dt class="order-form__term">{{ 'backoffice.order.pago_movil_rate' | transloco }}</dt>
+              <dd class="order-form__value">{{ pagoMovil.rate }}</dd>
+              <dt class="order-form__term">{{ 'backoffice.order.pago_movil_bank' | transloco }}</dt>
+              <dd class="order-form__value">{{ pagoMovil.bankCode }}</dd>
+              <dt class="order-form__term">{{ 'backoffice.order.pago_movil_phone' | transloco }}</dt>
+              <dd class="order-form__value">{{ pagoMovil.phone }}</dd>
+            }
             @if (payment.contactChannel) {
               <dt class="order-form__term">{{ 'public.checkout.contact_channel' | transloco }}</dt>
               <dd class="order-form__value">{{ 'public.checkout.channel.' + payment.contactChannel | transloco }}</dd>
