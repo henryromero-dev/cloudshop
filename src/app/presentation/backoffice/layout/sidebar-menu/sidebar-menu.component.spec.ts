@@ -69,6 +69,12 @@ describe('SidebarMenuComponent', () => {
     expect(queryAll(fixture, 'a.sidebar-menu__link')).toHaveLength(links);
   });
 
+  it('has the reviews right below the categories', () => {
+    const ids = MENU_GROUPS.map((group) => group.id);
+
+    expect(ids.indexOf('reviews')).toBe(ids.indexOf('categories') + 1);
+  });
+
   it('greets with the initials and role of whoever is signed in', async () => {
     const fixture = await create();
 
