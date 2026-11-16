@@ -68,12 +68,6 @@ export const MENU_GROUPS: readonly MenuGroup[] = [
     ],
   },
   {
-    id: 'reviews',
-    labelKey: 'backoffice.menu.reviews',
-    icon: 'reviews',
-    items: [{ labelKey: 'backoffice.menu.list', icon: 'list_alt', route: '/backoffice/reviews', match: ['/backoffice/reviews'] }],
-  },
-  {
     id: 'categories',
     labelKey: 'backoffice.menu.categories',
     icon: 'category',
@@ -86,6 +80,12 @@ export const MENU_GROUPS: readonly MenuGroup[] = [
         match: ['/backoffice/categories', '/backoffice/category/*'],
       },
     ],
+  },
+  {
+    id: 'reviews',
+    labelKey: 'backoffice.menu.reviews',
+    icon: 'reviews',
+    items: [{ labelKey: 'backoffice.menu.list', icon: 'list_alt', route: '/backoffice/reviews', match: ['/backoffice/reviews'] }],
   },
   {
     id: 'users',
