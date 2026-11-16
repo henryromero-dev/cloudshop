@@ -14,10 +14,14 @@
 
     <mat-form-field>
       <mat-label>{{ 'auth.login.password' | transloco }}</mat-label>
-      <input matInput type="password" autocomplete="current-password" formControlName="password" />
-      <mat-icon matSuffix>lock_outline</mat-icon>
+      <input matInput type="password" autocomplete="current-password" formControlName="password" #pwd />
+      <cs-password-toggle matSuffix [field]="pwd" />
       <mat-error>{{ 'validation.required' | transloco }}</mat-error>
     </mat-form-field>
+
+    @if (canRecoverPassword()) {
+      <a class="auth-page__forgot" routerLink="/forgot-password">{{ 'auth.login.forgot' | transloco }}</a>
+    }
 
     @if (errorKey(); as key) {
       <p class="auth-page__error" role="alert">{{ key | transloco }}</p>

@@ -1,0 +1,51 @@
+@use 'styles/index' as *;
+
+:host {
+  display: inline-block;
+}
+
+.wishlist-button {
+  @include button-reset;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: $color-ink;
+  background: transparent;
+  border-radius: 50%;
+  transition: color 0.15s ease;
+
+  /* No box behind the heart: a light halo keeps it readable over any picture. */
+  mat-icon {
+    filter: drop-shadow(0 0 2px rgba($color-white, 0.95)) drop-shadow(0 0 5px rgba($color-white, 0.7));
+  }
+
+  &:hover {
+    color: $color-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+
+  &--outlined {
+    width: 52px;
+    height: 52px;
+    background: $color-white;
+    border: 1px solid $color-input-border;
+    border-radius: var(--panel-radius, #{$radius-sm});
+
+    mat-icon {
+      filter: none;
+    }
+
+    &:hover {
+      border-color: $color-primary;
+    }
+  }
+
+  &--saved {
+    color: $color-primary;
+  }
+}

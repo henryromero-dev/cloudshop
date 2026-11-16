@@ -1,7 +1,7 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { AuthConfig, Credentials, RegisterCommand, Session, TextCaptchaChallenge, UserRole } from '../../core/model/auth.model';
+import { AuthConfig, ChangePasswordCommand, Credentials, ResetPasswordCommand, RegisterCommand, Session, TextCaptchaChallenge, UserRole } from '../../core/model/auth.model';
 import { AuthRepository } from '../../core/ports/auth.repository';
 import { SessionStoragePort } from '../../core/ports/token-storage.port';
 
@@ -25,6 +25,21 @@ export class AuthStore {
 
   public login(credentials: Credentials): Observable<Session> {
     return this.repository.login(credentials).pipe(tap((session) => this.open(session)));
+  }
+
+  /** The session goes on: the access token does not depend on the password. */
+  public changePassword(command: ChangePasswordCommand): Observable<void> {
+    return this.repository.changePassword(command);
+  }
+
+  /** Asks for a code to be sent by email. It never says whether the account exists. */
+  public requestPasswordReset(login: string): Observable<void> {
+    return this.repository.requestPasswordReset(login);
+  }
+
+  /** Chooses a new password with the code. It does not sign anyone in: the next step is the login. */
+  public resetPassword(command: ResetPasswordCommand): Observable<void> {
+    return this.repository.resetPassword(command);
   }
 
   public config(): Observable<AuthConfig> {

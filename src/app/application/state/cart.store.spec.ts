@@ -33,8 +33,20 @@ class FakeAuthRepository extends AuthRepository {
   public register(command: RegisterCommand): Observable<Session> {
     return of(sessionFor(command.username));
   }
+  public changePassword(): Observable<void> {
+    return of(undefined);
+  }
+
+  public requestPasswordReset(): Observable<void> {
+    return of(undefined);
+  }
+
+  public resetPassword(): Observable<void> {
+    return of(undefined);
+  }
+
   public getConfig(): Observable<AuthConfig> {
-    return of({ captchaSiteKey: null, textCaptcha: false });
+    return of({ captchaSiteKey: null, textCaptcha: false, passwordReset: false });
   }
 
   public getTextCaptcha(): Observable<TextCaptchaChallenge> {

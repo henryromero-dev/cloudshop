@@ -6,6 +6,7 @@ import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthStore } from '../../../application/state/auth.store';
 import { CartStore } from '../../../application/state/cart.store';
+import { WishlistStore } from '../../../application/state/wishlist.store';
 import { Category, Color, Product, Size, Variant } from '../../../core/model/catalog.model';
 import { CategoryRepository } from '../../../core/ports/category.repository';
 import { ProductRepository } from '../../../core/ports/product.repository';
@@ -81,6 +82,7 @@ describe('ProductDetailComponent', () => {
         provideRouter([]),
         { provide: ProductRepository, useValue: { getPublishedById } },
         { provide: CategoryRepository, useValue: { listAll: () => of(categories) } },
+        { provide: WishlistStore, useValue: { has: () => false, toggle: vi.fn(), count: signal(0), products: signal([]), loaded: signal(true), load: vi.fn() } },
         { provide: CartStore, useValue: { add } },
         { provide: CartToastService, useValue: { show } },
         { provide: AuthStore, useValue: { isAuthenticated: signal(false) } },
@@ -152,6 +154,13 @@ describe('ProductDetailComponent', () => {
 
       expect(block()).toBeNull();
     });
+  });
+
+  it('has the heart to save the product next to the button that adds it to the bag', async () => {
+    const fixture = await open();
+
+    expect(fixture.nativeElement.querySelector('.product-page__buy .product-page__add')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.product-page__buy cs-wishlist-button button')).not.toBeNull();
   });
 
   it('has the reviews of the product at the bottom of the page', async () => {

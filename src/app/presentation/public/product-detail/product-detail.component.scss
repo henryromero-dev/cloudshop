@@ -179,7 +179,13 @@
     }
   }
 
+  &__buy {
+    display: flex;
+    gap: $spacing-sm;
+  }
+
   &__add {
+    flex: 1;
     height: 52px;
   }
 

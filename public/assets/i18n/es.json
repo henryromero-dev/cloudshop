@@ -96,7 +96,11 @@
       "store_closed": "La tienda está en construcción y no está tomando pedidos en este momento. Inténtalo más tarde.",
       "chat_closed": "Este pedido está cerrado, así que el chat es de solo lectura.",
       "chat_unavailable": "Solo los pedidos hechos con una cuenta tienen chat.",
-      "message_empty": "Escribe un mensaje o adjunta una imagen."
+      "message_empty": "Escribe un mensaje o adjunta una imagen.",
+      "wishlist_full": "Tu lista de deseos está llena (hasta 200 productos). Quita alguno para guardar más.",
+      "current_password_incorrect": "La contraseña actual no es correcta.",
+      "password_unchanged": "La nueva contraseña tiene que ser distinta de la actual.",
+      "invalid_reset_code": "El código no es correcto o ya venció."
     },
     "file_too_large": "La imagen es demasiado grande. Elige una más pequeña.",
     "not_found": "Ese registro ya no existe."
@@ -151,7 +155,8 @@
       "backoffice": "Backoffice",
       "account": "Cuenta",
       "register": "Registrarse",
-      "magazine": "Revista"
+      "magazine": "Revista",
+      "wishlist": "Lista de deseos"
     },
     "home": {
       "hero_alt": "Look de la nueva temporada de Baddies",
@@ -313,6 +318,18 @@
       "role": {
         "admin": "Administrador",
         "customer": "Cliente"
+      },
+      "password": {
+        "title": "Seguridad",
+        "hint": "Elige una contraseña de al menos {{min}} caracteres. Seguirás con la sesión abierta en este dispositivo.",
+        "current": "Contraseña actual",
+        "new": "Nueva contraseña",
+        "confirm": "Repite la nueva contraseña",
+        "mismatch": "Las contraseñas no coinciden.",
+        "unchanged": "La nueva contraseña tiene que ser distinta de la actual.",
+        "incorrect": "Esa no es tu contraseña actual.",
+        "submit": "Cambiar contraseña",
+        "changed": "Contraseña cambiada."
       }
     },
     "binance": {
@@ -438,7 +455,8 @@
       "back_to_shop": "Volver a la tienda",
       "title": "Iniciar sesión",
       "no_account": "¿Eres nuevo?",
-      "create_account": "Crear una cuenta"
+      "create_account": "Crear una cuenta",
+      "forgot": "¿Olvidaste tu contraseña?"
     },
     "register": {
       "title": "Crea tu cuenta",
@@ -457,6 +475,33 @@
       "text_captcha_refresh": "Cambiar imagen",
       "text_captcha_failed": "Los caracteres no coinciden. Inténtalo con la nueva imagen.",
       "text_captcha_load_error": "No se pudo cargar la imagen de verificación. Inténtalo de nuevo."
+    },
+    "forgot": {
+      "checking": "Un momento…",
+      "title": "Recupera tu contraseña",
+      "intro": "Escribe tu correo o tu usuario y te enviamos un código de seis dígitos.",
+      "login": "Correo o usuario",
+      "send": "Enviar el código",
+      "sending": "Enviando…",
+      "back_to_login": "Volver a iniciar sesión",
+      "unavailable": "La recuperación de la contraseña por correo no está disponible ahora. Contacta con la tienda.",
+      "code_title": "Introduce el código",
+      "code_hint": "Si existe una cuenta para {{login}}, le enviamos un código. Vale durante 15 minutos. Mira también la carpeta de spam.",
+      "code": "Código",
+      "code_required": "Escribe los {{length}} dígitos del código.",
+      "code_invalid": "El código no es correcto o ya venció.",
+      "new_password": "Nueva contraseña",
+      "confirm_password": "Repite la nueva contraseña",
+      "mismatch": "Las contraseñas no coinciden.",
+      "submit": "Cambiar contraseña",
+      "submitting": "Cambiando…",
+      "resend": "Enviar otro código",
+      "resend_in": "Enviar otro código en {{seconds}} s",
+      "resent": "Te enviamos otro código.",
+      "other_account": "Usar otro correo",
+      "done_title": "Contraseña cambiada",
+      "done_text": "Ya puedes iniciar sesión con tu nueva contraseña.",
+      "go_login": "Iniciar sesión"
     }
   },
   "backoffice": {
@@ -1055,5 +1100,20 @@
     "only_stars": "Mostrando solo reseñas de {{count}} estrellas",
     "clear_filter": "Ver todas",
     "filter_by": "Ver solo reseñas de {{count}} estrellas"
+  },
+  "wishlist": {
+    "title": "Lista de deseos",
+    "subtitle": "Lo que guardaste para volver a verlo. Quita el corazón para sacarlo de la lista.",
+    "empty": "Todavía no guardaste nada.",
+    "explore": "Explorar la tienda",
+    "loading": "Cargando tu lista de deseos…",
+    "add": "Añadir a la lista de deseos",
+    "remove": "Quitar de la lista de deseos",
+    "load_failed": "No se pudo cargar tu lista de deseos.",
+    "retry": "Reintentar"
+  },
+  "password": {
+    "show": "Mostrar contraseña",
+    "hide": "Ocultar contraseña"
   }
 }

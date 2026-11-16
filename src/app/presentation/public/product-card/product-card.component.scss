@@ -27,6 +27,14 @@
     }
   }
 
+  &__wishlist {
+    position: absolute;
+    top: $spacing-sm;
+    right: $spacing-sm;
+    /* Above the link that covers the whole card (z-index 1), or the click would open the page. */
+    z-index: 2;
+  }
+
   &__tag {
     position: absolute;
     top: $spacing-sm;

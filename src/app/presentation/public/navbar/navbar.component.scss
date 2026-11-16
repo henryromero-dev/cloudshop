@@ -188,3 +188,38 @@
     white-space: nowrap;
   }
 }
+
+/* The heart of the "Wishlist" entry, with how many products are saved floating over its corner. The wrapper is exactly
+   the size of the icon (the menu gives the icon its own right margin, which is moved to the wrapper), so the badge
+   is anchored to the heart and not to the empty space after it. */
+.navbar__wish-icon {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-right: $spacing-md;
+  /* Like the icons of the other entries, which the menu aligns with the middle of the text line. */
+  vertical-align: middle;
+
+  mat-icon {
+    display: block;
+    margin: 0;
+  }
+}
+
+.navbar__wish-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: $font-weight-bold;
+  line-height: 16px;
+  text-align: center;
+  color: $color-white;
+  background: $color-primary;
+  border-radius: $radius-pill;
+}

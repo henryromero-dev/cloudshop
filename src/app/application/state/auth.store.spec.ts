@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
 import { firstValueFrom } from 'rxjs';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   AuthConfig,
   TextCaptchaChallenge,
@@ -33,8 +33,20 @@ class FakeAuthRepository extends AuthRepository {
     return of(sessionFor(UserRole.Customer, command.username));
   }
 
+  public changePassword(): Observable<void> {
+    return of(undefined);
+  }
+
+  public requestPasswordReset(): Observable<void> {
+    return of(undefined);
+  }
+
+  public resetPassword(): Observable<void> {
+    return of(undefined);
+  }
+
   public getConfig(): Observable<AuthConfig> {
-    return of({ captchaSiteKey: null, textCaptcha: false });
+    return of({ captchaSiteKey: null, textCaptcha: false, passwordReset: false });
   }
 
   public getTextCaptcha(): Observable<TextCaptchaChallenge> {
@@ -93,5 +105,17 @@ describe('AuthStore', () => {
   it('ignores a stored session from an older format', () => {
     localStorage.setItem('baddies.session', JSON.stringify({ accessToken: 'x', operator: {} }));
     expect(TestBed.inject(AuthStore).isAuthenticated()).toBe(false);
+  });
+
+  it('changes the password through the repository, and the session goes on', async () => {
+    const store = TestBed.inject(AuthStore);
+    store.login({ username: 'admin', password: 'admin123' }).subscribe();
+    const repository = TestBed.inject(AuthRepository);
+    const change = vi.spyOn(repository, 'changePassword');
+
+    await firstValueFrom(store.changePassword({ currentPassword: 'a', newPassword: 'bbbbbbbb' }));
+
+    expect(change).toHaveBeenCalledWith({ currentPassword: 'a', newPassword: 'bbbbbbbb' });
+    expect(store.isAuthenticated()).toBe(true);
   });
 });

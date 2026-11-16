@@ -93,10 +93,13 @@
           }
         </p>
 
-        <button type="button" mat-flat-button class="product-page__add tone--dark" [disabled]="!inStock()" (click)="addToCart()">
-          <mat-icon>add_shopping_cart</mat-icon>
-          {{ (inStock() ? 'public.product.add_to_cart' : 'public.product.out_of_stock') | transloco }}
-        </button>
+        <div class="product-page__buy">
+          <button type="button" mat-flat-button class="product-page__add tone--dark" [disabled]="!inStock()" (click)="addToCart()">
+            <mat-icon>add_shopping_cart</mat-icon>
+            {{ (inStock() ? 'public.product.add_to_cart' : 'public.product.out_of_stock') | transloco }}
+          </button>
+          <cs-wishlist-button look="outlined" [productId]="item.id" />
+        </div>
 
         <dl class="product-page__details">
           @if (selectedVariant(); as current) {

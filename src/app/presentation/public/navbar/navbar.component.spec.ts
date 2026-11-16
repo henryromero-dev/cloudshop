@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { provideRouter } from '@angular/router';
@@ -6,6 +6,7 @@ import { TranslocoTestingModule } from '@jsverse/transloco';
 import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthStore } from '../../../application/state/auth.store';
+import { WishlistStore } from '../../../application/state/wishlist.store';
 import { Category } from '../../../core/model/catalog.model';
 import { CategoryRepository } from '../../../core/ports/category.repository';
 import { CategoriesDrawerComponent } from '../categories-drawer/categories-drawer.component';
@@ -44,6 +45,7 @@ describe('NavbarComponent categories menu', () => {
       ],
       providers: [
         provideRouter([]),
+        { provide: WishlistStore, useValue: { count: signal(0) } },
         { provide: CategoryRepository, useValue: { listAll } },
         {
           provide: AuthStore,
@@ -116,5 +118,91 @@ describe('NavbarComponent categories menu', () => {
     );
     // Opening it asks for the categories, like the dropdown does.
     expect(listAll).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('NavbarComponent wishlist', () => {
+  const open = async (signedIn: boolean, count = 0) => {
+    TestBed.configureTestingModule({
+      imports: [TranslocoTestingModule.forRoot({ langs: { en: {} }, translocoConfig: { availableLangs: ['en'], defaultLang: 'en' } })],
+      providers: [
+        provideRouter([]),
+        { provide: WishlistStore, useValue: { count: signal(count) } },
+        { provide: CategoryRepository, useValue: { listAll: () => of([]) } },
+        {
+          provide: AuthStore,
+          useValue: {
+            user: () => (signedIn ? { id: 'u-1', displayName: 'Ana', role: 'customer' } : null),
+            isAdmin: () => false,
+            logout: () => undefined,
+          },
+        },
+      ],
+    });
+    TestBed.overrideComponent(NavbarComponent, { remove: { imports: [CartMenuComponent] }, add: { imports: [CartMenuStub] } });
+    const fixture = TestBed.createComponent(NavbarComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return fixture;
+  };
+  const openUserMenu = async (fixture: Awaited<ReturnType<typeof open>>) => {
+    (fixture.nativeElement.querySelector('.navbar__user') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  };
+  const entry = () => document.querySelector<HTMLAnchorElement>('.navbar__wishlist');
+
+  it('has no heart in the bar itself: the wishlist is reached from the user menu', async () => {
+    const fixture = await open(true, 3);
+
+    expect(fixture.nativeElement.querySelector('.navbar__actions .navbar__wishlist')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.navbar__actions a[href="/wishlist"]')).toBeNull();
+  });
+
+  it('puts the wishlist in the user menu, between the profile and the orders', async () => {
+    const fixture = await open(true, 0);
+
+    await openUserMenu(fixture);
+
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.mat-mdc-menu-panel a[mat-menu-item]')).map((link) => link.getAttribute('href'));
+    expect(links.slice(0, 3)).toEqual(['/profile', '/wishlist', '/orders']);
+    expect(entry()?.textContent).toContain('public.navbar.wishlist');
+  });
+
+  it('says how many products are saved with a small badge floating on the heart', async () => {
+    const fixture = await open(true, 3);
+
+    await openUserMenu(fixture);
+
+    expect(entry()?.querySelector('.navbar__wish-icon .navbar__wish-badge')?.textContent?.trim()).toBe('3');
+  });
+
+  it.each([
+    [99, '99'],
+    [100, '+99'],
+    [250, '+99'],
+  ])('stops at 99: with %s saved the badge says %s', async (count, shown) => {
+    const fixture = await open(true, count);
+
+    await openUserMenu(fixture);
+
+    expect(entry()?.querySelector('.navbar__wish-badge')?.textContent?.trim()).toBe(shown);
+  });
+
+  it('shows no number while nothing is saved', async () => {
+    const fixture = await open(true, 0);
+
+    await openUserMenu(fixture);
+
+    expect(entry()?.querySelector('.navbar__wish-badge')).toBeNull();
+  });
+
+  it('has no wishlist for a visitor without an account', async () => {
+    const fixture = await open(false);
+
+    expect(fixture.nativeElement.querySelector('.navbar__user')).toBeNull();
+    expect(entry()).toBeNull();
   });
 });

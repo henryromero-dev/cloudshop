@@ -16,6 +16,12 @@ export const routes: Routes = [
       import('../presentation/auth/login/login.component').then((m) => m.LoginComponent),
   },
   {
+    path: 'forgot-password',
+    canActivate: [guestGuard],
+    loadComponent: () =>
+      import('../presentation/auth/forgot-password/forgot-password.component').then((m) => m.ForgotPasswordComponent),
+  },
+  {
     path: 'register',
     canActivate: [siteOpenGuard, guestGuard],
     loadComponent: () =>
@@ -214,6 +220,12 @@ export const routes: Routes = [
         canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('../presentation/public/profile/profile.component').then((m) => m.ProfileComponent),
+      },
+      {
+        path: 'wishlist',
+        canActivate: [accountGuard],
+        loadComponent: () =>
+          import('../presentation/public/wishlist/wishlist.component').then((m) => m.WishlistComponent),
       },
       {
         path: 'product/:id',

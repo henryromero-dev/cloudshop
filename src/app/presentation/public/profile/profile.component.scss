@@ -49,6 +49,10 @@
     color: $color-ink;
   }
 
+  &__security {
+    margin-top: $spacing-lg;
+  }
+
   &__actions {
     @include flex-row($spacing-sm);
     justify-content: flex-end;

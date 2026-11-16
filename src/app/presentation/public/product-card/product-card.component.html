@@ -1,5 +1,6 @@
 <article class="product-card">
   <div class="product-card__media">
+    <cs-wishlist-button class="product-card__wishlist" [productId]="product().id" />
     <img class="product-card__image" [src]="image()" [alt]="product().name" loading="lazy" />
     @if (discount() > 0) {
       <span class="product-card__tag">-{{ discount() }}%</span>

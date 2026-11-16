@@ -1,8 +1,11 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { AuthStore } from '../../../application/state/auth.store';
 import { CartStore } from '../../../application/state/cart.store';
+import { WishlistStore } from '../../../application/state/wishlist.store';
 import { Color, Product, Size, Variant } from '../../../core/model/catalog.model';
 import { CartToastService } from '../cart-toast/cart-toast.service';
 import { ProductCardComponent } from './product-card.component';
@@ -55,8 +58,16 @@ describe('ProductCardComponent', () => {
     show = vi.fn();
     TestBed.configureTestingModule({
       imports: [TranslocoTestingModule.forRoot({ langs: { en: {} }, translocoConfig: { availableLangs: ['en'], defaultLang: 'en' } })],
-      providers: [provideRouter([]), { provide: CartStore, useValue: { add } }, { provide: CartToastService, useValue: { show } }],
+      providers: [provideRouter([]), { provide: WishlistStore, useValue: { has: () => false, toggle: vi.fn(), count: signal(0), products: signal([]), loaded: signal(true), load: vi.fn() } }, { provide: AuthStore, useValue: { isAuthenticated: signal(false) } }, { provide: CartStore, useValue: { add } }, { provide: CartToastService, useValue: { show } }],
     });
+  });
+
+  it('has the heart to save the product to the wishlist, over its picture', () => {
+    const fixture = TestBed.createComponent(ProductCardComponent);
+    fixture.componentRef.setInput('product', tee);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.product-card__media .product-card__wishlist button')).not.toBeNull();
   });
 
   it('shows the stars of the product when it has reviews, and nothing when it has none', () => {

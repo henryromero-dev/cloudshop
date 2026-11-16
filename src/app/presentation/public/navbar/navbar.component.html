@@ -96,6 +96,15 @@
           <mat-icon>person_outline</mat-icon>
           <span>{{ 'public.navbar.profile' | transloco }}</span>
         </a>
+        <a mat-menu-item class="navbar__wishlist" routerLink="/wishlist">
+          <span class="navbar__wish-icon">
+            <mat-icon>favorite_border</mat-icon>
+            @if (wishlistCount() > 0) {
+              <span class="navbar__wish-badge" [attr.aria-label]="wishlistCount()">{{ wishlistBadge() }}</span>
+            }
+          </span>
+          <span>{{ 'public.navbar.wishlist' | transloco }}</span>
+        </a>
         <a mat-menu-item routerLink="/orders">
           <mat-icon>receipt_long</mat-icon>
           <span>{{ 'public.navbar.orders' | transloco }}</span>

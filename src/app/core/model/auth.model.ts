@@ -53,10 +53,25 @@ export interface AuthConfig {
   captchaSiteKey: string | null;
   /** Whether the sign-up also asks to type the characters of a picture. */
   textCaptcha: boolean;
+  /** Whether a forgotten password can be recovered with a code sent by email (there is an email provider). */
+  passwordReset: boolean;
 }
 
 /** A picture of random characters to read back; `id` goes with the answer. */
 export interface TextCaptchaChallenge {
   id: string;
   image: string;
+}
+
+export interface ChangePasswordCommand {
+  currentPassword: string;
+  newPassword: string;
+}
+
+export interface ResetPasswordCommand {
+  /** Username or email of the account. */
+  login: string;
+  /** The six digits that were sent by email. */
+  code: string;
+  newPassword: string;
 }

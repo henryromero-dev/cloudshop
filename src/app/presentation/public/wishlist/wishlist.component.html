@@ -1,0 +1,29 @@
+<section class="wishlist">
+  <header class="wishlist__header">
+    <h1 #title class="wishlist__title" tabindex="-1">{{ 'wishlist.title' | transloco }}</h1>
+    <p class="hint wishlist__subtitle">{{ 'wishlist.subtitle' | transloco }}</p>
+  </header>
+
+  @if (loaded()) {
+    @if (products().length) {
+      <ul class="wishlist__grid">
+        @for (product of products(); track product.id) {
+          <li><cs-product-card [product]="product" /></li>
+        }
+      </ul>
+    } @else {
+      <div class="wishlist__empty">
+        <mat-icon class="wishlist__empty-icon" aria-hidden="true">favorite_border</mat-icon>
+        <p>{{ 'wishlist.empty' | transloco }}</p>
+        <a mat-flat-button class="tone--dark" routerLink="/shop">{{ 'wishlist.explore' | transloco }}</a>
+      </div>
+    }
+  } @else if (failed()) {
+    <div class="wishlist__failed">
+      <p class="hint" role="alert">{{ 'wishlist.load_failed' | transloco }}</p>
+      <button type="button" mat-stroked-button class="wishlist__retry" (click)="retry()">{{ 'wishlist.retry' | transloco }}</button>
+    </div>
+  } @else {
+    <p class="hint wishlist__status" role="status">{{ 'wishlist.loading' | transloco }}</p>
+  }
+</section>

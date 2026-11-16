@@ -96,7 +96,11 @@
       "store_closed": "A loja está em construção e não está recebendo pedidos no momento. Tente novamente mais tarde.",
       "chat_closed": "Este pedido está encerrado, então o chat é somente leitura.",
       "chat_unavailable": "Somente pedidos feitos com uma conta têm chat.",
-      "message_empty": "Escreva uma mensagem ou anexe uma imagem."
+      "message_empty": "Escreva uma mensagem ou anexe uma imagem.",
+      "wishlist_full": "Sua lista de desejos está cheia (até 200 produtos). Remova alguns para guardar mais.",
+      "current_password_incorrect": "A senha atual não está correta.",
+      "password_unchanged": "A nova senha precisa ser diferente da atual.",
+      "invalid_reset_code": "O código não está correto ou expirou."
     },
     "file_too_large": "A imagem é muito grande. Escolha uma menor.",
     "not_found": "Esse registro não existe mais."
@@ -151,7 +155,8 @@
       "backoffice": "Backoffice",
       "account": "Conta",
       "register": "Cadastrar",
-      "magazine": "Revista"
+      "magazine": "Revista",
+      "wishlist": "Lista de desejos"
     },
     "home": {
       "hero_alt": "Look da nova temporada da Baddies",
@@ -313,6 +318,18 @@
       "role": {
         "admin": "Administrador",
         "customer": "Cliente"
+      },
+      "password": {
+        "title": "Segurança",
+        "hint": "Escolha uma senha de pelo menos {{min}} caracteres. Você continuará conectado neste dispositivo.",
+        "current": "Senha atual",
+        "new": "Nova senha",
+        "confirm": "Repita a nova senha",
+        "mismatch": "As senhas não coincidem.",
+        "unchanged": "A nova senha precisa ser diferente da atual.",
+        "incorrect": "Essa não é a sua senha atual.",
+        "submit": "Alterar senha",
+        "changed": "Senha alterada."
       }
     },
     "binance": {
@@ -438,7 +455,8 @@
       "back_to_shop": "Voltar para a loja",
       "title": "Entrar",
       "no_account": "Primeira vez aqui?",
-      "create_account": "Criar uma conta"
+      "create_account": "Criar uma conta",
+      "forgot": "Esqueceu sua senha?"
     },
     "register": {
       "title": "Crie sua conta",
@@ -457,6 +475,33 @@
       "text_captcha_refresh": "Trocar imagem",
       "text_captcha_failed": "Os caracteres não coincidem. Tente de novo com a nova imagem.",
       "text_captcha_load_error": "Não foi possível carregar a imagem de verificação. Tente novamente."
+    },
+    "forgot": {
+      "checking": "Um momento…",
+      "title": "Recupere sua senha",
+      "intro": "Digite seu e-mail ou usuário e enviaremos um código de seis dígitos.",
+      "login": "E-mail ou usuário",
+      "send": "Enviar o código",
+      "sending": "Enviando…",
+      "back_to_login": "Voltar ao login",
+      "unavailable": "A recuperação da senha por e-mail não está disponível agora. Fale com a loja.",
+      "code_title": "Digite o código",
+      "code_hint": "Se existir uma conta para {{login}}, enviamos um código. Vale por 15 minutos. Olhe também a pasta de spam.",
+      "code": "Código",
+      "code_required": "Digite os {{length}} dígitos do código.",
+      "code_invalid": "O código não está correto ou expirou.",
+      "new_password": "Nova senha",
+      "confirm_password": "Repita a nova senha",
+      "mismatch": "As senhas não coincidem.",
+      "submit": "Alterar senha",
+      "submitting": "Alterando…",
+      "resend": "Enviar outro código",
+      "resend_in": "Enviar outro código em {{seconds}} s",
+      "resent": "Enviamos outro código.",
+      "other_account": "Usar outro e-mail",
+      "done_title": "Senha alterada",
+      "done_text": "Agora você pode entrar com sua nova senha.",
+      "go_login": "Entrar"
     }
   },
   "backoffice": {
@@ -1055,5 +1100,20 @@
     "only_stars": "Mostrando só avaliações de {{count}} estrelas",
     "clear_filter": "Ver todas",
     "filter_by": "Ver só avaliações de {{count}} estrelas"
+  },
+  "wishlist": {
+    "title": "Lista de desejos",
+    "subtitle": "O que você guardou para ver de novo. Tire o coração para removê-lo.",
+    "empty": "Você ainda não guardou nada.",
+    "explore": "Explorar a loja",
+    "loading": "Carregando sua lista de desejos…",
+    "add": "Adicionar à lista de desejos",
+    "remove": "Remover da lista de desejos",
+    "load_failed": "Não foi possível carregar sua lista de desejos.",
+    "retry": "Tentar de novo"
+  },
+  "password": {
+    "show": "Mostrar senha",
+    "hide": "Ocultar senha"
   }
 }

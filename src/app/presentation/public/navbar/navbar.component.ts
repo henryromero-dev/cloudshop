@@ -14,6 +14,7 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { safeResource } from '../../../application/safe-resource';
 import { AuthStore } from '../../../application/state/auth.store';
+import { WishlistStore } from '../../../application/state/wishlist.store';
 import { CategoryRepository } from '../../../core/ports/category.repository';
 import { BrandLogoComponent } from '../../shared/components/brand-logo/brand-logo.component';
 import {
@@ -21,6 +22,8 @@ import {
   CategoriesDrawerData,
 } from '../categories-drawer/categories-drawer.component';
 import { CartMenuComponent } from '../cart-menu/cart-menu.component';
+
+const MAX_BADGE = 99;
 
 @Component({
   selector: 'cs-navbar',
@@ -44,6 +47,7 @@ export class NavbarComponent {
   private readonly router = inject(Router);
   private readonly categoryRepository = inject(CategoryRepository);
   private readonly dialog = inject(MatDialog);
+  private readonly wishlist = inject(WishlistStore);
 
   /** Categories are fetched the first time the menu opens, not on every page that draws the navbar. */
   protected readonly categoriesRequested = signal(false);
@@ -68,6 +72,9 @@ export class NavbarComponent {
   }
 
   public readonly user = computed(() => (this.alive() ? this.auth.user() : null));
+  public readonly wishlistCount = this.wishlist.count;
+  /** The number on the heart, which stops at 99 so it always fits: "+99" says there are more. */
+  public readonly wishlistBadge = computed(() => (this.wishlistCount() > MAX_BADGE ? `+${MAX_BADGE}` : String(this.wishlistCount())));
   public readonly isAdmin = computed(() => this.alive() && this.auth.isAdmin());
   public readonly initial = computed(() =>
     (this.user()?.displayName ?? '').charAt(0).toUpperCase(),

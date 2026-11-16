@@ -1,11 +1,13 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable, catchError, throwError } from 'rxjs';
+import { Observable, catchError, map, throwError } from 'rxjs';
 import {
   AuthConfig,
+  ChangePasswordCommand,
   Credentials,
   InvalidCredentialsError,
   RegisterCommand,
   RegistrationConflictError,
+  ResetPasswordCommand,
   Session,
   TextCaptchaChallenge,
 } from '../../core/model/auth.model';
@@ -23,6 +25,18 @@ export class HttpAuthRepository extends AuthRepository {
         throwError(() => (isHttpError(error, 401) ? new InvalidCredentialsError() : error)),
       ),
     );
+  }
+
+  public changePassword(command: ChangePasswordCommand): Observable<void> {
+    return this.api.post<unknown>('/auth/change-password', command).pipe(map(() => undefined));
+  }
+
+  public requestPasswordReset(login: string): Observable<void> {
+    return this.api.post<unknown>('/auth/forgot-password', { login }).pipe(map(() => undefined));
+  }
+
+  public resetPassword(command: ResetPasswordCommand): Observable<void> {
+    return this.api.post<unknown>('/auth/reset-password', command).pipe(map(() => undefined));
   }
 
   public getConfig(): Observable<AuthConfig> {

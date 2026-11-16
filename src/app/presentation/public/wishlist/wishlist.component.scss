@@ -1,0 +1,78 @@
+@use 'styles/index' as *;
+
+:host {
+  display: block;
+  --panel-radius: #{$radius-sm};
+  --panel-shadow: none;
+}
+
+.wishlist {
+  max-width: $content-max-width;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: $spacing-xl $spacing-md;
+
+  &__header {
+    margin-bottom: $spacing-xl;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-black;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: $color-ink;
+
+    @include respond-below($breakpoint-md) {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__subtitle {
+    margin: $spacing-xs 0 0;
+  }
+
+  &__status {
+    margin: 0;
+  }
+
+  &__failed {
+    @include flex-column($spacing-sm);
+    align-items: flex-start;
+  }
+
+  &__failed p {
+    margin: 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: $spacing-xl $spacing-lg;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include respond-below($breakpoint-sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $spacing-lg $spacing-sm;
+    }
+  }
+
+  &__empty {
+    @include flex-column($spacing-md);
+    align-items: center;
+    padding: $spacing-3xl $spacing-md;
+    text-align: center;
+    color: $color-text-muted;
+  }
+
+  &__empty-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 56px;
+    color: $color-primary;
+  }
+}

@@ -23,6 +23,39 @@ describe('HttpAuthRepository', () => {
     repository = TestBed.inject(HttpAuthRepository);
   });
 
+  it('sends the current and the new password to change it, and says nothing back', () => {
+    let done = false;
+    repository.changePassword({ currentPassword: 'secret-pass-1', newPassword: 'brand-new-pass' }).subscribe((value) => (done = value === undefined));
+
+    const request = http.expectOne('http://api.test/auth/change-password');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual({ currentPassword: 'secret-pass-1', newPassword: 'brand-new-pass' });
+    request.flush(null, { status: 204, statusText: 'No Content' });
+    expect(done).toBe(true);
+  });
+
+  it('asks for a code to be sent, with what the visitor typed, and says nothing back', () => {
+    let done = false;
+    repository.requestPasswordReset('ana@example.com').subscribe((value) => (done = value === undefined));
+
+    const request = http.expectOne('http://api.test/auth/forgot-password');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual({ login: 'ana@example.com' });
+    request.flush(null, { status: 204, statusText: 'No Content' });
+    expect(done).toBe(true);
+  });
+
+  it('chooses the new password with the code, and says nothing back', () => {
+    let done = false;
+    repository.resetPassword({ login: 'ana', code: '042917', newPassword: 'brand-new-pass' }).subscribe((value) => (done = value === undefined));
+
+    const request = http.expectOne('http://api.test/auth/reset-password');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual({ login: 'ana', code: '042917', newPassword: 'brand-new-pass' });
+    request.flush(null, { status: 204, statusText: 'No Content' });
+    expect(done).toBe(true);
+  });
+
   it('returns the session the API issues', () => {
     const session = { accessToken: 'token', user: { id: '1', username: 'ana', displayName: 'ana', email: '', role: 'customer' } };
     let result: unknown;

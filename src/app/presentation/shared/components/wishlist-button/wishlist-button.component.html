@@ -1,0 +1,12 @@
+<button
+  type="button"
+  class="wishlist-button"
+  [class.wishlist-button--saved]="saved()"
+  [class.wishlist-button--outlined]="look() === 'outlined'"
+  [attr.aria-pressed]="saved()"
+  [attr.aria-label]="(saved() ? 'wishlist.remove' : 'wishlist.add') | transloco"
+  [attr.title]="(saved() ? 'wishlist.remove' : 'wishlist.add') | transloco"
+  (click)="toggle()"
+>
+  <mat-icon aria-hidden="true">{{ saved() ? 'favorite' : 'favorite_border' }}</mat-icon>
+</button>

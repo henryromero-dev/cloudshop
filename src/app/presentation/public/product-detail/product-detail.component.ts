@@ -11,6 +11,7 @@ import { CartStore } from '../../../application/state/cart.store';
 import { buildProductStructuredData } from '../../../core/model/product-structured-data';
 import { CategoryRepository } from '../../../core/ports/category.repository';
 import { ProductRepository } from '../../../core/ports/product.repository';
+import { WishlistButtonComponent } from '../../shared/components/wishlist-button/wishlist-button.component';
 import { StarRatingComponent } from '../../shared/components/star-rating/star-rating.component';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
 import { LocalizedCurrencyPipe } from '../../shared/pipes/localized-currency.pipe';
@@ -37,6 +38,7 @@ const LOW_STOCK_LIMIT = 5;
     RouterLink,
     StarRatingComponent,
     TranslocoPipe,
+    WishlistButtonComponent,
   ],
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.scss',

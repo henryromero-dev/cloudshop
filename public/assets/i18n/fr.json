@@ -96,7 +96,11 @@
       "store_closed": "La boutique est en construction et ne prend pas de commandes pour le moment. Réessayez plus tard.",
       "chat_closed": "Cette commande est clôturée, le chat est donc en lecture seule.",
       "chat_unavailable": "Seules les commandes passées avec un compte ont un chat.",
-      "message_empty": "Écrivez un message ou joignez une image."
+      "message_empty": "Écrivez un message ou joignez une image.",
+      "wishlist_full": "Votre liste de souhaits est pleine (jusqu'à 200 produits). Retirez-en pour en ajouter.",
+      "current_password_incorrect": "Le mot de passe actuel est incorrect.",
+      "password_unchanged": "Le nouveau mot de passe doit être différent de l’actuel.",
+      "invalid_reset_code": "Le code n'est pas correct ou a expiré."
     },
     "file_too_large": "L'image est trop volumineuse. Choisissez-en une plus petite.",
     "not_found": "Cet élément n’existe plus."
@@ -151,7 +155,8 @@
       "backoffice": "Back-office",
       "account": "Compte",
       "register": "S'inscrire",
-      "magazine": "Magazine"
+      "magazine": "Magazine",
+      "wishlist": "Liste de souhaits"
     },
     "home": {
       "hero_alt": "Look de la nouvelle saison Baddies",
@@ -313,6 +318,18 @@
       "role": {
         "admin": "Administrateur",
         "customer": "Client"
+      },
+      "password": {
+        "title": "Sécurité",
+        "hint": "Choisissez un mot de passe d’au moins {{min}} caractères. Vous resterez connecté sur cet appareil.",
+        "current": "Mot de passe actuel",
+        "new": "Nouveau mot de passe",
+        "confirm": "Répétez le nouveau mot de passe",
+        "mismatch": "Les mots de passe ne correspondent pas.",
+        "unchanged": "Le nouveau mot de passe doit être différent de l’actuel.",
+        "incorrect": "Ce n’est pas votre mot de passe actuel.",
+        "submit": "Changer le mot de passe",
+        "changed": "Mot de passe modifié."
       }
     },
     "binance": {
@@ -438,7 +455,8 @@
       "back_to_shop": "Retour à la boutique",
       "title": "Se connecter",
       "no_account": "Nouveau ici ?",
-      "create_account": "Créer un compte"
+      "create_account": "Créer un compte",
+      "forgot": "Mot de passe oublié ?"
     },
     "register": {
       "title": "Créez votre compte",
@@ -457,6 +475,33 @@
       "text_captcha_refresh": "Changer d'image",
       "text_captcha_failed": "Les caractères ne correspondent pas. Réessayez avec la nouvelle image.",
       "text_captcha_load_error": "Impossible de charger l'image de vérification. Veuillez réessayer."
+    },
+    "forgot": {
+      "checking": "Un instant…",
+      "title": "Récupérez votre mot de passe",
+      "intro": "Saisissez votre e-mail ou votre nom d'utilisateur et nous vous enverrons un code à six chiffres.",
+      "login": "E-mail ou nom d'utilisateur",
+      "send": "Envoyer le code",
+      "sending": "Envoi…",
+      "back_to_login": "Retour à la connexion",
+      "unavailable": "La récupération du mot de passe par e-mail n'est pas disponible pour le moment. Contactez la boutique.",
+      "code_title": "Saisissez le code",
+      "code_hint": "S'il existe un compte pour {{login}}, nous lui avons envoyé un code. Il est valable 15 minutes. Regardez aussi dans les courriers indésirables.",
+      "code": "Code",
+      "code_required": "Saisissez les {{length}} chiffres du code.",
+      "code_invalid": "Le code n'est pas correct ou a expiré.",
+      "new_password": "Nouveau mot de passe",
+      "confirm_password": "Répétez le nouveau mot de passe",
+      "mismatch": "Les mots de passe ne correspondent pas.",
+      "submit": "Changer le mot de passe",
+      "submitting": "Modification…",
+      "resend": "Envoyer un autre code",
+      "resend_in": "Envoyer un autre code dans {{seconds}} s",
+      "resent": "Nous vous avons envoyé un autre code.",
+      "other_account": "Utiliser un autre e-mail",
+      "done_title": "Mot de passe modifié",
+      "done_text": "Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.",
+      "go_login": "Se connecter"
     }
   },
   "backoffice": {
@@ -1055,5 +1100,20 @@
     "only_stars": "Uniquement les avis à {{count}} étoiles",
     "clear_filter": "Tout afficher",
     "filter_by": "Voir uniquement les avis à {{count}} étoiles"
+  },
+  "wishlist": {
+    "title": "Liste de souhaits",
+    "subtitle": "Ce que vous avez gardé pour y revenir. Retirez le cœur pour le supprimer.",
+    "empty": "Vous n'avez encore rien enregistré.",
+    "explore": "Découvrir la boutique",
+    "loading": "Chargement de votre liste de souhaits…",
+    "add": "Ajouter à la liste de souhaits",
+    "remove": "Retirer de la liste de souhaits",
+    "load_failed": "Votre liste de souhaits n'a pas pu être chargée.",
+    "retry": "Réessayer"
+  },
+  "password": {
+    "show": "Afficher le mot de passe",
+    "hide": "Masquer le mot de passe"
   }
 }

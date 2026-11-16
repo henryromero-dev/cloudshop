@@ -7,6 +7,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AuthStore } from '../../../application/state/auth.store';
 import { ProfileRepository } from '../../../core/ports/profile.repository';
+import { PasswordFormComponent } from './password-form/password-form.component';
 import { CustomerDetailsFormComponent } from '../../shared/components/customer-details-form/customer-details-form.component';
 import { UnsavedChangesDirective } from '../../shared/directives/unsaved-changes.directive';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
@@ -28,6 +29,7 @@ import { safeResource } from '../../../application/safe-resource';
     CustomerDetailsFormComponent,
     LoadingOverlayComponent,
     UnsavedChangesDirective,
+    PasswordFormComponent,
   ],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss',

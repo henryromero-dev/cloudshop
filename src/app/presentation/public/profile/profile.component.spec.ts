@@ -154,5 +154,15 @@ describe('ProfileComponent', () => {
 
       expect(fixture.nativeElement.querySelector('.profile__subtitle')?.classList.contains('hint')).toBe(true);
     });
+
+    it('has the security section, with the form to change the password, below the details', async () => {
+      const fixture = await open();
+
+      const section = fixture.nativeElement.querySelector('.profile__security cs-password-form, cs-password-form.profile__security');
+      expect(section).not.toBeNull();
+      expect(section.querySelector('input[autocomplete="current-password"]')).not.toBeNull();
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.querySelector('.profile__form')?.compareDocumentPosition(section) ?? 0).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    });
   });
 });

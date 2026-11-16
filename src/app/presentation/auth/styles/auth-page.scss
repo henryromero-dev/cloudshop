@@ -106,11 +106,78 @@
     color: $color-primary;
   }
 
+  /* Under the password, aligned to its right edge, small: it is a way out, not the main action. */
+  &__forgot {
+    align-self: flex-end;
+    margin: -$spacing-xs 0 $spacing-sm;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+  }
+
   &__back {
     display: block;
     text-align: center;
     font-size: $font-size-sm;
     font-weight: $font-weight-semibold;
     color: $color-primary;
+  }
+}
+
+/* The password recovery: a form per step inside the card of the auth pages. */
+.forgot {
+  @include flex-column($spacing-xs);
+
+  &__intro {
+    margin: 0 0 $spacing-md;
+  }
+
+  &__code {
+    font-family: $font-family-display;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.4em;
+  }
+
+  &__notice {
+    @include flex-row($spacing-sm);
+    margin: 0 0 $spacing-xs;
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-success;
+    background: rgba($color-success, 0.1);
+    border-radius: $radius-md;
+  }
+
+  &__links {
+    @include flex-row($spacing-md);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: $spacing-xs;
+  }
+
+  &__link {
+    @include button-reset;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+
+    &:disabled {
+      cursor: default;
+      color: $color-text-light;
+    }
+  }
+
+  &--done {
+    align-items: center;
+    text-align: center;
+  }
+
+  &__done-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 56px;
+    color: $color-success;
   }
 }

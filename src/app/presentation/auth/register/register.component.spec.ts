@@ -15,7 +15,7 @@ const session = {
 
 describe('RegisterComponent', () => {
   let register: ReturnType<typeof vi.fn>;
-  let config: { captchaSiteKey: string | null; textCaptcha: boolean };
+  let config: { captchaSiteKey: string | null; textCaptcha: boolean; passwordReset: boolean };
 
   const open = async () => {
     const fixture = TestBed.createComponent(RegisterComponent);
@@ -41,7 +41,7 @@ describe('RegisterComponent', () => {
 
   beforeEach(() => {
     register = vi.fn(() => of(session));
-    config = { captchaSiteKey: null, textCaptcha: false };
+    config = { captchaSiteKey: null, textCaptcha: false, passwordReset: false };
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
@@ -71,6 +71,18 @@ describe('RegisterComponent', () => {
         },
       ],
     });
+  });
+
+  it('has an eye in the password field, to see what is typed', async () => {
+    const fixture = await open();
+    const root = fixture.nativeElement as HTMLElement;
+    const password = root.querySelector<HTMLInputElement>('input[formControlName="password"]')!;
+
+    expect(password.type).toBe('password');
+    root.querySelector<HTMLButtonElement>('cs-password-toggle button')!.click();
+    fixture.detectChanges();
+
+    expect(password.type).toBe('text');
   });
 
   it('does not create the account until the terms are accepted, and says why', async () => {
@@ -112,7 +124,7 @@ describe('RegisterComponent', () => {
     });
 
     it('holds the submit button until something is typed, then sends the picture id with the answer', async () => {
-      config = { captchaSiteKey: null, textCaptcha: true };
+      config = { captchaSiteKey: null, textCaptcha: true, passwordReset: false };
       const fixture = await open();
       fill(fixture, true);
       fixture.detectChanges();
@@ -135,7 +147,7 @@ describe('RegisterComponent', () => {
 
     describe('as a fallback for Turnstile', () => {
       beforeEach(() => {
-        config = { captchaSiteKey: 'site', textCaptcha: true };
+        config = { captchaSiteKey: 'site', textCaptcha: true, passwordReset: false };
       });
 
       it('stays hidden while Turnstile is the one doing the check', async () => {

@@ -96,7 +96,11 @@
       "store_closed": "The store is under construction and is not taking orders right now. Please try again later.",
       "chat_closed": "This order is closed, so the chat is read-only.",
       "chat_unavailable": "Only orders placed with an account have a chat.",
-      "message_empty": "Write a message or attach a picture."
+      "message_empty": "Write a message or attach a picture.",
+      "wishlist_full": "Your wishlist is full (up to 200 products). Remove some to save more.",
+      "current_password_incorrect": "The current password is not correct.",
+      "password_unchanged": "The new password has to be different from the current one.",
+      "invalid_reset_code": "The code is not correct, or it has expired."
     },
     "file_too_large": "The picture is too large. Choose a smaller one.",
     "not_found": "That record no longer exists."
@@ -151,7 +155,8 @@
       "backoffice": "Back office",
       "account": "Account",
       "register": "Sign up",
-      "magazine": "Magazine"
+      "magazine": "Magazine",
+      "wishlist": "Wishlist"
     },
     "home": {
       "hero_alt": "Baddies new season look",
@@ -313,6 +318,18 @@
       "role": {
         "admin": "Administrator",
         "customer": "Customer"
+      },
+      "password": {
+        "title": "Security",
+        "hint": "Choose a password of at least {{min}} characters. You will stay signed in on this device.",
+        "current": "Current password",
+        "new": "New password",
+        "confirm": "Repeat the new password",
+        "mismatch": "The passwords do not match.",
+        "unchanged": "The new password has to be different from the current one.",
+        "incorrect": "That is not your current password.",
+        "submit": "Change password",
+        "changed": "Password changed."
       }
     },
     "binance": {
@@ -438,7 +455,8 @@
       "back_to_shop": "Back to the shop",
       "title": "Sign in",
       "no_account": "New here?",
-      "create_account": "Create an account"
+      "create_account": "Create an account",
+      "forgot": "Forgot your password?"
     },
     "register": {
       "title": "Create your account",
@@ -457,6 +475,33 @@
       "text_captcha_refresh": "Get a new image",
       "text_captcha_failed": "The characters do not match. Try again with the new image.",
       "text_captcha_load_error": "The verification image could not be loaded. Please try again."
+    },
+    "forgot": {
+      "checking": "One moment…",
+      "title": "Recover your password",
+      "intro": "Type your email or username and we will send you a six digit code.",
+      "login": "Email or username",
+      "send": "Send the code",
+      "sending": "Sending…",
+      "back_to_login": "Back to log in",
+      "unavailable": "Recovering the password by email is not available right now. Contact the store.",
+      "code_title": "Enter the code",
+      "code_hint": "If there is an account for {{login}}, we sent it a code. It works for 15 minutes. Look in the spam folder too.",
+      "code": "Code",
+      "code_required": "Type the {{length}} digits of the code.",
+      "code_invalid": "The code is not correct, or it has expired.",
+      "new_password": "New password",
+      "confirm_password": "Repeat the new password",
+      "mismatch": "The passwords do not match.",
+      "submit": "Change password",
+      "submitting": "Changing…",
+      "resend": "Send another code",
+      "resend_in": "Send another code in {{seconds}} s",
+      "resent": "We sent you another code.",
+      "other_account": "Use another email",
+      "done_title": "Password changed",
+      "done_text": "You can now log in with your new password.",
+      "go_login": "Log in"
     }
   },
   "backoffice": {
@@ -1055,5 +1100,20 @@
     "only_stars": "Showing only {{count}}-star reviews",
     "clear_filter": "Show all",
     "filter_by": "Show only {{count}}-star reviews"
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "subtitle": "What you saved to come back to. Take the heart off to remove it.",
+    "empty": "You have not saved anything yet.",
+    "explore": "Explore the shop",
+    "loading": "Loading your wishlist…",
+    "add": "Add to wishlist",
+    "remove": "Remove from wishlist",
+    "load_failed": "Your wishlist could not be loaded.",
+    "retry": "Try again"
+  },
+  "password": {
+    "show": "Show password",
+    "hide": "Hide password"
   }
 }

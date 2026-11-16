@@ -20,6 +20,7 @@ import { safeResource } from '../../../application/safe-resource';
 import { AuthStore } from '../../../application/state/auth.store';
 import { RegistrationConflictError } from '../../../core/model/auth.model';
 import { BrandLogoComponent } from '../../shared/components/brand-logo/brand-logo.component';
+import { PasswordToggleComponent } from '../../shared/components/password-toggle/password-toggle.component';
 import {
   TextCaptchaAnswer,
   TextCaptchaComponent,
@@ -42,6 +43,7 @@ import { resolveReturnUrl } from '../utils/return-url';
     MatInputModule,
     TranslocoPipe,
     BrandLogoComponent,
+    PasswordToggleComponent,
     TextCaptchaComponent,
     TurnstileComponent,
   ],

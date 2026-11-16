@@ -17,6 +17,8 @@ import { PaymentGateway } from '../../core/ports/payment.gateway';
 import { ProductRepository } from '../../core/ports/product.repository';
 import { ProfileRepository } from '../../core/ports/profile.repository';
 import { ReferenceDataRepository } from '../../core/ports/reference-data.repository';
+import { WishlistRepository } from '../../core/ports/wishlist.repository';
+import { HttpWishlistRepository } from '../http/http-wishlist.repository';
 import { SessionStoragePort } from '../../core/ports/token-storage.port';
 import { SettingsRepository } from '../../core/ports/settings.repository';
 import { API_BASE_URL } from '../http/api-base-url';
@@ -67,6 +69,7 @@ export function provideAdapters(apiUrl: string): Provider[] {
     { provide: SettingsRepository, useClass: HttpSettingsRepository },
     { provide: OrderChatRepository, useClass: HttpOrderChatRepository },
     { provide: ReviewRepository, useClass: HttpReviewRepository },
+    { provide: WishlistRepository, useClass: HttpWishlistRepository },
     { provide: CartStoragePort, useClass: LocalCartStorage },
     { provide: SessionStoragePort, useClass: LocalSessionStorage },
     { provide: MenuPreferencesStoragePort, useClass: LocalMenuPreferencesStorage },

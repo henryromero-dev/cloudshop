@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,9 +7,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { safeResource } from '../../../application/safe-resource';
 import { AuthStore } from '../../../application/state/auth.store';
 import { InvalidCredentialsError, Session, UserRole } from '../../../core/model/auth.model';
 import { BrandLogoComponent } from '../../shared/components/brand-logo/brand-logo.component';
+import { PasswordToggleComponent } from '../../shared/components/password-toggle/password-toggle.component';
 import { resolveReturnUrl } from '../utils/return-url';
 
 @Component({
@@ -25,6 +27,7 @@ import { resolveReturnUrl } from '../utils/return-url';
     MatInputModule,
     TranslocoPipe,
     BrandLogoComponent,
+    PasswordToggleComponent,
   ],
   templateUrl: './login.component.html',
   styleUrl: '../styles/auth-page.scss',
@@ -41,6 +44,9 @@ export class LoginComponent {
     password: ['', Validators.required],
   });
   public readonly isSubmitting = signal(false);
+  private readonly config = safeResource({ stream: () => this.auth.config() });
+  /** The way out for a forgotten password is only offered when the store can send the code. */
+  public readonly canRecoverPassword = computed(() => this.config.value()?.passwordReset ?? false);
   public readonly errorKey = signal<string | null>(null);
   public readonly returnUrlParams = () => {
     const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
