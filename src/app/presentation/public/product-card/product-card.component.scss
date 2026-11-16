@@ -223,3 +223,9 @@
     transform: scale(1) rotate(0);
   }
 }
+
+.product-card__rating {
+  display: block;
+  margin-bottom: $spacing-xs;
+  --star-size: 0.85rem;
+}

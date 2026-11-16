@@ -59,6 +59,20 @@ describe('ProductCardComponent', () => {
     });
   });
 
+  it('shows the stars of the product when it has reviews, and nothing when it has none', () => {
+    const show = (rating: object) => {
+      const fixture = TestBed.createComponent(ProductCardComponent);
+      fixture.componentRef.setInput('product', { ...tee, ...rating });
+      fixture.detectChanges();
+      return fixture.nativeElement as HTMLElement;
+    };
+
+    const rated = show({ ratingAverage: 4.5, ratingCount: 8 });
+    expect(rated.querySelector('.product-card__rating')?.textContent).toContain('(8)');
+
+    expect(show({ ratingAverage: 0, ratingCount: 0 }).querySelector('.product-card__rating')).toBeNull();
+  });
+
   it('links the product name to its page, opening on the variant that is selected', () => {
     const fixture = open();
     const link = fixture.nativeElement.querySelector('a.product-card__link') as HTMLAnchorElement;

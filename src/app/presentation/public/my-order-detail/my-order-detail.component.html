@@ -42,6 +42,19 @@
       </ol>
     }
 
+    @if (canConfirmReceipt()) {
+      <div class="detail__receipt">
+        <div>
+          <strong class="detail__receipt-title">{{ 'public.orders.received_title' | transloco }}</strong>
+          <p class="hint detail__receipt-hint">{{ 'public.orders.received_hint' | transloco }}</p>
+        </div>
+        <button type="button" mat-flat-button class="tone--dark" [disabled]="isConfirming()" (click)="markReceived()">
+          <mat-icon>inventory_2</mat-icon>
+          {{ 'public.orders.received_button' | transloco }}
+        </button>
+      </div>
+    }
+
     <div class="detail__card">
       <h2 class="detail__heading">{{ 'public.orders.items' | transloco: { count: unitCount() } }}</h2>
       <ul class="lines">
@@ -54,6 +67,17 @@
               <span class="lines__meta">{{ item.quantity }} × {{ item.price | localizedCurrency: lang() }}</span>
             </div>
             <strong class="lines__total">{{ item.total | localizedCurrency: lang() }}</strong>
+            @if (canReviewItems() && item.productId && reviewed().has(item.productId)) {
+              <span class="lines__reviewed">
+                <mat-icon aria-hidden="true">check_circle</mat-icon>
+                {{ 'public.orders.reviewed' | transloco }}
+              </span>
+            } @else if (canReviewItems() && item.productId) {
+              <a class="lines__review" [routerLink]="['/product', item.productId]" fragment="reviews">
+                <mat-icon aria-hidden="true">star_outline</mat-icon>
+                {{ 'public.orders.review_product' | transloco }}
+              </a>
+            }
           </li>
         }
       </ul>

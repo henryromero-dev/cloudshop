@@ -1,0 +1,24 @@
+@use 'styles/index' as *;
+
+:host {
+  display: inline-block;
+}
+
+.stars {
+  @include flex-row($spacing-xs);
+
+  &__track {
+    font-size: var(--star-size, 1rem);
+    line-height: 1;
+    letter-spacing: 0.1em;
+    color: transparent;
+    background: linear-gradient(90deg, $color-star var(--fill), $color-border var(--fill));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  &__count {
+    font-size: $font-size-sm;
+    color: $color-text-light;
+  }
+}

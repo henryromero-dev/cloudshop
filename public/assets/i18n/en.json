@@ -344,7 +344,13 @@
       "download_pdf": "Download order as PDF",
       "in_progress": "In progress",
       "past": "Past",
-      "chat_link": "Message the store"
+      "chat_link": "Message the store",
+      "received_title": "Did your order arrive?",
+      "received_hint": "Tell us when it reaches you. You will be able to review the products.",
+      "received_button": "I received it",
+      "received_thanks": "Thanks for letting us know. You can now review your products.",
+      "review_product": "Review this product",
+      "reviewed": "Already reviewed"
     },
     "terms": {
       "title": "Terms and conditions",
@@ -476,7 +482,8 @@
       "magazine": "Magazine",
       "pago_movil": "Pago Móvil",
       "collapse_menu": "Icons only",
-      "expand_menu": "Show labels"
+      "expand_menu": "Show labels",
+      "reviews": "Reviews"
     },
     "analytics": {
       "title": "Visits",
@@ -750,7 +757,7 @@
       "title": "Settings",
       "notifications": "Notifications",
       "order_email": "Emails for purchase alerts",
-      "order_email_hint": "Each one gets a notice for every purchase. Separate them with commas. Empty: no notices.",
+      "order_email_hint": "Gets a notice for each purchase, and one summary every 4 hours while customer messages are unread. Separate them with commas. Empty: no notices.",
       "saved": "Settings saved.",
       "pago_movil": "Pago Móvil",
       "pago_movil_hint": "Where customers send the money. All three fields are needed to offer Pago Móvil at checkout.",
@@ -930,6 +937,35 @@
       "customer": "Customer",
       "last_message": "Last message",
       "status": "Status"
+    },
+    "reviews": {
+      "title": "Reviews",
+      "subtitle": "What customers say about the products. They are published at once; you can hide one and show it again, or answer it.",
+      "filter": "Show reviews",
+      "visibility": {
+        "all": "All",
+        "visible": "Visible",
+        "hidden": "Hidden"
+      },
+      "product": "Product",
+      "review": "Review",
+      "date": "Date",
+      "state": "State",
+      "actions": "Actions",
+      "reply": "Reply",
+      "hide": "Hide review",
+      "show": "Show review",
+      "reply_label": "Public reply",
+      "reply_hint": "Everyone sees it under the review. Leave it empty to remove the reply.",
+      "send_reply": "Save reply",
+      "reply_saved": "Reply saved.",
+      "hidden": "Review hidden.",
+      "shown": "Review shown.",
+      "empty": "There are no reviews here.",
+      "edit": "Edit review",
+      "edit_hint": "The stars stay as the customer left them.",
+      "save_edit": "Save changes",
+      "edit_saved": "Review updated."
     }
   },
   "details": {
@@ -995,5 +1031,29 @@
         "thanks": "Thank you for your purchase!"
       }
     }
+  },
+  "reviews": {
+    "title": "Reviews",
+    "rating_label": "{{value}} out of 5 stars",
+    "stars": "{{count}} stars",
+    "your_rating": "Your rating",
+    "none_yet": "No reviews yet.",
+    "write_yours": "Write your review",
+    "title_field": "Title (optional)",
+    "comment_field": "Your opinion (optional)",
+    "publish": "Publish review",
+    "saved": "Thanks! Your review is published.",
+    "only_buyers": "Only customers who received this product can review it.",
+    "customer": "Customer",
+    "store_reply": "Reply from the store",
+    "show_more": "Show more reviews",
+    "once_hint": "Once published, you cannot change or remove it.",
+    "loading": "Loading reviews…",
+    "load_failed": "The reviews could not be loaded.",
+    "retry": "Try again",
+    "none_with_rating": "No reviews with that many stars.",
+    "only_stars": "Showing only {{count}}-star reviews",
+    "clear_filter": "Show all",
+    "filter_by": "Show only {{count}}-star reviews"
   }
 }

@@ -13,6 +13,9 @@
     <h3 class="product-card__name">
       <a class="product-card__link" [routerLink]="['/product', product().id]" [queryParams]="pageParams()">{{ product().name }}</a>
     </h3>
+    @if (product().ratingCount > 0) {
+      <cs-star-rating class="product-card__rating" [value]="product().ratingAverage" [count]="product().ratingCount" />
+    }
     <p class="product-card__price">
       <span class="product-card__price-current">{{ price() | localizedCurrency: lang() }}</span>
       @if (discount() > 0) {

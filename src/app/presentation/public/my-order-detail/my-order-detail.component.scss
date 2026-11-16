@@ -242,3 +242,57 @@
     color: $color-primary;
   }
 }
+
+.detail__receipt {
+  @include flex-row($spacing-md);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  background: $color-primary-soft;
+  border: 1px solid $color-primary;
+  border-radius: var(--panel-radius, #{$radius-lg});
+}
+
+.detail__receipt-title {
+  color: $color-ink;
+}
+
+.detail__receipt-hint {
+  margin-top: $spacing-2xs;
+}
+
+.lines__reviewed {
+  @include flex-row($spacing-2xs);
+  grid-column: 2 / -1;
+  width: fit-content;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-success;
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+}
+
+.lines__review {
+  @include flex-row($spacing-2xs);
+  grid-column: 2 / -1;
+  width: fit-content;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-primary-dark;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,48 @@
+@use 'styles/index' as *;
+
+:host {
+  display: block;
+}
+
+.star-input {
+  @include flex-row(2px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  &__legend {
+    @include visually-hidden;
+  }
+
+  &__star {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: $color-border;
+    cursor: pointer;
+    transition: color 0.1s ease;
+
+    &--on {
+      color: $color-star;
+    }
+
+    &:hover {
+      color: $color-star;
+    }
+
+    &:has(.star-input__radio:focus-visible) {
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
+      border-radius: $radius-sm;
+    }
+  }
+
+  &__radio,
+  &__text {
+    @include visually-hidden;
+  }
+}

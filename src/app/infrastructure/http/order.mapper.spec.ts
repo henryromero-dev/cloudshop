@@ -32,6 +32,14 @@ describe('order mapper', () => {
     expect(order.items[0].variantId).toBe('');
   });
 
+  it('keeps the product of a line, and has none when the variant is gone', () => {
+    const base = dto().items[0];
+    const order = toOrder(dto({ items: [{ ...base, variantId: 'v-1', productId: 'p-1' }, { ...base, productId: null }] }));
+
+    expect(order.items[0].productId).toBe('p-1');
+    expect(order.items[1].productId).toBeUndefined();
+  });
+
   it('keeps shipping and payment when present', () => {
     const order = toOrder(
       dto({

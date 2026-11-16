@@ -23,5 +23,6 @@ export abstract class CheckoutRepository {
   abstract confirmBinancePayment(reference: string): Observable<Order>;
   abstract getOrder(id: string): Observable<Order | null>;
   abstract listMine(): Observable<Order[]>;
+  abstract markReceived(id: string): Observable<Order>;
   abstract downloadOrderPdf(id: string): Observable<Blob>;
 }

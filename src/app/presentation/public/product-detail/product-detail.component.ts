@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,13 +8,17 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { of } from 'rxjs';
 import { safeResource } from '../../../application/safe-resource';
 import { CartStore } from '../../../application/state/cart.store';
+import { buildProductStructuredData } from '../../../core/model/product-structured-data';
 import { CategoryRepository } from '../../../core/ports/category.repository';
 import { ProductRepository } from '../../../core/ports/product.repository';
+import { StarRatingComponent } from '../../shared/components/star-rating/star-rating.component';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
 import { LocalizedCurrencyPipe } from '../../shared/pipes/localized-currency.pipe';
+import { StructuredDataService } from '../../shared/services/structured-data.service';
 import { LanguageService } from '../../shared/services/language.service';
 import { CartToastService } from '../cart-toast/cart-toast.service';
 import { createVariantSelection } from '../../shared/utils/variant-selection';
+import { ProductReviewsComponent } from './product-reviews/product-reviews.component';
 
 /** At or below this many units the page says how few are left. */
 const LOW_STOCK_LIMIT = 5;
@@ -28,7 +33,9 @@ const LOW_STOCK_LIMIT = 5;
     MatButtonModule,
     MatButtonToggleModule,
     MatIconModule,
+    ProductReviewsComponent,
     RouterLink,
+    StarRatingComponent,
     TranslocoPipe,
   ],
   templateUrl: './product-detail.component.html',
@@ -39,6 +46,8 @@ export class ProductDetailComponent {
   private readonly categoryRepository = inject(CategoryRepository);
   private readonly cart = inject(CartStore);
   private readonly cartToast = inject(CartToastService);
+  private readonly document = inject(DOCUMENT);
+  private readonly structuredData = inject(StructuredDataService);
 
   public readonly lang = inject(LanguageService).active;
 
@@ -78,6 +87,26 @@ export class ProductDetailComponent {
     return (this.allCategories.value() ?? []).filter((category) => ids.has(category.id));
   });
 
+  constructor() {
+    // Search engines get the product with its price and its stars; the block goes when the page does.
+    effect(() => {
+      const product = this.product();
+      this.structuredData.set(
+        'product',
+        product
+          ? buildProductStructuredData({
+              product,
+              price: this.price(),
+              inStock: this.inStock(),
+              sku: this.selectedVariant()?.sku ?? '',
+              origin: this.document.location.origin,
+            })
+          : null,
+      );
+    });
+    inject(DestroyRef).onDestroy(() => this.structuredData.set('product', null));
+  }
+
   public addToCart(): void {
     const product = this.product();
     const variant = this.selectedVariant();
@@ -93,5 +122,9 @@ export class ProductDetailComponent {
       quantity: 1,
     });
     this.cartToast.show({ name: variant.name, image: variant.image });
+  }
+
+  public goToReviews(): void {
+    this.document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }

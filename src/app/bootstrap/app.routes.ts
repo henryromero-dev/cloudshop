@@ -136,6 +136,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'reviews',
+        loadComponent: () =>
+          import('../presentation/backoffice/reviews/reviews-list.component').then((m) => m.ReviewsListComponent),
+      },
+      {
         path: 'messages',
         loadComponent: () =>
           import('../presentation/backoffice/messages/messages-inbox.component').then(

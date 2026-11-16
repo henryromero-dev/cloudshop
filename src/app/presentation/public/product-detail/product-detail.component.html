@@ -23,6 +23,11 @@
           <p class="product-page__brand">{{ item.brand }}</p>
         }
         <h1 class="product-page__name">{{ item.name }}</h1>
+        @if (item.ratingCount > 0) {
+          <button type="button" class="product-page__rating" (click)="goToReviews()">
+            <cs-star-rating [value]="item.ratingAverage" [count]="item.ratingCount" />
+          </button>
+        }
 
         <p class="product-page__price">
           <span class="product-page__price-current">{{ price() | localizedCurrency: lang() }}</span>
@@ -109,6 +114,8 @@
         </dl>
       </div>
     </div>
+
+    <cs-product-reviews [productId]="item.id" />
   } @else if (!resource.isLoading()) {
     <div class="product-page__missing">
       <p>{{ 'public.product.not_found' | transloco }}</p>

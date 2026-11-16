@@ -227,3 +227,22 @@
     color: $color-text-muted;
   }
 }
+
+/* Under the title, from the left like everything else in the column: a button would center its content otherwise. */
+.product-page__rating {
+  @include button-reset;
+  align-self: flex-start;
+  margin-top: -$spacing-xs;
+  text-align: left;
+  --star-size: 1.05rem;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+    border-radius: $radius-sm;
+  }
+}

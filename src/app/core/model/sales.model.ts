@@ -25,6 +25,7 @@ export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
 
 export interface OrderItem {
   variantId: string;
+  productId?: string;
   name: string;
   sku: string;
   image: string;

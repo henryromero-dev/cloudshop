@@ -7,7 +7,7 @@ export interface OrderDto extends Omit<Order, 'customerId' | 'shipping' | 'payme
   customerId: string | null;
   shipping: OrderShipping | null;
   payment: OrderPayment | null;
-  items: (Omit<OrderItem, 'variantId'> & { variantId: string | null })[];
+  items: (Omit<OrderItem, 'variantId' | 'productId'> & { variantId: string | null; productId?: string | null })[];
 }
 
 export const toOrder = (dto: OrderDto): Order => ({
@@ -15,7 +15,7 @@ export const toOrder = (dto: OrderDto): Order => ({
   customerId: dto.customerId ?? '',
   shipping: dto.shipping ?? undefined,
   payment: dto.payment ?? undefined,
-  items: dto.items.map((item) => ({ ...item, variantId: item.variantId ?? '' })),
+  items: dto.items.map((item) => ({ ...item, variantId: item.variantId ?? '', productId: item.productId ?? undefined })),
 });
 
 /**

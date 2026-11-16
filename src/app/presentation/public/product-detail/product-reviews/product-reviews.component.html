@@ -1,0 +1,106 @@
+<section class="reviews" id="reviews" aria-labelledby="reviews-title">
+  <h2 class="reviews__title" id="reviews-title">{{ 'reviews.title' | transloco }}</h2>
+
+  @if (isLoading()) {
+    <p class="hint" role="status">{{ 'reviews.loading' | transloco }}</p>
+  } @else if (loadFailed()) {
+    <p class="hint" role="alert">{{ 'reviews.load_failed' | transloco }}</p>
+    <button type="button" mat-stroked-button class="reviews__more" (click)="retry()">{{ 'reviews.retry' | transloco }}</button>
+  }
+
+  @if (summary(); as stats) {
+    @if (stats.count > 0) {
+      <div class="reviews__summary">
+        <div class="reviews__average">
+          <strong class="reviews__average-value">{{ stats.average }}</strong>
+          <cs-star-rating [value]="stats.average" [count]="stats.count" />
+        </div>
+        <ul class="reviews__bars">
+          @for (bar of bars(); track bar.star) {
+            <li>
+              <button
+                type="button"
+                class="reviews__bar"
+                [class.reviews__bar--on]="starFilter() === bar.star"
+                [attr.aria-pressed]="starFilter() === bar.star"
+                [attr.aria-label]="'reviews.filter_by' | transloco: { count: bar.star }"
+                [disabled]="bar.votes === 0"
+                (click)="filterBy(bar.star)"
+              >
+                <span class="reviews__bar-label" aria-hidden="true">{{ bar.star }} ★</span>
+                <span class="reviews__bar-track" aria-hidden="true"><span class="reviews__bar-fill" [style.width.%]="bar.share"></span></span>
+                <span class="reviews__bar-votes">{{ bar.votes }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    } @else {
+      <p class="hint">{{ 'reviews.none_yet' | transloco }}</p>
+    }
+  }
+
+  @if (canReview()) {
+    <form class="reviews__form" (submit)="$event.preventDefault(); save()" novalidate>
+      <h3 class="reviews__form-title">{{ 'reviews.write_yours' | transloco }}</h3>
+      <cs-star-input [value]="rating()" (valueChange)="rating.set($event)" />
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'reviews.title_field' | transloco }}</mat-label>
+        <input matInput type="text" autocomplete="off" [attr.maxlength]="maxTitle" [value]="title()" (input)="typeTitle($event)" />
+      </mat-form-field>
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'reviews.comment_field' | transloco }}</mat-label>
+        <textarea matInput rows="4" [attr.maxlength]="maxComment" [value]="comment()" (input)="typeComment($event)"></textarea>
+        <mat-hint align="end">{{ comment().length }} / {{ maxComment }}</mat-hint>
+      </mat-form-field>
+      <p class="hint">{{ 'reviews.once_hint' | transloco }}</p>
+      <div class="reviews__form-actions">
+        <button type="submit" mat-flat-button class="tone--dark" [disabled]="!canSave()">{{ 'reviews.publish' | transloco }}</button>
+      </div>
+    </form>
+  } @else if (!alreadyWritten()) {
+    <p class="hint reviews__note">{{ 'reviews.only_buyers' | transloco }}</p>
+  }
+
+  @if (starFilter() !== null) {
+    <p class="reviews__filter" role="status">
+      {{ 'reviews.only_stars' | transloco: { count: starFilter() } }}
+      <button type="button" class="reviews__filter-clear" (click)="clearFilter()">{{ 'reviews.clear_filter' | transloco }}</button>
+    </p>
+  }
+  @if (noneWithFilter()) {
+    <p class="hint">{{ 'reviews.none_with_rating' | transloco }}</p>
+  }
+
+  @if (reviews().length) {
+    <ul class="reviews__list">
+      @for (review of reviews(); track review.id) {
+        <li class="review">
+          <div class="review__head">
+            <cs-star-rating [value]="review.rating" />
+            <span class="review__author">{{ review.authorName || ('reviews.customer' | transloco) }}</span>
+            <time class="review__date" [attr.datetime]="review.createdAt">{{ review.createdAt | localizedDate: lang() }}</time>
+          </div>
+          @if (review.variants.length) {
+            <cs-review-variants class="review__variants" [variants]="review.variants" />
+          }
+          @if (review.title) {
+            <h3 class="review__title">{{ review.title }}</h3>
+          }
+          @if (review.comment) {
+            <p class="review__comment">{{ review.comment }}</p>
+          }
+          @if (review.reply) {
+            <div class="review__reply">
+              <strong class="review__reply-label">{{ 'reviews.store_reply' | transloco }}</strong>
+              <p class="review__reply-text">{{ review.reply }}</p>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+    @if (canShowMore()) {
+      <button type="button" mat-stroked-button class="reviews__more" (click)="showMore()">{{ 'reviews.show_more' | transloco }}</button>
+    }
+  }
+</section>

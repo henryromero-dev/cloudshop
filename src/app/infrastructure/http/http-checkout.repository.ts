@@ -77,6 +77,10 @@ export class HttpCheckoutRepository extends CheckoutRepository {
     return this.api.get<OrderDto[]>('/orders/mine').pipe(map((orders) => orders.map(toOrder)));
   }
 
+  public markReceived(id: string): Observable<Order> {
+    return this.api.post<OrderDto>(`/orders/mine/${id}/received`).pipe(map(toOrder));
+  }
+
   public getOrder(id: string): Observable<Order | null> {
     return this.api.get<OrderDto>(`/checkout/orders/${id}`).pipe(map(toOrder), nullIfNotFound());
   }

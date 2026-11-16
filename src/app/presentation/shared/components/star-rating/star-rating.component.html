@@ -1,0 +1,6 @@
+<span class="stars" role="img" [attr.aria-label]="'reviews.rating_label' | transloco: { value: rounded() }">
+  <span class="stars__track" aria-hidden="true" [style.--fill]="fill()">★★★★★</span>
+  @if (count() !== null) {
+    <span class="stars__count">({{ count() }})</span>
+  }
+</span>

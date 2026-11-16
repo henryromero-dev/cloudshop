@@ -1,12 +1,16 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { of } from 'rxjs';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { AuthStore } from '../../../application/state/auth.store';
 import { CartStore } from '../../../application/state/cart.store';
 import { Category, Color, Product, Size, Variant } from '../../../core/model/catalog.model';
 import { CategoryRepository } from '../../../core/ports/category.repository';
 import { ProductRepository } from '../../../core/ports/product.repository';
+import { ReviewRepository } from '../../../core/ports/review.repository';
+import { NotificationService } from '../../shared/services/notification.service';
 import { CartToastService } from '../cart-toast/cart-toast.service';
 import { ProductDetailComponent } from './product-detail.component';
 
@@ -79,6 +83,15 @@ describe('ProductDetailComponent', () => {
         { provide: CategoryRepository, useValue: { listAll: () => of(categories) } },
         { provide: CartStore, useValue: { add } },
         { provide: CartToastService, useValue: { show } },
+        { provide: AuthStore, useValue: { isAuthenticated: signal(false) } },
+        { provide: NotificationService, useValue: { success: vi.fn(), error: vi.fn() } },
+        {
+          provide: ReviewRepository,
+          useValue: {
+            forProduct: () => of({ summary: { average: 0, count: 0, distribution: [0, 0, 0, 0, 0] }, reviews: { items: [], total: 0, page: 1, pageSize: 10 } }),
+            mine: () => of({ review: null, canReview: false }),
+          },
+        },
       ],
     });
   });
@@ -94,6 +107,57 @@ describe('ProductDetailComponent', () => {
     expect(text).toContain('BLACK-S');
     expect(text).toContain('public.product.new');
     expect(fixture.nativeElement.querySelector('.product-page__image').getAttribute('src')).toBe('img-black-s');
+  });
+
+  it('shows the stars of the product under its name when it has reviews, and nothing when it has none', async () => {
+    getPublishedById.mockReturnValue(of({ ...tee(VARIANTS), ratingAverage: 4.5, ratingCount: 12 }));
+    const fixture = await open();
+    expect(fixture.nativeElement.querySelector('.product-page__rating cs-star-rating')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.product-page__rating')?.textContent).toContain('(12)');
+
+    getPublishedById.mockReturnValue(of({ ...tee(VARIANTS), ratingAverage: 0, ratingCount: 0 }));
+    const without = await open();
+    expect(without.nativeElement.querySelector('.product-page__rating')).toBeNull();
+  });
+
+  describe('for search engines', () => {
+    const block = () => document.head.querySelector<HTMLScriptElement>('script[data-structured="product"]');
+
+    afterEach(() => block()?.remove());
+
+    it('puts the product in the head with its price and its stars', async () => {
+      getPublishedById.mockReturnValue(of({ ...tee(VARIANTS), ratingAverage: 4.5, ratingCount: 12 }));
+      await open();
+
+      const data = JSON.parse(block()?.textContent ?? '{}');
+      expect(data['@type']).toBe('Product');
+      expect(data.name).toBe('Classic Tee');
+      expect(data.sku).toBe('BLACK-S');
+      expect(data.offers.price).toBe('40.00');
+      expect(data.aggregateRating).toMatchObject({ ratingValue: 4.5, reviewCount: 12 });
+    });
+
+    it('says nothing about stars for a product without reviews', async () => {
+      getPublishedById.mockReturnValue(of({ ...tee(VARIANTS), ratingAverage: 0, ratingCount: 0 }));
+      await open();
+
+      expect(JSON.parse(block()?.textContent ?? '{}')).not.toHaveProperty('aggregateRating');
+    });
+
+    it('takes it out of the head when the page closes', async () => {
+      const fixture = await open();
+      expect(block()).not.toBeNull();
+
+      fixture.destroy();
+
+      expect(block()).toBeNull();
+    });
+  });
+
+  it('has the reviews of the product at the bottom of the page', async () => {
+    const fixture = await open();
+
+    expect(fixture.nativeElement.querySelector('cs-product-reviews #reviews')).not.toBeNull();
   });
 
   it('lists the categories of the product as links to the shop, and leaves the others out', async () => {

@@ -1,0 +1,10 @@
+<fieldset class="star-input">
+  <legend class="star-input__legend">{{ 'reviews.your_rating' | transloco }}</legend>
+  @for (star of stars; track star) {
+    <label class="star-input__star" [class.star-input__star--on]="star <= value()">
+      <input class="star-input__radio" type="radio" [name]="name" [value]="star" [checked]="star === value()" (change)="choose(star)" />
+      <span aria-hidden="true">★</span>
+      <span class="star-input__text">{{ 'reviews.stars' | transloco: { count: star } }}</span>
+    </label>
+  }
+</fieldset>

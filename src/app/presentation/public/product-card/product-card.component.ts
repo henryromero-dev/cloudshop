@@ -6,6 +6,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CartStore } from '../../../application/state/cart.store';
 import { Product } from '../../../core/model/catalog.model';
+import { StarRatingComponent } from '../../shared/components/star-rating/star-rating.component';
 import { LocalizedCurrencyPipe } from '../../shared/pipes/localized-currency.pipe';
 import { LanguageService } from '../../shared/services/language.service';
 import { createVariantSelection } from '../../shared/utils/variant-selection';
@@ -17,7 +18,7 @@ const ADDED_FLASH_MS = 1400;
   selector: 'cs-product-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [LocalizedCurrencyPipe, MatButtonModule, MatButtonToggleModule, MatIconModule, RouterLink, TranslocoPipe],
+  imports: [LocalizedCurrencyPipe, MatButtonModule, MatButtonToggleModule, MatIconModule, RouterLink, StarRatingComponent, TranslocoPipe],
   templateUrl: './product-card.component.html',
   styleUrl: './product-card.component.scss',
 })

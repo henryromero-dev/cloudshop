@@ -39,6 +39,8 @@ import { PaypalPaymentGateway } from '../payments/paypal.payment-gateway';
 import { LocalCartStorage } from '../storage/local-cart.storage';
 import { HttpOrderChatRepository } from '../http/http-order-chat.repository';
 import { LocalMenuPreferencesStorage } from '../storage/local-menu-preferences.storage';
+import { ReviewRepository } from '../../core/ports/review.repository';
+import { HttpReviewRepository } from '../http/http-review.repository';
 import { LocalSessionStorage } from '../storage/local-session.storage';
 
 /**
@@ -64,6 +66,7 @@ export function provideAdapters(apiUrl: string): Provider[] {
     { provide: ContentRepository, useClass: HttpContentRepository },
     { provide: SettingsRepository, useClass: HttpSettingsRepository },
     { provide: OrderChatRepository, useClass: HttpOrderChatRepository },
+    { provide: ReviewRepository, useClass: HttpReviewRepository },
     { provide: CartStoragePort, useClass: LocalCartStorage },
     { provide: SessionStoragePort, useClass: LocalSessionStorage },
     { provide: MenuPreferencesStoragePort, useClass: LocalMenuPreferencesStorage },

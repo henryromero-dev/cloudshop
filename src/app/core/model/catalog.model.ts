@@ -72,11 +72,13 @@ export interface Product extends AuditInfo {
   featured: boolean;
   isNew: boolean;
   mainImage: string;
+  ratingAverage: number;
+  ratingCount: number;
   categoryIds: string[];
   variants: Variant[];
 }
 
-export type ProductInput = Omit<Product, keyof AuditInfo | 'id'> & { id?: string };
+export type ProductInput = Omit<Product, keyof AuditInfo | 'id' | 'ratingAverage' | 'ratingCount'> & { id?: string };
 
 export interface ProductListFilter {
   name: string;

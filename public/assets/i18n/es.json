@@ -344,7 +344,13 @@
       "download_pdf": "Descargar pedido en PDF",
       "in_progress": "En curso",
       "past": "Anteriores",
-      "chat_link": "Escribir a la tienda"
+      "chat_link": "Escribir a la tienda",
+      "received_title": "¿Te llegó el pedido?",
+      "received_hint": "Avísanos cuando lo recibas. Podrás reseñar los productos.",
+      "received_button": "Ya lo recibí",
+      "received_thanks": "Gracias por avisarnos. Ya puedes reseñar tus productos.",
+      "review_product": "Reseñar este producto",
+      "reviewed": "Ya reseñado"
     },
     "terms": {
       "title": "Términos y condiciones",
@@ -476,7 +482,8 @@
       "magazine": "Revista",
       "pago_movil": "Pago Móvil",
       "collapse_menu": "Solo iconos",
-      "expand_menu": "Mostrar nombres"
+      "expand_menu": "Mostrar nombres",
+      "reviews": "Reseñas"
     },
     "analytics": {
       "title": "Visitas",
@@ -750,7 +757,7 @@
       "title": "Ajustes",
       "notifications": "Notificaciones",
       "order_email": "Correos para avisos de compra",
-      "order_email_hint": "Cada uno recibe un aviso por cada compra. Sepáralos con comas. Vacío: sin avisos.",
+      "order_email_hint": "Cada uno recibe un aviso por cada compra y un resumen cada 4 horas mientras haya mensajes de clientes sin leer. Sepáralos con comas. Vacío: sin avisos.",
       "saved": "Ajustes guardados.",
       "pago_movil": "Pago Móvil",
       "pago_movil_hint": "Donde los clientes envían el dinero. Hacen falta los tres campos para ofrecer Pago Móvil en el checkout.",
@@ -930,6 +937,35 @@
       "customer": "Cliente",
       "last_message": "Último mensaje",
       "status": "Estado"
+    },
+    "reviews": {
+      "title": "Reseñas",
+      "subtitle": "Lo que dicen los clientes de los productos. Se publican al instante; puedes ocultar una y volver a mostrarla, o responderla.",
+      "filter": "Mostrar reseñas",
+      "visibility": {
+        "all": "Todas",
+        "visible": "Visibles",
+        "hidden": "Ocultas"
+      },
+      "product": "Producto",
+      "review": "Reseña",
+      "date": "Fecha",
+      "state": "Estado",
+      "actions": "Acciones",
+      "reply": "Responder",
+      "hide": "Ocultar reseña",
+      "show": "Mostrar reseña",
+      "reply_label": "Respuesta pública",
+      "reply_hint": "Todos la ven debajo de la reseña. Déjala vacía para quitar la respuesta.",
+      "send_reply": "Guardar respuesta",
+      "reply_saved": "Respuesta guardada.",
+      "hidden": "Reseña oculta.",
+      "shown": "Reseña visible.",
+      "empty": "No hay reseñas aquí.",
+      "edit": "Editar reseña",
+      "edit_hint": "Las estrellas quedan como las dejó el cliente.",
+      "save_edit": "Guardar cambios",
+      "edit_saved": "Reseña actualizada."
     }
   },
   "details": {
@@ -995,5 +1031,29 @@
         "thanks": "¡Gracias por tu compra!"
       }
     }
+  },
+  "reviews": {
+    "title": "Reseñas",
+    "rating_label": "{{value}} de 5 estrellas",
+    "stars": "{{count}} estrellas",
+    "your_rating": "Tu puntuación",
+    "none_yet": "Todavía no hay reseñas.",
+    "write_yours": "Escribe tu reseña",
+    "title_field": "Título (opcional)",
+    "comment_field": "Tu opinión (opcional)",
+    "publish": "Publicar reseña",
+    "saved": "¡Gracias! Tu reseña está publicada.",
+    "only_buyers": "Solo los clientes que recibieron este producto pueden reseñarlo.",
+    "customer": "Cliente",
+    "store_reply": "Respuesta de la tienda",
+    "show_more": "Ver más reseñas",
+    "once_hint": "Una vez publicada, no podrás cambiarla ni eliminarla.",
+    "loading": "Cargando reseñas…",
+    "load_failed": "No se pudieron cargar las reseñas.",
+    "retry": "Reintentar",
+    "none_with_rating": "No hay reseñas con esas estrellas.",
+    "only_stars": "Mostrando solo reseñas de {{count}} estrellas",
+    "clear_filter": "Ver todas",
+    "filter_by": "Ver solo reseñas de {{count}} estrellas"
   }
 }

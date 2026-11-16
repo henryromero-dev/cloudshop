@@ -1,0 +1,210 @@
+@use 'styles/index' as *;
+
+:host {
+  display: block;
+  --panel-radius: #{$radius-sm};
+}
+
+.reviews {
+  @include flex-column($spacing-md);
+  margin-top: $spacing-2xl;
+  padding-top: $spacing-xl;
+  border-top: 1px solid $color-border;
+  scroll-margin-top: 96px;
+
+  &__title {
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-black;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: $color-ink;
+  }
+
+  &__summary {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: $spacing-xl;
+    align-items: center;
+
+    @include respond-below($breakpoint-sm) {
+      grid-template-columns: 1fr;
+      gap: $spacing-md;
+    }
+  }
+
+  &__average {
+    @include flex-column($spacing-xs);
+    --star-size: 1.25rem;
+  }
+
+  &__average-value {
+    font-family: $font-family-display;
+    font-size: $font-size-3xl;
+    line-height: 1;
+    color: $color-ink;
+  }
+
+  &__bars {
+    @include flex-column(6px);
+    max-width: 420px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__bar {
+    @include button-reset;
+    display: grid;
+    grid-template-columns: 32px 1fr 32px;
+    gap: $spacing-sm;
+    align-items: center;
+    width: 100%;
+    padding: 2px $spacing-xs;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    cursor: pointer;
+    border-radius: var(--panel-radius);
+
+    &:hover:not(:disabled),
+    &--on {
+      background: $color-primary-soft;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.55;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
+    }
+  }
+
+  &__filter {
+    @include flex-row($spacing-sm);
+    flex-wrap: wrap;
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__filter-clear {
+    @include button-reset;
+    font-weight: $font-weight-semibold;
+    color: $color-primary-dark;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  &__bar-track {
+    height: 8px;
+    overflow: hidden;
+    background: $color-bg-tertiary;
+    border-radius: $radius-pill;
+  }
+
+  &__bar-fill {
+    display: block;
+    height: 100%;
+    background: $color-star;
+  }
+
+  &__bar-votes {
+    text-align: right;
+  }
+
+  &__note {
+    margin: 0;
+  }
+
+  &__form {
+    @include flex-column($spacing-sm);
+    padding: $spacing-lg;
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: var(--panel-radius);
+  }
+
+  &__form-title {
+    margin: 0;
+    font-size: $font-size-lg;
+    color: $color-ink;
+  }
+
+  &__form-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__list {
+    @include flex-column(0);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__more {
+    align-self: center;
+  }
+}
+
+.review {
+  @include flex-column($spacing-xs);
+  padding: $spacing-md 0;
+  border-bottom: 1px solid $color-border;
+
+  &__head {
+    @include flex-row($spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  &__author {
+    font-weight: $font-weight-semibold;
+    color: $color-ink;
+  }
+
+  &__date {
+    margin-left: auto;
+    font-size: $font-size-sm;
+    color: $color-text-light;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: $font-size-base;
+    color: $color-ink;
+  }
+
+  &__comment {
+    margin: 0;
+    line-height: 1.6;
+    color: $color-text-muted;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  &__reply {
+    margin-top: $spacing-xs;
+    padding: $spacing-sm $spacing-md;
+    background: $color-bg;
+    border-left: 3px solid $color-primary;
+    border-radius: var(--panel-radius);
+  }
+
+  &__reply-label {
+    font-size: $font-size-sm;
+    color: $color-ink;
+  }
+
+  &__reply-text {
+    margin: $spacing-2xs 0 0;
+    font-size: $font-size-sm;
+    line-height: 1.55;
+    color: $color-text-muted;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+}

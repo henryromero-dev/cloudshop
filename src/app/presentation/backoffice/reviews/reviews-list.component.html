@@ -1,0 +1,129 @@
+<section class="page">
+  <cs-loading-overlay [visible]="reviews.isLoading() || isSaving()" />
+  <header class="page__header">
+    <div>
+      <h1 class="page__title">{{ 'backoffice.reviews.title' | transloco }}</h1>
+      <p class="hint reviews__subtitle">{{ 'backoffice.reviews.subtitle' | transloco }}</p>
+    </div>
+  </header>
+
+  <div class="filters">
+    <mat-button-toggle-group hideSingleSelectionIndicator [value]="visibility()" [aria-label]="'backoffice.reviews.filter' | transloco" (change)="filter($event.value)">
+      @for (option of visibilities; track option) {
+        <mat-button-toggle [value]="option">{{ 'backoffice.reviews.visibility.' + option | transloco }}</mat-button-toggle>
+      }
+    </mat-button-toggle-group>
+  </div>
+
+  <div class="data-table__wrapper">
+    <table class="data-table__table">
+      <thead>
+        <tr>
+          <th class="data-table__head">{{ 'backoffice.reviews.product' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.reviews.review' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.reviews.date' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.reviews.state' | transloco }}</th>
+          <th class="data-table__head"><span class="reviews__sr">{{ 'backoffice.reviews.actions' | transloco }}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (review of rows(); track review.id) {
+          <tr class="data-table__row" [class.reviews__row--hidden]="review.hiddenAt">
+            <td [attr.data-label]="'backoffice.reviews.product' | transloco" class="data-table__cell">
+              <a class="reviews__product" [routerLink]="['/backoffice/product', review.productId]">{{ review.productName }}</a>
+            </td>
+            <td [attr.data-label]="'backoffice.reviews.review' | transloco" class="data-table__cell">
+              <div class="reviews__head">
+                <cs-star-rating [value]="review.rating" />
+                <span class="reviews__author">{{ review.authorName || ('reviews.customer' | transloco) }}</span>
+              </div>
+              @if (review.variants.length) {
+                <cs-review-variants class="reviews__variants" [variants]="review.variants" />
+              }
+              @if (review.title) {
+                <strong class="reviews__review-title">{{ review.title }}</strong>
+              }
+              @if (review.comment) {
+                <p class="reviews__comment">{{ review.comment }}</p>
+              }
+              @if (review.reply) {
+                <p class="reviews__reply"><strong>{{ 'reviews.store_reply' | transloco }}:</strong> {{ review.reply }}</p>
+              }
+            </td>
+            <td [attr.data-label]="'backoffice.reviews.date' | transloco" class="data-table__cell">{{ review.createdAt | localizedDate: lang() }}</td>
+            <td [attr.data-label]="'backoffice.reviews.state' | transloco" class="data-table__cell">
+              <span [class]="review.hiddenAt ? 'badge' : 'badge badge--success'">{{
+                (review.hiddenAt ? 'backoffice.reviews.visibility.hidden' : 'backoffice.reviews.visibility.visible') | transloco
+              }}</span>
+            </td>
+            <td class="data-table__cell data-table__cell--actions">
+              <button type="button" mat-icon-button [attr.aria-label]="'backoffice.reviews.edit' | transloco" (click)="startEdit(review)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button type="button" mat-icon-button [attr.aria-label]="'backoffice.reviews.reply' | transloco" (click)="startReply(review)">
+                <mat-icon>reply</mat-icon>
+              </button>
+              <button
+                type="button"
+                mat-icon-button
+                [attr.aria-label]="(review.hiddenAt ? 'backoffice.reviews.show' : 'backoffice.reviews.hide') | transloco"
+                (click)="toggleHidden(review)"
+              >
+                <mat-icon>{{ review.hiddenAt ? 'visibility' : 'visibility_off' }}</mat-icon>
+              </button>
+            </td>
+          </tr>
+          @if (editing() === review.id) {
+            <tr class="reviews__reply-row">
+              <td class="data-table__cell" colspan="5">
+                <form class="reviews__reply-form" (submit)="$event.preventDefault(); sendEdit()" novalidate>
+                  <mat-form-field subscriptSizing="dynamic">
+                    <mat-label>{{ 'reviews.title_field' | transloco }}</mat-label>
+                    <input matInput type="text" autocomplete="off" [attr.maxlength]="maxTitle" [value]="editTitle()" (input)="typeEditTitle($event)" />
+                  </mat-form-field>
+                  <mat-form-field subscriptSizing="dynamic">
+                    <mat-label>{{ 'reviews.comment_field' | transloco }}</mat-label>
+                    <textarea matInput rows="4" [attr.maxlength]="maxComment" [value]="editComment()" (input)="typeEditComment($event)"></textarea>
+                    <mat-hint>{{ 'backoffice.reviews.edit_hint' | transloco }}</mat-hint>
+                  </mat-form-field>
+                  <div class="reviews__reply-actions">
+                    <button type="button" mat-stroked-button (click)="cancelEdit()">{{ 'common.cancel' | transloco }}</button>
+                    <button type="submit" mat-flat-button [disabled]="isSaving()">{{ 'backoffice.reviews.save_edit' | transloco }}</button>
+                  </div>
+                </form>
+              </td>
+            </tr>
+          }
+          @if (replyingTo() === review.id) {
+            <tr class="reviews__reply-row">
+              <td class="data-table__cell" colspan="5">
+                <form class="reviews__reply-form" (submit)="$event.preventDefault(); sendReply()" novalidate>
+                  <mat-form-field subscriptSizing="dynamic">
+                    <mat-label>{{ 'backoffice.reviews.reply_label' | transloco }}</mat-label>
+                    <textarea matInput rows="3" [attr.maxlength]="maxReply" [value]="replyText()" (input)="typeReply($event)"></textarea>
+                    <mat-hint>{{ 'backoffice.reviews.reply_hint' | transloco }}</mat-hint>
+                  </mat-form-field>
+                  <div class="reviews__reply-actions">
+                    <button type="button" mat-stroked-button (click)="cancelReply()">{{ 'common.cancel' | transloco }}</button>
+                    <button type="submit" mat-flat-button [disabled]="!canSendReply()">{{ 'backoffice.reviews.send_reply' | transloco }}</button>
+                  </div>
+                </form>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+    @if (rows().length === 0 && !reviews.isLoading()) {
+      <p class="data-table__empty">{{ 'backoffice.reviews.empty' | transloco }}</p>
+    }
+  </div>
+
+  <cs-pagination
+    [total]="total()"
+    [page]="page()"
+    [pageSize]="pageSize()"
+    (pageChange)="page.set($event)"
+    (pageSizeChange)="changePageSize($event)"
+  />
+</section>

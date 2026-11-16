@@ -1,0 +1,72 @@
+@use 'styles/index' as *;
+
+.reviews {
+  &__subtitle {
+    margin: $spacing-xs 0 0;
+  }
+
+  &__sr {
+    @include visually-hidden;
+  }
+
+  &__product {
+    font-weight: $font-weight-semibold;
+    color: $color-ink;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__head {
+    @include flex-row($spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  &__author {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__variants {
+    margin-top: $spacing-xs;
+  }
+
+  &__review-title {
+    display: block;
+    margin-top: $spacing-xs;
+    color: $color-ink;
+  }
+
+  &__comment,
+  &__reply {
+    max-width: 520px;
+    margin: $spacing-2xs 0 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  &__reply {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__row--hidden td {
+    opacity: 0.6;
+  }
+
+  &__row--hidden td:last-child {
+    opacity: 1;
+  }
+
+  &__reply-form {
+    @include flex-column($spacing-sm);
+    max-width: 640px;
+  }
+
+  &__reply-actions {
+    @include flex-row($spacing-sm);
+    justify-content: flex-end;
+  }
+}

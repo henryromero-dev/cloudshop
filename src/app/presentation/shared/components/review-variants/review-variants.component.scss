@@ -1,0 +1,25 @@
+@use 'styles/index' as *;
+
+:host {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.variant {
+  @include flex-row($spacing-xs);
+  padding: 2px $spacing-sm;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: var(--panel-radius, #{$radius-sm});
+
+  &__swatch {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border: 1px solid rgba($color-ink, 0.2);
+    border-radius: 50%;
+  }
+}

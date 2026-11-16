@@ -344,7 +344,13 @@
       "download_pdf": "Télécharger la commande en PDF",
       "in_progress": "En cours",
       "past": "Précédentes",
-      "chat_link": "Écrire à la boutique"
+      "chat_link": "Écrire à la boutique",
+      "received_title": "Votre commande est-elle arrivée ?",
+      "received_hint": "Dites-le-nous quand vous la recevez. Vous pourrez donner votre avis sur les produits.",
+      "received_button": "Je l'ai reçue",
+      "received_thanks": "Merci de nous avoir prévenus. Vous pouvez maintenant donner votre avis sur vos produits.",
+      "review_product": "Donner un avis sur ce produit",
+      "reviewed": "Déjà évalué"
     },
     "terms": {
       "title": "Conditions générales",
@@ -476,7 +482,8 @@
       "magazine": "Magazine",
       "pago_movil": "Pago Móvil",
       "collapse_menu": "Icônes seules",
-      "expand_menu": "Afficher les noms"
+      "expand_menu": "Afficher les noms",
+      "reviews": "Avis"
     },
     "analytics": {
       "title": "Visites",
@@ -750,7 +757,7 @@
       "title": "Paramètres",
       "notifications": "Notifications",
       "order_email": "E-mails pour les alertes d'achat",
-      "order_email_hint": "Chacun reçoit un avis pour chaque achat. Séparez-les par des virgules. Vide : aucun avis.",
+      "order_email_hint": "Chacun reçoit un avis pour chaque achat, et un résumé toutes les 4 heures tant que des messages de clients ne sont pas lus. Séparez-les par des virgules. Vide : aucun avis.",
       "saved": "Paramètres enregistrés.",
       "pago_movil": "Pago Móvil",
       "pago_movil_hint": "Où les clients envoient l’argent. Les trois champs sont nécessaires pour proposer Pago Móvil au paiement.",
@@ -930,6 +937,35 @@
       "customer": "Client",
       "last_message": "Dernier message",
       "status": "Statut"
+    },
+    "reviews": {
+      "title": "Avis",
+      "subtitle": "Ce que les clients disent des produits. Ils sont publiés immédiatement ; vous pouvez en masquer un et le réafficher, ou y répondre.",
+      "filter": "Afficher les avis",
+      "visibility": {
+        "all": "Tous",
+        "visible": "Visibles",
+        "hidden": "Masqués"
+      },
+      "product": "Produit",
+      "review": "Avis",
+      "date": "Date",
+      "state": "État",
+      "actions": "Actions",
+      "reply": "Répondre",
+      "hide": "Masquer l'avis",
+      "show": "Afficher l'avis",
+      "reply_label": "Réponse publique",
+      "reply_hint": "Tout le monde la voit sous l’avis. Laissez vide pour supprimer la réponse.",
+      "send_reply": "Enregistrer la réponse",
+      "reply_saved": "Réponse enregistrée.",
+      "hidden": "Avis masqué.",
+      "shown": "Avis affiché.",
+      "empty": "Il n'y a aucun avis ici.",
+      "edit": "Modifier l'avis",
+      "edit_hint": "Les étoiles restent celles laissées par le client.",
+      "save_edit": "Enregistrer",
+      "edit_saved": "Avis mis à jour."
     }
   },
   "details": {
@@ -995,5 +1031,29 @@
         "thanks": "Merci pour votre achat !"
       }
     }
+  },
+  "reviews": {
+    "title": "Avis",
+    "rating_label": "{{value}} sur 5 étoiles",
+    "stars": "{{count}} étoiles",
+    "your_rating": "Votre note",
+    "none_yet": "Il n'y a pas encore d'avis.",
+    "write_yours": "Écrivez votre avis",
+    "title_field": "Titre (facultatif)",
+    "comment_field": "Votre opinion (facultatif)",
+    "publish": "Publier l'avis",
+    "saved": "Merci ! Votre avis est publié.",
+    "only_buyers": "Seuls les clients ayant reçu ce produit peuvent donner un avis.",
+    "customer": "Client",
+    "store_reply": "Réponse de la boutique",
+    "show_more": "Voir plus d'avis",
+    "once_hint": "Une fois publié, vous ne pourrez ni le modifier ni le supprimer.",
+    "loading": "Chargement des avis…",
+    "load_failed": "Les avis n'ont pas pu être chargés.",
+    "retry": "Réessayer",
+    "none_with_rating": "Aucun avis avec ce nombre d'étoiles.",
+    "only_stars": "Uniquement les avis à {{count}} étoiles",
+    "clear_filter": "Tout afficher",
+    "filter_by": "Voir uniquement les avis à {{count}} étoiles"
   }
 }
