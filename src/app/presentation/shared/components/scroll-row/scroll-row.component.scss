@@ -1,0 +1,56 @@
+@use 'styles/index' as *;
+
+:host {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.scroll-row {
+  &__track {
+    display: flex;
+    /* Centered when they fit; `safe` keeps the first one reachable when they scroll. */
+    justify-content: safe center;
+    gap: var(--scroll-row-gap, #{$spacing-md});
+    padding-top: var(--scroll-row-padding-top, 0);
+    overflow-x: auto;
+    /* Swipes and scrolls sideways, with no bar in sight: the arrows say there is more. */
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__arrow {
+    @include button-reset;
+    position: absolute;
+    top: var(--scroll-row-arrow-top, 50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: $color-ink;
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-round;
+    box-shadow: $shadow-md;
+    transform: translateY(-50%);
+
+    &:hover,
+    &:focus-visible {
+      color: $color-white;
+      background: $color-ink;
+    }
+
+    &--back {
+      left: 0;
+    }
+
+    &--forward {
+      right: 0;
+    }
+  }
+}

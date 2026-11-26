@@ -54,7 +54,9 @@
     "unsaved": {
       "title": "Cambios sin guardar",
       "message": "Si sales ahora, perderás los cambios que hiciste en este pedido."
-    }
+    },
+    "scroll_back": "Ver anteriores",
+    "scroll_forward": "Ver más"
   },
   "errors": {
     "unexpected": "Algo salió mal. Inténtalo de nuevo.",

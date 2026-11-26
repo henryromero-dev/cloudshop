@@ -37,24 +37,17 @@ $dock-height: 52px;
   }
 
   &__stories {
-    display: flex;
-    /* Centered when they fit; `safe` keeps the first one reachable when they scroll. */
-    justify-content: safe center;
-    gap: $spacing-lg;
+    /* The row and its arrows live in `cs-scroll-row`; the arrows sit level with the middle of the round pictures. */
+    --scroll-row-gap: #{$spacing-lg};
+    --scroll-row-padding-top: #{$spacing-xl};
+    --scroll-row-arrow-top: #{$spacing-xl + 44px};
     margin-top: $spacing-2xl;
-    padding: $spacing-xl 0 0;
     border-top: 1px solid $color-border;
-    overflow-x: auto;
-    /* Swipes and scrolls sideways, with no bar in sight. */
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
 
     @include respond-below($breakpoint-md) {
-      gap: $spacing-md;
-      padding-top: $spacing-lg;
+      --scroll-row-gap: #{$spacing-md};
+      --scroll-row-padding-top: #{$spacing-lg};
+      --scroll-row-arrow-top: #{$spacing-lg + 36px};
     }
   }
 

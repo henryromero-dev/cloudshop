@@ -82,26 +82,28 @@
 
   @if (categories.value()?.length) {
     <nav class="shop__stories" [attr.aria-label]="'public.shop.category' | transloco">
-      @for (category of categories.value(); track category.id) {
-        <a
-          class="shop__story"
-          [class.shop__story--active]="filter().categoryId === category.id"
-          [attr.aria-current]="filter().categoryId === category.id ? 'true' : null"
-          [routerLink]="[]"
-          [queryParams]="{ categoryId: category.id, page: null }"
-          queryParamsHandling="merge"
-          (click)="toTop()"
-        >
-          <span class="shop__story-ring">
-            @if (category.image) {
-              <img class="shop__story-picture" [src]="category.image" alt="" loading="lazy" />
-            } @else {
-              <span class="shop__story-picture">{{ category.name.charAt(0) }}</span>
-            }
-          </span>
-          <span class="shop__story-name">{{ category.name }}</span>
-        </a>
-      }
+      <cs-scroll-row>
+        @for (category of categories.value(); track category.id) {
+          <a
+            class="shop__story"
+            [class.shop__story--active]="filter().categoryId === category.id"
+            [attr.aria-current]="filter().categoryId === category.id ? 'true' : null"
+            [routerLink]="[]"
+            [queryParams]="{ categoryId: category.id, page: null }"
+            queryParamsHandling="merge"
+            (click)="toTop()"
+          >
+            <span class="shop__story-ring">
+              @if (category.image) {
+                <img class="shop__story-picture" [src]="category.image" alt="" loading="lazy" />
+              } @else {
+                <span class="shop__story-picture">{{ category.name.charAt(0) }}</span>
+              }
+            </span>
+            <span class="shop__story-name">{{ category.name }}</span>
+          </a>
+        }
+      </cs-scroll-row>
     </nav>
   }
 </div>

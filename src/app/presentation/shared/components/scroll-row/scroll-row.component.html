@@ -1,0 +1,15 @@
+@if (canGoBack()) {
+  <button type="button" class="scroll-row__arrow scroll-row__arrow--back" [attr.aria-label]="'common.scroll_back' | transloco" (click)="move(-1)">
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+}
+
+<div #track class="scroll-row__track" (scroll)="measure()">
+  <ng-content />
+</div>
+
+@if (canGoForward()) {
+  <button type="button" class="scroll-row__arrow scroll-row__arrow--forward" [attr.aria-label]="'common.scroll_forward' | transloco" (click)="move(1)">
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+}

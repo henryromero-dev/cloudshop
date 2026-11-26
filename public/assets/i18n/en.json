@@ -54,7 +54,9 @@
     "unsaved": {
       "title": "Unsaved changes",
       "message": "If you leave now, you will lose the changes you made to this order."
-    }
+    },
+    "scroll_back": "Show previous",
+    "scroll_forward": "Show more"
   },
   "errors": {
     "unexpected": "Something went wrong. Please try again.",

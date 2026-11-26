@@ -9,6 +9,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { DEFAULT_SHOP_FILTER, ShopStore } from '../../../application/state/shop.store';
 import { ShopFilter, ShopOrderBy } from '../../../core/model/catalog.model';
+import { ScrollRowComponent } from '../../shared/components/scroll-row/scroll-row.component';
 import { InViewDirective } from '../../shared/directives/in-view.directive';
 import { ProductCardComponent } from '../product-card/product-card.component';
 import { ShopFiltersComponent } from './shop-filters/shop-filters.component';
@@ -38,6 +39,7 @@ interface ActiveFilter {
     InViewDirective,
     ProductCardComponent,
     ShopPagerComponent,
+    ScrollRowComponent,
   ],
   templateUrl: './shop.component.html',
   styleUrl: './shop.component.scss',

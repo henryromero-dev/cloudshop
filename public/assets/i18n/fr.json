@@ -54,7 +54,9 @@
     "unsaved": {
       "title": "Modifications non enregistrées",
       "message": "Si vous quittez maintenant, vous perdrez les modifications faites à cette commande."
-    }
+    },
+    "scroll_back": "Voir les précédentes",
+    "scroll_forward": "Voir plus"
   },
   "errors": {
     "unexpected": "Une erreur est survenue. Veuillez réessayer.",
