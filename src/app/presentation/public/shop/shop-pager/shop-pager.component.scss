@@ -3,13 +3,7 @@
 .pager {
   @include flex-column($spacing-md);
   align-items: center;
-  margin-top: $spacing-3xl;
-
-  &__range {
-    margin: 0;
-    font-size: $font-size-sm;
-    color: $color-text-muted;
-  }
+  margin-top: $spacing-xl;
 
   &__track {
     width: min(280px, 100%);

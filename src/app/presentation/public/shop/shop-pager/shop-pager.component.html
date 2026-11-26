@@ -1,8 +1,5 @@
 @if (totalPages() > 1) {
   <nav class="pager" [attr.aria-label]="'common.pagination.label' | transloco">
-    <p class="pager__range">
-      {{ 'public.shop.showing' | transloco: { from: rangeStart(), to: rangeEnd(), total: total() } }}
-    </p>
     <span class="pager__track" aria-hidden="true">
       <span class="pager__progress" [style.width.%]="progress()"></span>
     </span>

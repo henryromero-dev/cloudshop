@@ -1,61 +1,8 @@
 <div class="shop" csInView #productsView="csInView">
   <header class="shop__header">
-    <div>
-      <p class="shop__breadcrumb">{{ 'public.shop.breadcrumb' | transloco }}</p>
-      <h1 class="shop__title">{{ 'public.navbar.shop' | transloco }}</h1>
-    </div>
-    <p class="shop__summary" aria-live="polite">
-      @if (!results.isLoading()) {
-        {{ 'public.shop.showing' | transloco: { from: rangeStart(), to: rangeEnd(), total: total() } }}
-      }
-    </p>
+    <p class="shop__breadcrumb">{{ 'public.shop.breadcrumb' | transloco }}</p>
+    <h1 class="shop__title">{{ 'public.navbar.shop' | transloco }}</h1>
   </header>
-
-  @if (categories.value()?.length) {
-    <nav class="shop__stories" [attr.aria-label]="'public.shop.category' | transloco">
-      @for (category of categories.value(); track category.id) {
-        <a
-          class="shop__story"
-          [class.shop__story--active]="filter().categoryId === category.id"
-          [attr.aria-current]="filter().categoryId === category.id ? 'true' : null"
-          [routerLink]="[]"
-          [queryParams]="{ categoryId: category.id, page: null }"
-          queryParamsHandling="merge"
-        >
-          <span class="shop__story-ring">
-            @if (category.image) {
-              <img class="shop__story-picture" [src]="category.image" alt="" loading="lazy" />
-            } @else {
-              <span class="shop__story-picture">{{ category.name.charAt(0) }}</span>
-            }
-          </span>
-          <span class="shop__story-name">{{ category.name }}</span>
-        </a>
-      }
-    </nav>
-  }
-
-  @if (activeFilters().length) {
-    <div class="shop__active">
-      @for (active of activeFilters(); track active.param) {
-        <button
-          type="button"
-          class="shop__tag"
-          [attr.data-filter]="active.param"
-          (click)="removeFilter(active.param)"
-        >
-          @if (active.hex) {
-            <span class="shop__tag-swatch" [style.background]="active.hex"></span>
-          }
-          {{ active.labelKey ? (active.labelKey | transloco) : active.label }}
-          <mat-icon [attr.aria-label]="'common.remove' | transloco">close</mat-icon>
-        </button>
-      }
-      <button type="button" mat-button (click)="clearFilters()">
-        {{ 'public.shop.clear_filters' | transloco }}
-      </button>
-    </div>
-  }
 
   <section class="shop__results">
     @if (results.isLoading()) {
@@ -86,23 +33,75 @@
     }
   </section>
 
-  <!-- Floats over the products while they scroll by, and rests above the pager at the end. -->
+  <!-- The button floats over the products while they scroll by, and rests on the line of the count at the end. -->
   <div class="shop__dock">
     <button
       type="button"
-      class="shop__dock-button"
+      class="shop__filter-button"
       [attr.aria-label]="'public.shop.filters' | transloco"
       [title]="'public.shop.filters' | transloco"
       (click)="openFilters()"
     >
       <mat-icon aria-hidden="true">tune</mat-icon>
       @if (activeFilters().length) {
-        <span class="shop__dock-badge">{{ activeFilters().length }}</span>
+        <span class="shop__filter-badge">{{ activeFilters().length }}</span>
       }
     </button>
   </div>
+  <p class="shop__summary" aria-live="polite">
+    @if (!results.isLoading()) {
+      {{ 'public.shop.showing' | transloco: { from: rangeStart(), to: rangeEnd(), total: total() } }}
+    }
+  </p>
+
+  @if (activeFilters().length) {
+    <div class="shop__active">
+      @for (active of activeFilters(); track active.param) {
+        <button
+          type="button"
+          class="shop__tag"
+          [attr.data-filter]="active.param"
+          (click)="removeFilter(active.param)"
+        >
+          @if (active.hex) {
+            <span class="shop__tag-swatch" [style.background]="active.hex"></span>
+          }
+          {{ active.labelKey ? (active.labelKey | transloco) : active.label }}
+          <mat-icon [attr.aria-label]="'common.remove' | transloco">close</mat-icon>
+        </button>
+      }
+      <button type="button" mat-button (click)="clearFilters()">
+        {{ 'public.shop.clear_filters' | transloco }}
+      </button>
+    </div>
+  }
 
   @if (!results.isLoading()) {
     <cs-shop-pager [total]="total()" [page]="filter().page" [pageSize]="filter().pageSize" />
+  }
+
+  @if (categories.value()?.length) {
+    <nav class="shop__stories" [attr.aria-label]="'public.shop.category' | transloco">
+      @for (category of categories.value(); track category.id) {
+        <a
+          class="shop__story"
+          [class.shop__story--active]="filter().categoryId === category.id"
+          [attr.aria-current]="filter().categoryId === category.id ? 'true' : null"
+          [routerLink]="[]"
+          [queryParams]="{ categoryId: category.id, page: null }"
+          queryParamsHandling="merge"
+          (click)="toTop()"
+        >
+          <span class="shop__story-ring">
+            @if (category.image) {
+              <img class="shop__story-picture" [src]="category.image" alt="" loading="lazy" />
+            } @else {
+              <span class="shop__story-picture">{{ category.name.charAt(0) }}</span>
+            }
+          </span>
+          <span class="shop__story-name">{{ category.name }}</span>
+        </a>
+      }
+    </nav>
   }
 </div>

@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
@@ -45,6 +46,7 @@ export class ShopComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly shop = inject(ShopStore);
   private readonly dialog = inject(MatDialog);
+  private readonly scroller = inject(ViewportScroller);
   private readonly navigate = injectShopNavigation();
   private readonly facets = injectShopFacets();
 
@@ -90,6 +92,11 @@ export class ShopComponent {
       };
       this.shop.filter.set(next);
     });
+  }
+
+  /** The categories sit under the products; the ones of the new category must be read from the top. */
+  public toTop(): void {
+    this.scroller.scrollToPosition([0, 0]);
   }
 
   public openFilters(): void {

@@ -43,6 +43,18 @@
     }
   }
 
+  &__label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-light;
+  }
+
+  &__radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: $spacing-xs;
+  }
+
   &__swatch {
     display: inline-block;
     width: 14px;

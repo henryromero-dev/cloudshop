@@ -65,6 +65,8 @@ export function injectShopFacets(): Signal<Facet[]> {
         named(shop.categories.value()),
         current.categoryId,
       ),
+      facet('colorId', 'public.shop.color', colors, current.colorId),
+      facet('sizeId', 'public.shop.size', named(shop.sizes.value()), current.sizeId),
       facet(
         'g',
         'public.shop.gender',
@@ -72,8 +74,6 @@ export function injectShopFacets(): Signal<Facet[]> {
         current.genderCode,
         'public.shop.gender_any',
       ),
-      facet('colorId', 'public.shop.color', colors, current.colorId),
-      facet('sizeId', 'public.shop.size', named(shop.sizes.value()), current.sizeId),
     ];
   });
 }

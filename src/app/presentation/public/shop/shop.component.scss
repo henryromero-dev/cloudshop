@@ -1,5 +1,7 @@
 @use 'styles/index' as *;
 
+$dock-height: 52px;
+
 .shop {
   max-width: $content-max-width;
   min-height: 100vh;
@@ -11,11 +13,7 @@
   }
 
   &__header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: $spacing-sm $spacing-lg;
+    margin-bottom: $spacing-xl;
   }
 
   &__breadcrumb {
@@ -38,26 +36,25 @@
     }
   }
 
-  /* Keeps its line while loading, so the page does not jump. */
-  &__summary {
-    min-height: 1.5em;
-    margin: 0 0 $spacing-xs;
-    color: $color-text-muted;
-  }
-
   &__stories {
     display: flex;
     /* Centered when they fit; `safe` keeps the first one reachable when they scroll. */
     justify-content: safe center;
     gap: $spacing-lg;
-    padding: $spacing-xl 0 $spacing-lg;
+    margin-top: $spacing-2xl;
+    padding: $spacing-xl 0 0;
+    border-top: 1px solid $color-border;
     overflow-x: auto;
-    scrollbar-width: thin;
+    /* Swipes and scrolls sideways, with no bar in sight. */
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
 
     @include respond-below($breakpoint-md) {
       gap: $spacing-md;
-      padding: $spacing-lg 0 $spacing-sm;
-      scrollbar-width: none;
+      padding-top: $spacing-lg;
     }
   }
 
@@ -131,7 +128,7 @@
     align-items: center;
     justify-content: center;
     gap: $spacing-xs;
-    margin-bottom: $spacing-lg;
+    margin-top: $spacing-md;
   }
 
   &__tag {
@@ -202,18 +199,36 @@
     z-index: 10;
     display: flex;
     justify-content: center;
+    height: $dock-height;
     margin-top: $spacing-xl;
     pointer-events: none;
   }
 
-  &__dock-button {
+  /* Pulled up onto the resting place of the button, without floating along with it. */
+  &__summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: $dock-height;
+    margin: (-$dock-height) 0 0;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+
+    /* A phone has no room beside the button. */
+    @include respond-below($breakpoint-sm) {
+      height: auto;
+      margin-top: $spacing-sm;
+    }
+  }
+
+  &__filter-button {
     @include button-reset;
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 52px;
-    height: 52px;
+    width: $dock-height;
+    height: $dock-height;
     color: $color-white;
     background: $color-ink;
     border-radius: $radius-round;
@@ -231,7 +246,7 @@
     }
   }
 
-  &__dock-badge {
+  &__filter-badge {
     position: absolute;
     top: -$spacing-2xs;
     right: -$spacing-2xs;

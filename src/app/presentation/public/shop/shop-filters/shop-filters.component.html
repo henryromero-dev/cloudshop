@@ -20,23 +20,42 @@
   </mat-form-field>
 
   @for (facet of facets(); track facet.param) {
-    <mat-form-field subscriptSizing="dynamic" [attr.data-facet]="facet.param">
-      <mat-label>{{ facet.labelKey | transloco }}</mat-label>
-      <mat-select
-        [value]="facet.selected?.value ?? ''"
-        (selectionChange)="select(facet.param, $event.value)"
-      >
-        <mat-option value="">{{ facet.anyKey | transloco }}</mat-option>
-        @for (option of facet.options; track option.value) {
-          <mat-option [value]="option.value">
-            @if (option.hex) {
-              <span class="shop-filters__swatch" [style.background]="option.hex"></span>
-            }
-            {{ option.labelKey ? (option.labelKey | transloco) : option.label }}
-          </mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
+    @if (facet.param === 'g') {
+      <div class="shop-filters__radios" data-facet="g">
+        <span class="shop-filters__label" aria-hidden="true">{{ facet.labelKey | transloco }}</span>
+        <mat-radio-group
+          class="shop-filters__radio-group"
+          [value]="facet.selected?.value ?? ''"
+          [attr.aria-label]="facet.labelKey | transloco"
+          (change)="select(facet.param, $event.value)"
+        >
+          <mat-radio-button value="">{{ facet.anyKey | transloco }}</mat-radio-button>
+          @for (option of facet.options; track option.value) {
+            <mat-radio-button [value]="option.value">
+              {{ option.labelKey ? (option.labelKey | transloco) : option.label }}
+            </mat-radio-button>
+          }
+        </mat-radio-group>
+      </div>
+    } @else {
+      <mat-form-field subscriptSizing="dynamic" [attr.data-facet]="facet.param">
+        <mat-label>{{ facet.labelKey | transloco }}</mat-label>
+        <mat-select
+          [value]="facet.selected?.value ?? ''"
+          (selectionChange)="select(facet.param, $event.value)"
+        >
+          <mat-option value="">{{ facet.anyKey | transloco }}</mat-option>
+          @for (option of facet.options; track option.value) {
+            <mat-option [value]="option.value">
+              @if (option.hex) {
+                <span class="shop-filters__swatch" [style.background]="option.hex"></span>
+              }
+              {{ option.labelKey ? (option.labelKey | transloco) : option.label }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
   }
 
   <mat-form-field subscriptSizing="dynamic" data-facet="orderBy">
