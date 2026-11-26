@@ -4,7 +4,7 @@
   max-width: $content-max-width;
   min-height: 100vh;
   margin: 0 auto;
-  padding: $spacing-xl $spacing-md;
+  padding: $spacing-xl $spacing-md $spacing-3xl;
 
   @include respond-below($breakpoint-md) {
     padding-top: $spacing-lg;
@@ -14,13 +14,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: $spacing-lg;
-    margin-bottom: $spacing-xl;
-
-    @include respond-below($breakpoint-md) {
-      gap: $spacing-sm;
-      margin-bottom: $spacing-lg;
-    }
+    justify-content: space-between;
+    gap: $spacing-sm $spacing-lg;
   }
 
   &__breadcrumb {
@@ -43,73 +38,141 @@
     }
   }
 
+  /* Keeps its line while loading, so the page does not jump. */
   &__summary {
-    flex: 1;
-    margin: 0;
+    min-height: 1.5em;
+    margin: 0 0 $spacing-xs;
     color: $color-text-muted;
   }
 
-  &__order {
-    width: 240px;
+  &__stories {
+    display: flex;
+    /* Centered when they fit; `safe` keeps the first one reachable when they scroll. */
+    justify-content: safe center;
+    gap: $spacing-lg;
+    padding: $spacing-xl 0 $spacing-lg;
+    overflow-x: auto;
+    scrollbar-width: thin;
 
     @include respond-below($breakpoint-md) {
-      width: 100%;
+      gap: $spacing-md;
+      padding: $spacing-lg 0 $spacing-sm;
+      scrollbar-width: none;
     }
   }
 
-  &__layout {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: $spacing-xl;
-    align-items: start;
+  &__story {
+    @include flex-column($spacing-xs);
+    flex: 0 0 88px;
+    align-items: center;
+    text-decoration: none;
 
     @include respond-below($breakpoint-md) {
-      grid-template-columns: 1fr;
+      flex-basis: 72px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      border-radius: $radius-md;
     }
   }
 
-  &__filters {
-    @include flex-column($spacing-md);
-    padding: $spacing-lg;
-    background: $color-bg-card;
-    border: 1px solid $color-border;
-    border-radius: $radius-lg;
-
-    @include respond-below($breakpoint-md) {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: $spacing-sm;
-      padding: $spacing-md;
-    }
-
-    @include respond-below($breakpoint-sm) {
-      grid-template-columns: 1fr;
-    }
+  &__story-ring {
+    width: 100%;
+    padding: 3px;
+    border: 2px solid transparent;
+    border-radius: $radius-round;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
   }
 
-  &__gender {
-    @include flex-column($spacing-2xs);
-
-    @include respond-below($breakpoint-md) {
-      grid-column: 1 / -1;
-    }
+  &__story:hover &__story-ring {
+    border-color: $color-accent;
+    transform: translateY(-4px);
   }
 
-  &__gender-label {
+  &__story--active &__story-ring {
+    border-color: $color-primary;
+  }
+
+  &__story-picture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    font-family: $font-family-display;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    background: $color-primary-soft;
+    border-radius: $radius-round;
+  }
+
+  &__story-name {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: $color-text-muted;
+  }
+
+  &__story--active &__story-name {
+    color: $color-ink;
+  }
+
+  &__active {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-xs;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__tag {
+    @include button-reset;
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: $spacing-2xs $spacing-sm $spacing-2xs $spacing-md;
     font-size: $font-size-sm;
     font-weight: $font-weight-semibold;
-    color: $color-text-light;
+    color: $color-primary-dark;
+    background: $color-primary-soft;
+    border-radius: $radius-pill;
+
+    .mat-icon {
+      width: 16px;
+      height: 16px;
+      font-size: 16px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+    }
+  }
+
+  &__tag-swatch {
+    width: 12px;
+    height: 12px;
+    border: 1px solid rgba($color-black, 0.12);
+    border-radius: $radius-round;
   }
 
   &__results {
-    min-width: 0;
     min-height: 400px;
+    padding-top: $spacing-xs;
   }
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
-    gap: $spacing-lg;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: $spacing-xl $spacing-lg;
   }
 
   &__grid-item {
@@ -117,7 +180,7 @@
 
     &--visible {
       opacity: 1;
-      animation: shop-pop-in 0.3s ease both;
+      animation: shop-rise 0.4s ease both;
     }
   }
 
@@ -129,17 +192,70 @@
 
   &__empty {
     @include empty-state;
+    padding-block: $spacing-3xl;
+  }
+
+  &__dock {
+    position: sticky;
+    bottom: $spacing-lg;
+    /* Above the controls of the product cards, below the navbar. */
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    margin-top: $spacing-xl;
+    pointer-events: none;
+  }
+
+  &__dock-button {
+    @include button-reset;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    color: $color-white;
+    background: $color-ink;
+    border-radius: $radius-round;
+    box-shadow: $shadow-md;
+    pointer-events: auto;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: 3px;
+    }
+  }
+
+  &__dock-badge {
+    position: absolute;
+    top: -$spacing-2xs;
+    right: -$spacing-2xs;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    font-family: $font-family-display;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    background: $color-primary;
+    border-radius: $radius-pill;
   }
 }
 
-@keyframes shop-pop-in {
+@keyframes shop-rise {
   from {
     opacity: 0;
-    transform: scale(0.85);
+    transform: translateY(24px);
   }
 
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: none;
   }
 }

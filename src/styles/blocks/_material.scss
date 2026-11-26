@@ -193,7 +193,8 @@
   }
 }
 
-.cart-drawer-panel {
+.cart-drawer-panel,
+.shop-filters-panel {
   --mat-dialog-container-shape: 0;
   --mat-dialog-container-max-width: 100vw;
   --mat-dialog-container-min-width: 0;

@@ -193,7 +193,6 @@
       "back_to_shop": "Voltar à loja",
       "in_stock": "Disponível",
       "low_stock": "Restam só {{count}}!",
-      "sku": "Referência",
       "categories": "Categorias",
       "not_found": "Não encontramos esse produto."
     },
@@ -216,6 +215,9 @@
       "gender_any": "Qualquer",
       "gender_men": "Homem",
       "gender_women": "Mulher",
+      "filters": "Filtrar",
+      "panel_title": "Ajustes",
+      "view_results": "Ver {{total}} produtos",
       "clear_filters": "Limpar filtros",
       "empty": "Nenhum produto corresponde aos filtros."
     },

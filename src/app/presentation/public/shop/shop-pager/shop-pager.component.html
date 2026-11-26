@@ -1,0 +1,39 @@
+@if (totalPages() > 1) {
+  <nav class="pager" [attr.aria-label]="'common.pagination.label' | transloco">
+    <p class="pager__range">
+      {{ 'public.shop.showing' | transloco: { from: rangeStart(), to: rangeEnd(), total: total() } }}
+    </p>
+    <span class="pager__track" aria-hidden="true">
+      <span class="pager__progress" [style.width.%]="progress()"></span>
+    </span>
+
+    <div class="pager__actions">
+      @if (page() > 1) {
+        <a
+          mat-stroked-button
+          class="pager__button pager__previous tone--dark"
+          [routerLink]="[]"
+          [queryParams]="{ page: page() === 2 ? null : page() - 1 }"
+          queryParamsHandling="merge"
+          (click)="toTop()"
+        >
+          <mat-icon>west</mat-icon>
+          {{ 'common.pagination.previous' | transloco }}
+        </a>
+      }
+      @if (page() < totalPages()) {
+        <a
+          mat-flat-button
+          class="pager__button pager__next tone--dark"
+          [routerLink]="[]"
+          [queryParams]="{ page: page() + 1 }"
+          queryParamsHandling="merge"
+          (click)="toTop()"
+        >
+          {{ 'common.pagination.next' | transloco }}
+          <mat-icon iconPositionEnd>east</mat-icon>
+        </a>
+      }
+    </div>
+  </nav>
+}

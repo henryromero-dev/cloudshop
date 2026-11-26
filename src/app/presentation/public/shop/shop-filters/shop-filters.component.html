@@ -1,0 +1,67 @@
+<header class="shop-filters__header">
+  <h2 mat-dialog-title class="shop-filters__title">{{ 'public.shop.panel_title' | transloco }}</h2>
+  <button type="button" mat-icon-button mat-dialog-close [attr.aria-label]="'common.close' | transloco">
+    <mat-icon>close</mat-icon>
+  </button>
+</header>
+
+<div class="shop-filters__body">
+  <mat-form-field subscriptSizing="dynamic">
+    <mat-label>{{ 'public.shop.product_name' | transloco }}</mat-label>
+    <input
+      #searchInput
+      matInput
+      type="search"
+      autocomplete="off"
+      [value]="filter().productName ?? ''"
+      (change)="search(searchInput.value)"
+    />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  @for (facet of facets(); track facet.param) {
+    <mat-form-field subscriptSizing="dynamic" [attr.data-facet]="facet.param">
+      <mat-label>{{ facet.labelKey | transloco }}</mat-label>
+      <mat-select
+        [value]="facet.selected?.value ?? ''"
+        (selectionChange)="select(facet.param, $event.value)"
+      >
+        <mat-option value="">{{ facet.anyKey | transloco }}</mat-option>
+        @for (option of facet.options; track option.value) {
+          <mat-option [value]="option.value">
+            @if (option.hex) {
+              <span class="shop-filters__swatch" [style.background]="option.hex"></span>
+            }
+            {{ option.labelKey ? (option.labelKey | transloco) : option.label }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  }
+
+  <mat-form-field subscriptSizing="dynamic" data-facet="orderBy">
+    <mat-label>{{ 'public.shop.order_by' | transloco }}</mat-label>
+    <mat-select
+      [value]="filter().orderBy ?? ''"
+      (selectionChange)="select('orderBy', $event.value)"
+    >
+      <mat-option value="">{{ 'public.shop.order.default' | transloco }}</mat-option>
+      @for (option of orderOptions; track option) {
+        <mat-option [value]="option">{{ 'public.shop.order.' + option | transloco }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<footer class="shop-filters__footer">
+  <button type="button" mat-flat-button mat-dialog-close class="shop-filters__apply tone--dark">
+    @if (loading()) {
+      {{ 'common.close' | transloco }}
+    } @else {
+      {{ 'public.shop.view_results' | transloco: { total: total() } }}
+    }
+  </button>
+  <button type="button" mat-button (click)="clear()">
+    {{ 'public.shop.clear_filters' | transloco }}
+  </button>
+</footer>

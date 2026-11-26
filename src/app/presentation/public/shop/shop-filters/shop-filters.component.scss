@@ -1,0 +1,66 @@
+@use 'styles/index' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.shop-filters {
+  &__header {
+    @include flex-row($spacing-md);
+    justify-content: space-between;
+    padding: $spacing-md $spacing-lg;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__title {
+    margin: 0;
+    padding: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-black;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: $color-ink;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  &__body {
+    @include flex-column($spacing-md);
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: $spacing-lg;
+
+    /* In a scrolling column the fields would shrink instead of scrolling. */
+    > * {
+      flex-shrink: 0;
+    }
+  }
+
+  &__swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: $spacing-xs;
+    vertical-align: -2px;
+    border: 1px solid rgba($color-black, 0.12);
+    border-radius: $radius-round;
+  }
+
+  &__footer {
+    @include flex-column($spacing-xs);
+    padding: $spacing-md $spacing-lg $spacing-lg;
+    background: $color-bg-secondary;
+    border-top: 1px solid $color-border;
+  }
+
+  &__apply {
+    height: 48px;
+  }
+}

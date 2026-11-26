@@ -106,7 +106,7 @@ describe('ProductDetailComponent', () => {
     expect(fixture.nativeElement.querySelector('h1').textContent).toContain('Classic Tee');
     expect(text).toContain('Nimbus');
     expect(text).toContain('Soft cotton.');
-    expect(text).toContain('BLACK-S');
+    expect(text).not.toContain('BLACK-S');
     expect(text).toContain('public.product.new');
     expect(fixture.nativeElement.querySelector('.product-page__image').getAttribute('src')).toBe('img-black-s');
   });
@@ -167,6 +167,20 @@ describe('ProductDetailComponent', () => {
     const fixture = await open();
 
     expect(fixture.nativeElement.querySelector('cs-product-reviews #reviews')).not.toBeNull();
+  });
+
+  it('does not show the SKU of the variant: it is for the store, not for the customer', async () => {
+    const fixture = await open();
+
+    expect(fixture.nativeElement.textContent).not.toContain('BLACK-S');
+    expect(fixture.nativeElement.textContent).not.toContain('public.product.sku');
+  });
+
+  it('has no empty details block when the product is in no category', async () => {
+    getPublishedById.mockReturnValue(of({ ...tee(VARIANTS), categoryIds: [] }));
+    const fixture = await open();
+
+    expect(fixture.nativeElement.querySelector('.product-page__details')).toBeNull();
   });
 
   it('lists the categories of the product as links to the shop, and leaves the others out', async () => {

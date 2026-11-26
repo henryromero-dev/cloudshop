@@ -101,20 +101,16 @@
           <cs-wishlist-button look="outlined" [productId]="item.id" />
         </div>
 
-        <dl class="product-page__details">
-          @if (selectedVariant(); as current) {
-            <dt>{{ 'public.product.sku' | transloco }}</dt>
-            <dd>{{ current.sku }}</dd>
-          }
-          @if (categories().length) {
+        @if (categories().length) {
+          <dl class="product-page__details">
             <dt>{{ 'public.product.categories' | transloco }}</dt>
             <dd class="product-page__categories">
               @for (category of categories(); track category.id) {
                 <a class="product-page__category" routerLink="/shop" [queryParams]="{ categoryId: category.id }">{{ category.name }}</a>
               }
             </dd>
-          }
-        </dl>
+          </dl>
+        }
       </div>
     </div>
 
