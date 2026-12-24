@@ -13,9 +13,12 @@ import { CustomerDetailsForm } from '../../utils/customer-details.form';
   standalone: true,
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, TranslocoPipe],
   templateUrl: './customer-details-form.component.html',
+  styleUrl: './customer-details-form.component.scss',
 })
 export class CustomerDetailsFormComponent {
   public readonly group = input.required<CustomerDetailsForm>();
+
+  public readonly shippingHintKey = input<string>();
 
   public readonly states = VENEZUELA_STATES;
 }

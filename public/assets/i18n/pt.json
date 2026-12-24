@@ -300,7 +300,8 @@
       "pago_movil_copied": "Copiado",
       "missing_details": "Preencha seus dados de envio",
       "missing_payment": "Preencha os dados do pagamento",
-      "missing_terms": "Aceite os termos"
+      "missing_terms": "Aceite os termos",
+      "shipping_weight_hint": "O custo do envio dependerá do peso do pacote."
     },
     "confirmation": {
       "title": "Obrigado!",
@@ -532,7 +533,8 @@
       "pago_movil": "Pago Móvil",
       "collapse_menu": "Só ícones",
       "expand_menu": "Mostrar nomes",
-      "reviews": "Avaliações"
+      "reviews": "Avaliações",
+      "shipping": "Envios"
     },
     "analytics": {
       "title": "Visitas",
@@ -616,7 +618,9 @@
       "no_stock": "Sem estoque",
       "saved": "Produto salvo com sucesso.",
       "variant_required": "Adicione pelo menos uma variante ao produto.",
-      "main_variant_active": "A variante principal deve estar ativa para publicar o produto."
+      "main_variant_active": "A variante principal deve estar ativa para publicar o produto.",
+      "free_shipping": "Frete grátis",
+      "weight_required": "Informe um peso maior que 0, ou marque «Frete grátis»."
     },
     "variant": {
       "add": "Adicionar variante",
@@ -819,7 +823,23 @@
       "pago_movil_inactive": "Ainda não é oferecido: preencha os três campos.",
       "pago_movil_account": "Conta que recebe o pagamento",
       "order_email_invalid": "Algum dos endereços não é um e-mail válido.",
-      "order_email_too_many": "Pode haver até 10 endereços."
+      "order_email_too_many": "Pode haver até 10 endereços.",
+      "shipping": "Envios",
+      "shipping_rates": "Tarifas por peso",
+      "shipping_hint": "Soma-se o peso dos produtos sem frete grátis e cobra-se a primeira tarifa em que couber.",
+      "shipping_up_to": "Até (kg)",
+      "shipping_cost": "Custo (USD)",
+      "shipping_over": "Mais de {{weight}} kg",
+      "shipping_any_weight": "Qualquer peso",
+      "shipping_add": "Adicionar tarifa",
+      "shipping_remove": "Remover tarifa",
+      "shipping_weight_error": "Um peso maior que 0, com até 3 casas decimais.",
+      "shipping_amount_error": "Um valor a partir de 0, com até 2 casas decimais.",
+      "shipping_repeated": "Há um peso repetido.",
+      "shipping_cheaper_warning": "Revise a tabela: um pacote mais pesado paga menos que um mais leve.",
+      "shipping_free": "Frete grátis por valor da compra",
+      "shipping_free_enabled": "Oferecer frete grátis a partir de um valor",
+      "shipping_free_from": "Compra mínima (USD)"
     },
     "magazine": {
       "title": "Revista",

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -28,6 +29,9 @@ import { safeResource } from '../../../../application/safe-resource';
 
 const NEW_VARIANT_INDEX = -1;
 
+/** Shipping is charged by weight, so only a product that ships free may go without one. */
+const weightValidators = (freeShipping: boolean) => [Validators.required, Validators.min(freeShipping ? 0 : 0.001)];
+
 interface VariantEditor {
   index: number;
   variant: Variant | null;
@@ -46,7 +50,7 @@ const sameVariants = (a: readonly Variant[], b: readonly Variant[]): boolean =>
   selector: 'cs-product-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule, MatSlideToggleModule, UnsavedChangesDirective,
+  imports: [MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule, MatSlideToggleModule, UnsavedChangesDirective,
     ReactiveFormsModule,
     RouterLink,
     TranslocoPipe,
@@ -75,7 +79,8 @@ export class ProductFormComponent {
     name: ['', Validators.required],
     description: [''],
     brand: [''],
-    weight: [0, [Validators.required, Validators.min(0)]],
+    weight: [0, weightValidators(false)],
+    freeShipping: [false],
     keywords: [''],
     isNew: [false],
     featured: [false],
@@ -126,6 +131,12 @@ export class ProductFormComponent {
   );
 
   constructor() {
+    const { freeShipping, weight } = this.form.controls;
+    freeShipping.valueChanges.pipe(takeUntilDestroyed()).subscribe((free) => {
+      weight.setValidators(weightValidators(free));
+      weight.updateValueAndValidity();
+    });
+
     // An id that does not exist (deleted by someone else, or a stale link): say so and go back to the list.
     effect(() => {
       if (this.id() && this.product.status() === 'resolved' && this.product.value() === null) {
@@ -142,11 +153,15 @@ export class ProductFormComponent {
           description: loaded.description,
           brand: loaded.brand,
           weight: loaded.weight,
+          freeShipping: loaded.freeShipping,
           keywords: loaded.keywords,
           isNew: loaded.isNew,
           featured: loaded.featured,
           published: loaded.published,
         });
+        if (weight.invalid) {
+          weight.markAsTouched();
+        }
         this.mainImage.set(loaded.mainImage);
         this.categoryIds.set(loaded.categoryIds);
         this.variants.set([...loaded.variants].sort((a, b) => a.zIndex - b.zIndex));

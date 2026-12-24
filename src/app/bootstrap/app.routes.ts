@@ -142,6 +142,14 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'shipping',
+        canDeactivate: [unsavedChangesGuard],
+        loadComponent: () =>
+          import('../presentation/backoffice/shipping/shipping-settings.component').then(
+            (m) => m.ShippingSettingsComponent,
+          ),
+      },
+      {
         path: 'reviews',
         loadComponent: () =>
           import('../presentation/backoffice/reviews/reviews-list.component').then((m) => m.ReviewsListComponent),

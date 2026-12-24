@@ -1,0 +1,29 @@
+@use 'styles/index' as *;
+
+.shipping {
+  &__intro {
+    margin-bottom: $spacing-lg;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: $spacing-md;
+    max-width: 560px;
+    margin-bottom: $spacing-md;
+  }
+
+  &__over {
+    margin: 0;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__notice {
+    margin-top: $spacing-md;
+  }
+
+  &__toggle {
+    margin-bottom: $spacing-md;
+  }
+}

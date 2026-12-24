@@ -300,7 +300,8 @@
       "pago_movil_copied": "Copiado",
       "missing_details": "Completa tus datos de envío",
       "missing_payment": "Completa los datos del pago",
-      "missing_terms": "Acepta los términos"
+      "missing_terms": "Acepta los términos",
+      "shipping_weight_hint": "El costo de envío dependerá del peso del paquete."
     },
     "confirmation": {
       "title": "¡Gracias!",
@@ -532,7 +533,8 @@
       "pago_movil": "Pago Móvil",
       "collapse_menu": "Solo iconos",
       "expand_menu": "Mostrar nombres",
-      "reviews": "Reseñas"
+      "reviews": "Reseñas",
+      "shipping": "Envíos"
     },
     "analytics": {
       "title": "Visitas",
@@ -616,7 +618,9 @@
       "no_stock": "Sin stock",
       "saved": "Producto guardado correctamente.",
       "variant_required": "Añade al menos una variante al producto.",
-      "main_variant_active": "La variante principal debe estar activa para publicar el producto."
+      "main_variant_active": "La variante principal debe estar activa para publicar el producto.",
+      "free_shipping": "Envío gratis",
+      "weight_required": "Indica un peso mayor que 0, o marca «Envío gratis»."
     },
     "variant": {
       "add": "Añadir variante",
@@ -819,7 +823,23 @@
       "pago_movil_inactive": "Aún no se ofrece: completa los tres campos.",
       "pago_movil_account": "Cuenta que recibe el pago",
       "order_email_invalid": "Alguna de las direcciones no es un correo válido.",
-      "order_email_too_many": "Puede haber hasta 10 direcciones."
+      "order_email_too_many": "Puede haber hasta 10 direcciones.",
+      "shipping": "Envíos",
+      "shipping_rates": "Tarifas por peso",
+      "shipping_hint": "Se suma el peso de los productos sin envío gratis y se cobra la primera tarifa donde quepa.",
+      "shipping_up_to": "Hasta (kg)",
+      "shipping_cost": "Costo (USD)",
+      "shipping_over": "Más de {{weight}} kg",
+      "shipping_any_weight": "Cualquier peso",
+      "shipping_add": "Agregar tarifa",
+      "shipping_remove": "Quitar tarifa",
+      "shipping_weight_error": "Un peso mayor que 0, con hasta 3 decimales.",
+      "shipping_amount_error": "Un monto desde 0, con hasta 2 decimales.",
+      "shipping_repeated": "Hay un peso repetido.",
+      "shipping_cheaper_warning": "Revisa la tabla: un paquete más pesado paga menos que uno más liviano.",
+      "shipping_free": "Envío gratis por monto de compra",
+      "shipping_free_enabled": "Ofrecer envío gratis desde un monto",
+      "shipping_free_from": "Compra mínima (USD)"
     },
     "magazine": {
       "title": "Revista",

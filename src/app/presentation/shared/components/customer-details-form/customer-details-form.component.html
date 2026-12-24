@@ -32,6 +32,9 @@
   <section class="panel">
     <h2 class="panel__header">{{ 'details.shipping_section' | transloco }}</h2>
     <div class="panel__body form-grid">
+      @if (shippingHintKey(); as hintKey) {
+        <p class="hint form-grid__wide customer-details__hint">{{ hintKey | transloco }}</p>
+      }
       <mat-form-field>
         <mat-label>{{ 'details.state' | transloco }}</mat-label>
         <mat-select formControlName="state">

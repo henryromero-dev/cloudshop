@@ -1,0 +1,7 @@
+@use 'styles/index' as *;
+
+.customer-details {
+  &__hint {
+    margin-bottom: $spacing-lg;
+  }
+}

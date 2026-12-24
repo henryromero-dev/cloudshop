@@ -300,7 +300,8 @@
       "pago_movil_copied": "Copied",
       "missing_details": "Fill in your shipping details",
       "missing_payment": "Fill in the payment details",
-      "missing_terms": "Accept the terms"
+      "missing_terms": "Accept the terms",
+      "shipping_weight_hint": "The shipping cost depends on the weight of the package."
     },
     "confirmation": {
       "title": "Thank you!",
@@ -532,7 +533,8 @@
       "pago_movil": "Pago Móvil",
       "collapse_menu": "Icons only",
       "expand_menu": "Show labels",
-      "reviews": "Reviews"
+      "reviews": "Reviews",
+      "shipping": "Shipping"
     },
     "analytics": {
       "title": "Visits",
@@ -616,7 +618,9 @@
       "no_stock": "No stock",
       "saved": "Product saved successfully.",
       "variant_required": "Please add at least one variant to the product.",
-      "main_variant_active": "The main variant must be active to publish the product."
+      "main_variant_active": "The main variant must be active to publish the product.",
+      "free_shipping": "Free shipping",
+      "weight_required": "Enter a weight above 0, or tick “Free shipping”."
     },
     "variant": {
       "add": "Add variant",
@@ -819,7 +823,23 @@
       "pago_movil_inactive": "Not offered yet: fill in the three fields.",
       "pago_movil_account": "Account that receives the payment",
       "order_email_invalid": "One of the addresses is not a valid email.",
-      "order_email_too_many": "There can be up to 10 addresses."
+      "order_email_too_many": "There can be up to 10 addresses.",
+      "shipping": "Shipping",
+      "shipping_rates": "Rates by weight",
+      "shipping_hint": "The weight of the products without free shipping is added up and charged the first rate it fits in.",
+      "shipping_up_to": "Up to (kg)",
+      "shipping_cost": "Cost (USD)",
+      "shipping_over": "Over {{weight}} kg",
+      "shipping_any_weight": "Any weight",
+      "shipping_add": "Add rate",
+      "shipping_remove": "Remove rate",
+      "shipping_weight_error": "A weight above 0, with up to 3 decimals.",
+      "shipping_amount_error": "An amount from 0, with up to 2 decimals.",
+      "shipping_repeated": "A weight is repeated.",
+      "shipping_cheaper_warning": "Check the table: a heavier parcel pays less than a lighter one.",
+      "shipping_free": "Free shipping by purchase amount",
+      "shipping_free_enabled": "Offer free shipping from an amount",
+      "shipping_free_from": "Minimum purchase (USD)"
     },
     "magazine": {
       "title": "Magazine",

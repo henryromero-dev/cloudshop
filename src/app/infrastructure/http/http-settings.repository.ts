@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { PagoMovilAccount, Settings } from '../../core/model/settings.model';
+import { PagoMovilAccount, Settings, ShippingPolicy } from '../../core/model/settings.model';
 import { SettingsRepository } from '../../core/ports/settings.repository';
 import { ApiClient } from './api-client';
 
@@ -14,6 +14,14 @@ export class HttpSettingsRepository extends SettingsRepository {
 
   public save(settings: Settings): Observable<Settings> {
     return this.api.put<Settings>('/admin/settings', settings);
+  }
+
+  public getShipping(): Observable<ShippingPolicy> {
+    return this.api.get<ShippingPolicy>('/admin/settings/shipping');
+  }
+
+  public saveShipping(policy: ShippingPolicy): Observable<ShippingPolicy> {
+    return this.api.put<ShippingPolicy>('/admin/settings/shipping', policy);
   }
 
   public getPagoMovil(): Observable<PagoMovilAccount> {

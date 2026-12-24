@@ -29,6 +29,7 @@ const input = (overrides: Partial<ProductInput> = {}): ProductInput => ({
   description: '',
   brand: 'Nimbus',
   weight: 1,
+  freeShipping: false,
   keywords: '',
   published: true,
   featured: false,

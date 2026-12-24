@@ -67,6 +67,7 @@ export interface Product extends AuditInfo {
   description: string;
   brand: string;
   weight: number;
+  freeShipping: boolean;
   keywords: string;
   published: boolean;
   featured: boolean;

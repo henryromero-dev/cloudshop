@@ -57,7 +57,7 @@ describe('CheckoutComponent terms', () => {
         {
           provide: CheckoutRepository,
           useValue: {
-            getConfig: () => of({ currency: 'USD', freeShippingThreshold: 75, flatShippingCost: 5.99, paypalClientId: null, binanceEnabled: false, pagoMovil: null }),
+            getConfig: () => of({ currency: 'USD', freeShippingThreshold: 75, paypalClientId: null, binanceEnabled: false, pagoMovil: null }),
             quote: () => of(quote),
             placeContactOrder,
           },

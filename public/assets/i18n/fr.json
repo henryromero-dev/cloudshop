@@ -300,7 +300,8 @@
       "pago_movil_copied": "Copié",
       "missing_details": "Complétez vos informations de livraison",
       "missing_payment": "Complétez les informations de paiement",
-      "missing_terms": "Acceptez les conditions"
+      "missing_terms": "Acceptez les conditions",
+      "shipping_weight_hint": "Les frais de livraison dépendent du poids du colis."
     },
     "confirmation": {
       "title": "Merci !",
@@ -532,7 +533,8 @@
       "pago_movil": "Pago Móvil",
       "collapse_menu": "Icônes seules",
       "expand_menu": "Afficher les noms",
-      "reviews": "Avis"
+      "reviews": "Avis",
+      "shipping": "Livraison"
     },
     "analytics": {
       "title": "Visites",
@@ -616,7 +618,9 @@
       "no_stock": "Rupture de stock",
       "saved": "Produit enregistré avec succès.",
       "variant_required": "Veuillez ajouter au moins une variante au produit.",
-      "main_variant_active": "La variante principale doit être active pour publier le produit."
+      "main_variant_active": "La variante principale doit être active pour publier le produit.",
+      "free_shipping": "Livraison gratuite",
+      "weight_required": "Indiquez un poids supérieur à 0, ou cochez « Livraison gratuite »."
     },
     "variant": {
       "add": "Ajouter une variante",
@@ -819,7 +823,23 @@
       "pago_movil_inactive": "Pas encore proposé : remplissez les trois champs.",
       "pago_movil_account": "Compte qui reçoit le paiement",
       "order_email_invalid": "Une des adresses n'est pas un e-mail valide.",
-      "order_email_too_many": "Il peut y avoir jusqu'à 10 adresses."
+      "order_email_too_many": "Il peut y avoir jusqu'à 10 adresses.",
+      "shipping": "Livraison",
+      "shipping_rates": "Tarifs au poids",
+      "shipping_hint": "Le poids des produits sans livraison gratuite est additionné et facturé au premier tarif qui le couvre.",
+      "shipping_up_to": "Jusqu’à (kg)",
+      "shipping_cost": "Coût (USD)",
+      "shipping_over": "Plus de {{weight}} kg",
+      "shipping_any_weight": "Tout poids",
+      "shipping_add": "Ajouter un tarif",
+      "shipping_remove": "Retirer le tarif",
+      "shipping_weight_error": "Un poids supérieur à 0, avec 3 décimales au plus.",
+      "shipping_amount_error": "Un montant à partir de 0, avec 2 décimales au plus.",
+      "shipping_repeated": "Un poids est répété.",
+      "shipping_cheaper_warning": "Vérifiez le tableau : un colis plus lourd paie moins qu’un plus léger.",
+      "shipping_free": "Livraison gratuite selon le montant d’achat",
+      "shipping_free_enabled": "Offrir la livraison gratuite à partir d’un montant",
+      "shipping_free_from": "Achat minimum (USD)"
     },
     "magazine": {
       "title": "Magazine",

@@ -1,0 +1,82 @@
+<form class="page" [formGroup]="form" (ngSubmit)="save()" novalidate [csUnsavedChanges]="hasUnsaved()">
+  <cs-loading-overlay [visible]="isBusy()" />
+  <header class="page__header page__header--sticky">
+    <h1 class="page__title">{{ 'backoffice.settings.shipping' | transloco }}</h1>
+    <span class="page__spacer"></span>
+    <button type="submit" mat-flat-button [disabled]="!canSave()">{{ 'common.save_changes' | transloco }}</button>
+  </header>
+
+  <section class="panel">
+    <h2 class="panel__header">{{ 'backoffice.settings.shipping_rates' | transloco }}</h2>
+    <div class="panel__body">
+      <p class="hint shipping__intro">{{ 'backoffice.settings.shipping_hint' | transloco }}</p>
+
+      <div formArrayName="rates">
+        @for (rate of form.controls.rates.controls; track rate) {
+          <div class="shipping__row" [formGroupName]="$index">
+            <mat-form-field class="compact-field" subscriptSizing="dynamic">
+              <mat-label>{{ 'backoffice.settings.shipping_up_to' | transloco }}</mat-label>
+              <input matInput type="number" min="0" step="0.001" formControlName="upToKg" />
+              <mat-error>{{ 'backoffice.settings.shipping_weight_error' | transloco }}</mat-error>
+            </mat-form-field>
+            <mat-form-field class="compact-field" subscriptSizing="dynamic">
+              <mat-label>{{ 'backoffice.settings.shipping_cost' | transloco }}</mat-label>
+              <input matInput type="number" min="0" step="0.01" formControlName="cost" />
+              <mat-error>{{ 'backoffice.settings.shipping_amount_error' | transloco }}</mat-error>
+            </mat-form-field>
+            <button
+              type="button"
+              mat-icon-button
+              class="tone--danger"
+              [attr.aria-label]="'backoffice.settings.shipping_remove' | transloco"
+              (click)="removeRate($index)"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="shipping__row">
+        <p class="shipping__over">
+          @if (heaviest() !== null) {
+            {{ 'backoffice.settings.shipping_over' | transloco: { weight: heaviest() } }}
+          } @else {
+            {{ 'backoffice.settings.shipping_any_weight' | transloco }}
+          }
+        </p>
+        <mat-form-field class="compact-field" subscriptSizing="dynamic">
+          <mat-label>{{ 'backoffice.settings.shipping_cost' | transloco }}</mat-label>
+          <input matInput type="number" min="0" step="0.01" formControlName="overCost" />
+          <mat-error>{{ 'backoffice.settings.shipping_amount_error' | transloco }}</mat-error>
+        </mat-form-field>
+      </div>
+
+      <button type="button" mat-stroked-button [disabled]="!canAddRate()" (click)="addRate()">
+        <mat-icon>add</mat-icon>
+        {{ 'backoffice.settings.shipping_add' | transloco }}
+      </button>
+
+      @if (form.controls.rates.hasError('repeatedWeight')) {
+        <p class="page__error shipping__notice" role="alert">{{ 'backoffice.settings.shipping_repeated' | transloco }}</p>
+      }
+      @if (hasCheaperHeavier()) {
+        <p class="hint shipping__notice" role="status">{{ 'backoffice.settings.shipping_cheaper_warning' | transloco }}</p>
+      }
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel__header">{{ 'backoffice.settings.shipping_free' | transloco }}</h2>
+    <div class="panel__body form-grid">
+      <mat-slide-toggle class="form-grid__wide shipping__toggle" formControlName="freeFromEnabled">
+        {{ 'backoffice.settings.shipping_free_enabled' | transloco }}
+      </mat-slide-toggle>
+      <mat-form-field>
+        <mat-label>{{ 'backoffice.settings.shipping_free_from' | transloco }}</mat-label>
+        <input matInput type="number" min="0" step="0.01" formControlName="freeFrom" />
+        <mat-error>{{ 'backoffice.settings.shipping_amount_error' | transloco }}</mat-error>
+      </mat-form-field>
+    </div>
+  </section>
+</form>

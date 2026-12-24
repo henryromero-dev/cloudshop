@@ -120,6 +120,7 @@ export const MENU_GROUPS: readonly MenuGroup[] = [
         route: '/backoffice/settings',
         match: ['/backoffice/settings'],
       },
+      { labelKey: 'backoffice.menu.shipping', icon: 'local_shipping', route: '/backoffice/shipping', match: ['/backoffice/shipping'] },
       { labelKey: 'backoffice.menu.pago_movil', icon: 'smartphone', route: '/backoffice/pago-movil', match: ['/backoffice/pago-movil'] },
     ],
   },

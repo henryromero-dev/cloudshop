@@ -28,8 +28,8 @@ export interface Quote {
 
 export interface CheckoutConfig {
   currency: string;
-  freeShippingThreshold: number;
-  flatShippingCost: number;
+  /** `null` when the store does not give free shipping by purchase amount. */
+  freeShippingThreshold: number | null;
   /** Public PayPal client id, or `null` when PayPal is not configured on the server. */
   paypalClientId: string | null;
   /** Whether the server has Binance Pay credentials, i.e. whether to offer it. */

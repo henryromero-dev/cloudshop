@@ -33,6 +33,7 @@ const product = (overrides: Partial<Product> = {}): Product =>
     description: '',
     brand: 'Baddies',
     weight: 0.3,
+    freeShipping: false,
     keywords: '',
     published: true,
     featured: false,
@@ -249,6 +250,7 @@ describe('ProductFormComponent', () => {
       type(fixture, 'Gorra');
       expect(saveButton(fixture)?.disabled).toBe(true);
 
+      fixture.componentInstance.form.controls.weight.setValue(0.3);
       fixture.componentInstance.startVariant();
       fixture.componentInstance.saveVariant(variant({ id: '' }));
       fixture.detectChanges();
@@ -258,6 +260,7 @@ describe('ProductFormComponent', () => {
     it('is saved, then opened, with nothing left to lose on the way', async () => {
       const fixture = await open();
       type(fixture, 'Gorra');
+      fixture.componentInstance.form.controls.weight.setValue(0.3);
       fixture.componentInstance.startVariant();
       fixture.componentInstance.saveVariant(variant({ id: '' }));
       fixture.detectChanges();
@@ -274,6 +277,34 @@ describe('ProductFormComponent', () => {
     it('is not asked about while nothing was typed', async () => {
       await open();
       expect(screen.unsaved.hasUnsaved()).toBe(false);
+    });
+  });
+
+  describe('shipping', () => {
+    it('needs a weight unless the product ships free', async () => {
+      const fixture = await open('p-1');
+      const { weight, freeShipping } = fixture.componentInstance.form.controls;
+
+      weight.setValue(0);
+      weight.markAsDirty();
+      fixture.detectChanges();
+      expect(saveButton(fixture)?.disabled).toBe(true);
+
+      freeShipping.setValue(true);
+      freeShipping.markAsDirty();
+      fixture.detectChanges();
+      expect(saveButton(fixture)?.disabled).toBe(false);
+
+      saveButton(fixture)!.click();
+      await screen.settle();
+      expect(sent()).toMatchObject({ weight: 0, freeShipping: true });
+    });
+
+    it('says so on opening a product that was saved without one', async () => {
+      stored = product({ weight: 0 });
+      const fixture = await open('p-1');
+
+      expect(html(fixture).textContent).toContain('backoffice.product.weight_required');
     });
   });
 

@@ -10,3 +10,18 @@ export interface PagoMovilAccount {
   phone: string | null;
   document: string | null;
 }
+
+/** Shipping cost of a parcel weighing up to `upToKg`. */
+export interface ShippingRate {
+  upToKg: number;
+  cost: number;
+}
+
+/** How the server charges shipping: by the weight of the parcel, and free from a purchase amount when that is on. */
+export interface ShippingPolicy {
+  rates: ShippingRate[];
+  /** Charged above the heaviest rate, or for any weight while there are no rates. */
+  overCost: number;
+  freeFromEnabled: boolean;
+  freeFrom: number;
+}

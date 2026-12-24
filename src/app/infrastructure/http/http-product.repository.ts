@@ -43,6 +43,7 @@ export const toProductBody = (input: ProductInput) => ({
   description: input.description,
   brand: input.brand,
   weight: input.weight,
+  freeShipping: input.freeShipping,
   keywords: input.keywords,
   published: input.published,
   featured: input.featured,

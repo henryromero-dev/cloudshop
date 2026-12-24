@@ -37,7 +37,7 @@
           </p>
         }
 
-        <cs-customer-details-form [group]="details" />
+        <cs-customer-details-form [group]="details" shippingHintKey="public.checkout.shipping_weight_hint" />
 
         <section class="panel">
           <h2 class="panel__header">{{ 'public.checkout.payment_section' | transloco }}</h2>
@@ -260,7 +260,7 @@
               <dd class="checkout__totals-value checkout__totals-value--final">{{ quoted.total | localizedCurrency: lang() }}</dd>
             </dl>
 
-            @if (!isFreeShipping()) {
+            @if (!isFreeShipping() && freeShippingRemaining() > 0) {
               <p class="hint checkout__hint">
                 {{ 'public.checkout.free_shipping_hint' | transloco: { amount: (freeShippingRemaining() | localizedCurrency: lang()) } }}
               </p>
