@@ -16,6 +16,8 @@
       <a mat-flat-button routerLink="/shop">{{ 'public.cart.start_shopping' | transloco }}</a>
     </div>
   } @else {
+    <cs-checkout-progress [steps]="progressSteps()" (selectStep)="goToStep($event)" />
+
     <div class="checkout__layout">
       <form class="checkout__main" [formGroup]="details" novalidate>
         @if (user(); as signedIn) {
@@ -37,11 +39,60 @@
           </p>
         }
 
-        <cs-customer-details-form [group]="details" shippingHintKey="public.checkout.shipping_weight_hint" />
+        <cs-checkout-step
+          [number]="1"
+          [state]="contactStepState()"
+          titleKey="public.checkout.steps.contact_title"
+          subtitleKey="public.checkout.steps.contact_subtitle"
+          doneLabelKey="public.checkout.steps.contact_short"
+          [summary]="contactSummary()"
+          [canOpen]="true"
+          (open)="goToStep(1)"
+        >
+          <cs-customer-details-form [group]="details" section="contact" />
+          <div class="checkout__step-actions checkout__step-actions--end">
+            <button type="button" mat-flat-button class="tone--dark" (click)="continueFromContact()">
+              {{ 'public.checkout.steps.continue_shipping' | transloco }}
+              <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </cs-checkout-step>
 
-        <section class="panel">
-          <h2 class="panel__header">{{ 'public.checkout.payment_section' | transloco }}</h2>
-          <div class="panel__body">
+        <cs-checkout-step
+          [number]="2"
+          [state]="shippingStepState()"
+          titleKey="public.checkout.steps.shipping_title"
+          subtitleKey="public.checkout.steps.shipping_subtitle"
+          doneLabelKey="public.checkout.steps.shipping_short"
+          [summary]="shippingSummary()"
+          [canOpen]="contactValid()"
+          (open)="goToStep(2)"
+        >
+          <cs-customer-details-form
+            [group]="details"
+            section="shipping"
+            shippingHintKey="public.checkout.shipping_weight_hint"
+          />
+          <div class="checkout__step-actions">
+            <button type="button" mat-stroked-button (click)="goToStep(1)">
+              <mat-icon>arrow_back</mat-icon>
+              {{ 'public.checkout.steps.back' | transloco }}
+            </button>
+            <button type="button" mat-flat-button class="tone--dark" (click)="continueFromShipping()">
+              {{ 'public.checkout.steps.continue_payment' | transloco }}
+              <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </cs-checkout-step>
+
+        <cs-checkout-step
+          [number]="3"
+          [state]="paymentStepState()"
+          titleKey="public.checkout.steps.payment_title"
+          subtitleKey="public.checkout.steps.payment_subtitle"
+          [canOpen]="contactValid() && shippingValid()"
+          (open)="goToStep(3)"
+        >
             <mat-radio-group
               class="checkout__methods"
               [value]="method()"
@@ -49,26 +100,26 @@
               (change)="method.set($event.value)"
             >
               @if (!isZeroTotal()) {
-                <mat-radio-button class="checkout__method" [value]="methods.PayPal">
+                <mat-radio-button class="checkout__method radio-card" [value]="methods.PayPal">
                   <span class="checkout__method-title">{{ 'public.checkout.method_paypal' | transloco }}</span>
                   <span class="hint checkout__method-hint">{{ 'public.checkout.method_paypal_hint' | transloco }}</span>
                 </mat-radio-button>
                 @if (binanceEnabled()) {
-                  <mat-radio-button class="checkout__method" [value]="methods.Binance">
+                  <mat-radio-button class="checkout__method radio-card" [value]="methods.Binance">
                     <span class="checkout__method-title">{{ 'public.checkout.method_binance' | transloco }}</span>
-                    <span class="checkout__method-hint">{{ 'public.checkout.method_binance_hint' | transloco }}</span>
+                    <span class="hint checkout__method-hint">{{ 'public.checkout.method_binance_hint' | transloco }}</span>
                   </mat-radio-button>
                 }
                 @if (pagoMovil()) {
-                  <mat-radio-button class="checkout__method" [value]="methods.PagoMovil">
+                  <mat-radio-button class="checkout__method radio-card" [value]="methods.PagoMovil">
                     <span class="checkout__method-title">{{ 'public.checkout.method_pago_movil' | transloco }}</span>
-                    <span class="checkout__method-hint">{{ 'public.checkout.method_pago_movil_hint' | transloco }}</span>
+                    <span class="hint checkout__method-hint">{{ 'public.checkout.method_pago_movil_hint' | transloco }}</span>
                   </mat-radio-button>
                 }
               }
-              <mat-radio-button class="checkout__method" [value]="methods.Contact">
+              <mat-radio-button class="checkout__method radio-card" [value]="methods.Contact">
                 <span class="checkout__method-title">{{ 'public.checkout.method_contact' | transloco }}</span>
-                <span class="checkout__method-hint">{{ 'public.checkout.method_contact_hint' | transloco }}</span>
+                <span class="hint checkout__method-hint">{{ 'public.checkout.method_contact_hint' | transloco }}</span>
               </mat-radio-button>
             </mat-radio-group>
 
@@ -227,115 +278,33 @@
                 </button>
               </div>
             }
+          <div class="checkout__step-actions checkout__step-actions--back">
+            <button type="button" mat-stroked-button (click)="goToStep(2)">
+              <mat-icon>arrow_back</mat-icon>
+              {{ 'public.checkout.steps.back_shipping' | transloco }}
+            </button>
           </div>
-        </section>
+        </cs-checkout-step>
       </form>
 
-      <aside class="panel checkout__summary">
-        <h2 class="panel__header">{{ 'public.checkout.summary' | transloco }}</h2>
-        <div class="panel__body">
-          <ul class="checkout__items">
-            @for (row of rows(); track row.line.variantId) {
-              <li class="checkout__item">
-                <img class="checkout__item-image" [src]="row.line.image" [alt]="row.line.name" />
-                <div class="checkout__item-details">
-                  <p class="checkout__item-name">{{ row.line.name }}</p>
-                  <p class="checkout__item-meta">{{ row.line.quantity }} × {{ row.line.unitPrice | localizedCurrency: lang() }}</p>
-                </div>
-                <span class="checkout__item-total">{{ row.total | localizedCurrency: lang() }}</span>
-                <button type="button" mat-icon-button class="checkout__item-remove" [attr.aria-label]="'common.remove' | transloco" (click)="removeLine(row.line.variantId)">
-                  <mat-icon>close</mat-icon>
-                </button>
-              </li>
-            }
-          </ul>
-
-          <div class="checkout__promo">
-            @if (appliedPromoCode(); as code) {
-              <div class="checkout__promo-applied">
-                <div class="checkout__promo-info">
-                  <span class="checkout__promo-badge">
-                    <mat-icon aria-hidden="true">local_offer</mat-icon>
-                    {{ code }}
-                  </span>
-                  @if (summary()?.promo?.description; as description) {
-                    <p class="checkout__promo-desc">{{ description }}</p>
-                  }
-                  @if (autoAppliedFromLink()) {
-                    <span class="hint checkout__promo-auto">{{ 'public.checkout.promo_auto_applied' | transloco }}</span>
-                  }
-                </div>
-                <button
-                  type="button"
-                  mat-icon-button
-                  class="checkout__promo-remove"
-                  [attr.aria-label]="'public.checkout.promo_remove' | transloco"
-                  (click)="removePromoCode()"
-                >
-                  <mat-icon>close</mat-icon>
-                </button>
-              </div>
-            } @else {
-              <div class="checkout__promo-row">
-                <mat-form-field class="compact-field checkout__promo-field" subscriptSizing="dynamic">
-                  <mat-label>{{ 'public.checkout.promo_label' | transloco }}</mat-label>
-                  <input
-                    matInput
-                    type="text"
-                    autocomplete="off"
-                    maxlength="32"
-                    [formControl]="promoInput"
-                    (keydown.enter)="$event.preventDefault(); applyPromoCode()"
-                  />
-                </mat-form-field>
-                <button
-                  type="button"
-                  mat-stroked-button
-                  class="checkout__promo-apply"
-                  [disabled]="!canApplyPromo()"
-                  (click)="applyPromoCode()"
-                >
-                  {{ 'public.checkout.promo_apply' | transloco }}
-                </button>
-              </div>
-            }
-            @if (promoErrorKey(); as errorKey) {
-              <p class="checkout__promo-error" role="alert">{{ errorKey | transloco }}</p>
-            }
-          </div>
-
-          @if (summary(); as quoted) {
-            <dl class="checkout__totals">
-              <dt class="checkout__totals-label">{{ 'public.cart.subtotal' | transloco }}</dt>
-              <dd class="checkout__totals-value">{{ quoted.itemTotal | localizedCurrency: lang() }}</dd>
-              @if (quoted.promo && quoted.promoDiscount > 0) {
-                <dt class="checkout__totals-label checkout__totals-label--saving">
-                  {{ 'public.checkout.promo_discount' | transloco: { code: quoted.promo.code } }}
-                </dt>
-                <dd class="checkout__totals-value checkout__totals-value--saving">
-                  -{{ quoted.promoDiscount | localizedCurrency: lang() }}
-                </dd>
-              }
-              <dt class="checkout__totals-label">{{ 'public.checkout.shipping' | transloco }}</dt>
-              <dd class="checkout__totals-value">
-                {{ isFreeShipping() ? ('public.checkout.shipping_free' | transloco) : (quoted.shippingCost | localizedCurrency: lang()) }}
-              </dd>
-              <dt class="checkout__totals-label checkout__totals-label--final">{{ 'backoffice.orders.total' | transloco }}</dt>
-              <dd class="checkout__totals-value checkout__totals-value--final">{{ quoted.total | localizedCurrency: lang() }}</dd>
-            </dl>
-
-            @if (!isFreeShipping() && freeShippingRemaining() > 0) {
-              <p class="hint checkout__hint">
-                {{ 'public.checkout.free_shipping_hint' | transloco: { amount: (freeShippingRemaining() | localizedCurrency: lang()) } }}
-              </p>
-            }
-          } @else if (quoteErrorKey(); as errorKey) {
-            <p class="checkout__status checkout__status--error" role="alert">{{ errorKey | transloco }}</p>
-          } @else {
-            <p class="checkout__status" role="status">{{ 'public.checkout.quote_pending' | transloco }}</p>
-          }
-        </div>
-      </aside>
+      <cs-checkout-summary
+        class="checkout__summary"
+        [rows]="rows()"
+        [summary]="summary()"
+        [quoteErrorKey]="quoteErrorKey()"
+        [lang]="lang()"
+        [promoInput]="promoInput"
+        [appliedPromoCode]="appliedPromoCode()"
+        [autoAppliedFromLink]="autoAppliedFromLink()"
+        [canApplyPromo]="canApplyPromo()"
+        [promoErrorKey]="promoErrorKey()"
+        [isFreeShipping]="isFreeShipping()"
+        [freeShippingThreshold]="freeShippingThreshold()"
+        [freeShippingRemaining]="freeShippingRemaining()"
+        (removeLine)="removeLine($event)"
+        (applyPromo)="applyPromoCode()"
+        (removePromo)="removePromoCode()"
+      />
     </div>
   }
 </section>

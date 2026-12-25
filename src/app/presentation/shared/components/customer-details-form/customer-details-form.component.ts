@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
@@ -37,6 +38,7 @@ export interface MrwAgencyOption {
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
+    NgTemplateOutlet,
     ReactiveFormsModule,
     MatAutocompleteModule,
     MatButtonModule,
@@ -53,6 +55,7 @@ export class CustomerDetailsFormComponent {
   private readonly referenceData = inject(ReferenceDataRepository, { optional: true });
 
   public readonly group = input.required<CustomerDetailsForm>();
+  public readonly section = input<'all' | 'contact' | 'shipping'>('all');
   public readonly shippingHintKey = input<string>();
   public readonly states = VENEZUELA_STATES;
 
@@ -117,6 +120,22 @@ export class CustomerDetailsFormComponent {
         }
       });
       onCleanup(() => sub.unsubscribe());
+    });
+
+    effect(() => {
+      const list = this.allAgencies();
+      if (!list.length || this.selectedAgencyId() !== null || this.agencyQuery()) {
+        return;
+      }
+      const { zip, address } = this.group().getRawValue();
+      if (!zip) {
+        return;
+      }
+      const match = list.find((item) => item.code === zip && address.includes(`(${item.code})`));
+      if (match) {
+        this.selectedAgencyId.set(match.id);
+        this.agencyQuery.set(formatMrwAgencyLabel(match));
+      }
     });
   }
 

@@ -1,0 +1,176 @@
+@use 'styles/index' as *;
+
+.checkout-step {
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: $spacing-md;
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: var(--panel-radius, #{$radius-lg});
+  transition: border-color 0.2s ease;
+
+  &--active {
+    border-color: $color-ink;
+  }
+
+  &--done {
+    background: $color-white;
+  }
+
+  &--upcoming {
+    background: $color-bg;
+  }
+
+  &__header {
+    @include flex-row($spacing-sm);
+    align-items: flex-start;
+    padding: $spacing-md $spacing-lg;
+    background: $color-white;
+    border-bottom: 1px solid $color-border;
+    border-radius: var(--panel-radius, #{$radius-lg}) var(--panel-radius, #{$radius-lg}) 0 0;
+
+    @include respond-below($breakpoint-sm) {
+      padding: $spacing-sm $spacing-md;
+    }
+  }
+
+  &__badge {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    font-family: $font-family-display;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: $color-text-light;
+    background: $color-white;
+    border: 2px solid $color-border;
+    border-radius: $radius-round;
+
+    &--active {
+      color: $color-white;
+      background: $color-ink;
+      border-color: $color-ink;
+    }
+
+    &--done {
+      color: $color-white;
+      background: $color-primary;
+      border-color: $color-primary;
+
+      mat-icon {
+        width: 16px;
+        height: 16px;
+        font-size: 16px;
+      }
+    }
+  }
+
+  &__titles {
+    @include flex-column(2px);
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    line-height: 1.25;
+    color: $color-ink;
+
+    @include respond-below($breakpoint-sm) {
+      font-size: $font-size-base;
+    }
+  }
+
+  &__subtitle {
+    margin: 0;
+  }
+
+  &__body {
+    min-width: 0;
+    max-width: 100%;
+    padding: $spacing-lg;
+    animation: checkout-step-enter 0.2s ease both;
+
+    @include respond-below($breakpoint-sm) {
+      padding: $spacing-md;
+    }
+  }
+
+  &__collapsed {
+    @include flex-row($spacing-sm);
+    padding: $spacing-sm $spacing-md $spacing-sm $spacing-lg;
+
+    @include respond-below($breakpoint-sm) {
+      padding: $spacing-sm $spacing-xs $spacing-sm $spacing-md;
+    }
+  }
+
+  &__summary {
+    @include flex-column(2px);
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__summary-label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: $color-text-light;
+  }
+
+  &__summary-text {
+    margin: 0;
+    overflow: hidden;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-ink;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__edit {
+    flex-shrink: 0;
+    color: $color-primary-dark;
+  }
+
+  &__upcoming {
+    @include button-reset;
+    @include flex-row($spacing-sm);
+    width: 100%;
+    padding: $spacing-md $spacing-lg;
+    text-align: left;
+    color: $color-text-light;
+
+    @include respond-below($breakpoint-sm) {
+      padding: $spacing-sm $spacing-md;
+    }
+
+    &:not(:disabled) {
+      cursor: pointer;
+
+      &:hover {
+        color: $color-ink;
+      }
+    }
+  }
+
+  &__upcoming-title {
+    font-family: $font-family-display;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+@keyframes checkout-step-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -46,14 +46,18 @@ describe('CheckoutComponent terms', () => {
   let quoteMock: ReturnType<typeof vi.fn>;
   let error: ReturnType<typeof vi.fn>;
 
-  const open = async () => {
+  const open = async (step: 1 | 2 | 3 = 3) => {
     const fixture = TestBed.createComponent(CheckoutComponent);
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
     const page = fixture.componentInstance;
     page.method.set(PaymentMethod.Contact);
-    page.details.setValue(details);
+    if (step === 3) {
+      page.details.setValue(details);
+      page.goToStep(3);
+      fixture.detectChanges();
+    }
     return { fixture, page };
   };
 
@@ -216,6 +220,52 @@ describe('CheckoutComponent terms', () => {
       expect(page.appliedPromoCode()).toBeNull();
       expect(page.promoErrorKey()).toBe('errors.code.promo_code_not_found');
       expect(page.summary()?.total).toBe(45.99);
+    });
+  });
+
+  describe('guided 3-step stepper', () => {
+    it('starts on step 1 for guests, validates each step before advancing, and collapses completed summaries', async () => {
+      const { fixture, page } = await open(1);
+
+      expect(page.activeStep()).toBe(1);
+      page.continueFromContact();
+      expect(page.activeStep()).toBe(1);
+
+      page.details.patchValue({
+        email: details.email,
+        firstName: details.firstName,
+        lastName: details.lastName,
+        phone: details.phone,
+        documentId: details.documentId,
+      });
+      page.continueFromContact();
+      fixture.detectChanges();
+
+      expect(page.activeStep()).toBe(2);
+      expect(page.contactStepState()).toBe('done');
+      expect(page.contactSummary()).toContain('Ana Lopez');
+      expect(page.contactSummary()).toContain('V12345678');
+
+      page.continueFromShipping();
+      expect(page.activeStep()).toBe(2);
+
+      page.details.patchValue({ state: details.state, address: details.address });
+      page.continueFromShipping();
+      fixture.detectChanges();
+
+      expect(page.activeStep()).toBe(3);
+      expect(page.shippingStepState()).toBe('done');
+      expect(page.shippingSummary()).toContain('Distrito Capital');
+    });
+
+    it('renders the free-shipping progress bar, quantity badge, mobile summary toggle, and trust strip', async () => {
+      const { fixture } = await open(1);
+      const root = fixture.nativeElement as HTMLElement;
+
+      expect(root.querySelector('.checkout-summary__mobile-toggle')).not.toBeNull();
+      expect(root.querySelector('.checkout-summary__qty')?.textContent?.trim()).toBe('1');
+      expect(root.querySelector('.checkout-summary__progress-fill')).not.toBeNull();
+      expect(root.querySelectorAll('.checkout-summary__trust-item').length).toBe(3);
     });
   });
 });

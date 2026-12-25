@@ -286,9 +286,18 @@
       "fill_details": "Please complete your contact and shipping details first.",
       "secure_note": "Payments are processed securely by PayPal.",
       "summary": "Order summary",
+      "show_summary": "Show summary ({{count}})",
+      "hide_summary": "Hide summary ({{count}})",
       "shipping": "Shipping",
       "shipping_free": "Free",
       "free_shipping_hint": "Add {{amount}} more for free shipping.",
+      "free_shipping_unlocked": "Nice! You unlocked free MRW shipping.",
+      "trust": {
+        "label": "Purchase guarantees",
+        "secure": "Secure payment",
+        "mrw": "MRW shipping",
+        "support": "Direct support"
+      },
       "using_profile": "Using the details saved in your profile, {{name}}.",
       "empty_profile": "Save your details in your profile to autofill the checkout next time.",
       "edit_profile": "Edit profile",
@@ -327,7 +336,24 @@
       "promo_apply": "Apply",
       "promo_remove": "Remove promo code",
       "promo_discount": "Promo ({{code}})",
-      "promo_auto_applied": "Applied from referral link"
+      "promo_auto_applied": "Applied from referral link",
+      "steps": {
+        "nav_label": "Checkout steps",
+        "contact_short": "Your details",
+        "contact_title": "Tell us who you are",
+        "contact_subtitle": "So we can send your confirmation and coordinate delivery.",
+        "shipping_short": "MRW shipping",
+        "shipping_title": "Where should we send your order?",
+        "shipping_subtitle": "Nationwide shipping across Venezuela via MRW.",
+        "payment_short": "Payment",
+        "payment_title": "How would you like to pay?",
+        "payment_subtitle": "Choose your preferred method and complete your order.",
+        "continue_shipping": "Continue to shipping",
+        "continue_payment": "Continue to payment",
+        "back": "Back",
+        "back_shipping": "Back to shipping",
+        "change": "Change"
+      }
     },
     "confirmation": {
       "title": "Thank you!",
@@ -1209,8 +1235,6 @@
     "mrw_banner_desc": "Pick an MRW agency to autofill your destination or enter a custom address.",
     "mrw_agency": "MRW agency",
     "mrw_agency_placeholder": "Search by name, code or address...",
-    "mrw_agency_hint": "Search nationwide or pick a state first.",
-    "mrw_agency_hint_filtered": "Showing agencies in the selected state.",
     "mrw_agency_code_label": "MRW branch code",
     "mrw_agency_clear": "Clear MRW agency"
   },

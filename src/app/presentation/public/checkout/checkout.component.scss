@@ -54,20 +54,23 @@
 
   &__main {
     min-width: 0;
+    max-width: 100%;
   }
 
   &__layout {
     display: grid;
-    grid-template-columns: 1fr 380px;
+    grid-template-columns: minmax(0, 1fr) 380px;
     gap: $spacing-xl;
     align-items: start;
 
     @include respond-below($breakpoint-lg) {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      gap: $spacing-md;
     }
   }
 
   &__summary {
+    display: block;
     position: sticky;
     top: 96px;
     min-width: 0;
@@ -95,10 +98,16 @@
 
   &__methods {
     @include flex-column($spacing-xs);
+    width: 100%;
+    min-width: 0;
     margin-bottom: $spacing-md;
   }
 
   &__method {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
     padding: $spacing-xs $spacing-sm;
     border: 1px solid $color-border;
     border-radius: var(--panel-radius, #{$radius-md});
@@ -107,18 +116,27 @@
   &__method-title {
     display: block;
     font-weight: $font-weight-semibold;
+    white-space: normal;
   }
 
   &__method-hint {
     display: block;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   &__paypal {
     @include flex-column($spacing-sm);
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     padding-top: $spacing-sm;
   }
 
   &__paypal-host {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     min-height: 48px;
   }
 
@@ -155,176 +173,34 @@
     height: 48px;
   }
 
-  &__items {
-    @include flex-column($spacing-sm);
-    margin: 0 0 $spacing-md;
-    padding: 0;
-    list-style: none;
-  }
-
-  /* Four things in a row: picture, what it is, what it costs, and the button that takes it out. */
-  &__item {
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr) auto 32px;
-    gap: $spacing-sm;
-    align-items: center;
-  }
-
-  &__item-image {
-    width: 56px;
-    height: 68px;
-    object-fit: cover;
-    background: $color-bg-brand;
-    border-radius: $radius-sm;
-  }
-
-  &__item-name {
-    margin: 0;
-    font-size: $font-size-sm;
-    font-weight: $font-weight-semibold;
-    color: $color-ink;
-  }
-
-  &__item-meta {
-    margin: 0;
-    font-size: $font-size-xs;
-    color: $color-text-light;
-  }
-
-  &__item-total {
-    font-weight: $font-weight-bold;
-    color: $color-primary;
-  }
-
-  &__promo {
-    margin: 0 0 $spacing-md;
-    padding-top: $spacing-md;
-    border-top: 1px solid $color-border;
-  }
-
-  &__promo-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: $spacing-xs;
-    align-items: center;
-  }
-
-  &__promo-field { width: 100%; }
-  &__promo-apply { height: 40px; }
-
-  &__promo-applied {
-    display: flex;
-    gap: $spacing-xs;
-    align-items: flex-start;
-    padding: $spacing-xs $spacing-sm;
-    background: $color-primary-soft;
-    border-radius: $radius-sm;
-  }
-
-  &__promo-info {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-  }
-
-  &__promo-badge {
-    display: flex;
-    gap: $spacing-2xs;
-    align-items: center;
-    font-size: $font-size-sm;
-    font-weight: $font-weight-bold;
-    color: $color-primary-dark;
-  }
-
-  &__promo-desc,
-  &__promo-auto {
-    margin: 0;
-    font-size: $font-size-xs;
-    color: $color-text-muted;
-  }
-
-  &__promo-remove {
-    margin-left: auto;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-  }
-
-  &__promo-error {
-    margin: $spacing-2xs 0 0;
-    font-size: $font-size-xs;
-    color: $color-error;
-  }
-
-  &__totals {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: $spacing-xs $spacing-md;
-    margin: 0;
-    padding-top: $spacing-md;
-    border-top: 1px solid $color-border;
-  }
-
-  &__totals-label {
-    color: $color-text-muted;
-
-    &--saving {
-      color: $color-success;
-      font-weight: $font-weight-semibold;
-    }
-
-    &--final {
-      font-family: $font-family-display;
-      font-size: $font-size-xl;
-      font-weight: $font-weight-black;
-      color: $color-ink;
-    }
-  }
-
-  &__totals-value {
-    margin: 0;
-    text-align: right;
-
-    &--saving {
-      color: $color-success;
-      font-weight: $font-weight-semibold;
-    }
-
-    &--final {
-      font-family: $font-family-display;
-      font-size: $font-size-xl;
-      font-weight: $font-weight-black;
-    }
-  }
-
-  &__hint {
-    margin: $spacing-sm 0 0;
-  }
-
   &__blockers {
     margin: 0 0 $spacing-md;
     padding-left: $spacing-lg;
   }
-}
 
-/* A small, quiet "x" at the end of the line: it is there when needed and does not compete with the price. */
-.checkout__item-remove {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  color: $color-text-light;
+  &__step-actions {
+    display: flex;
+    gap: $spacing-sm;
+    justify-content: space-between;
+    margin-top: $spacing-md;
+    padding-top: $spacing-md;
+    border-top: 1px solid $color-border;
 
-  &:hover {
-    color: $color-error;
-  }
+    &--end {
+      justify-content: flex-end;
+    }
 
-  mat-icon {
-    width: 18px;
-    height: 18px;
-    font-size: 18px;
+    &--back {
+      justify-content: flex-start;
+    }
+
+    @include respond-below($breakpoint-sm) {
+      flex-direction: column-reverse;
+
+      button {
+        width: 100%;
+      }
+    }
   }
 }
 

@@ -286,9 +286,18 @@
       "fill_details": "Completa primero tus datos de contacto y envío.",
       "secure_note": "Los pagos los procesa PayPal de forma segura.",
       "summary": "Resumen del pedido",
+      "show_summary": "Ver resumen ({{count}})",
+      "hide_summary": "Ocultar resumen ({{count}})",
       "shipping": "Envío",
       "shipping_free": "Gratis",
       "free_shipping_hint": "Añade {{amount}} más para envío gratis.",
+      "free_shipping_unlocked": "¡Felicidades! Tienes envío gratis por MRW.",
+      "trust": {
+        "label": "Garantías de compra",
+        "secure": "Pago seguro",
+        "mrw": "Envíos MRW",
+        "support": "Atención directa"
+      },
       "using_profile": "Usando los datos guardados en tu perfil, {{name}}.",
       "empty_profile": "Guarda tus datos en tu perfil para autocompletar el pago la próxima vez.",
       "edit_profile": "Editar perfil",
@@ -327,7 +336,24 @@
       "promo_apply": "Aplicar",
       "promo_remove": "Quitar código promocional",
       "promo_discount": "Código ({{code}})",
-      "promo_auto_applied": "Aplicado desde enlace de referido"
+      "promo_auto_applied": "Aplicado desde enlace de referido",
+      "steps": {
+        "nav_label": "Pasos de compra",
+        "contact_short": "Tus datos",
+        "contact_title": "Cuéntanos quién eres",
+        "contact_subtitle": "Para enviarte la confirmación y coordinar tu entrega.",
+        "shipping_short": "Envío MRW",
+        "shipping_title": "¿A dónde enviamos tu pedido?",
+        "shipping_subtitle": "Envíos a toda Venezuela por MRW.",
+        "payment_short": "Pago",
+        "payment_title": "¿Cómo prefieres pagar?",
+        "payment_subtitle": "Elige tu método favorito y finaliza tu compra.",
+        "continue_shipping": "Continuar al envío",
+        "continue_payment": "Continuar al pago",
+        "back": "Volver",
+        "back_shipping": "Volver al envío",
+        "change": "Cambiar"
+      }
     },
     "confirmation": {
       "title": "¡Gracias!",
@@ -1209,8 +1235,6 @@
     "mrw_banner_desc": "Elige una agencia MRW para autocompletar tu destino o escribe una dirección personalizada.",
     "mrw_agency": "Agencia MRW",
     "mrw_agency_placeholder": "Buscar por nombre, código o dirección...",
-    "mrw_agency_hint": "Puedes buscar en todo el país o elegir un estado primero.",
-    "mrw_agency_hint_filtered": "Mostrando agencias del estado seleccionado.",
     "mrw_agency_code_label": "Código de sede MRW",
     "mrw_agency_clear": "Limpiar agencia MRW"
   },

@@ -1,7 +1,26 @@
 <div [formGroup]="group()">
-  <section class="panel">
-    <h2 class="panel__header">{{ 'details.contact_section' | transloco }}</h2>
-    <div class="panel__body form-grid">
+  @if (section() === 'all') {
+    <section class="panel">
+      <h2 class="panel__header">{{ 'details.contact_section' | transloco }}</h2>
+      <div class="panel__body">
+        <ng-container *ngTemplateOutlet="contactFields" />
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel__header">{{ 'details.shipping_section' | transloco }}</h2>
+      <div class="panel__body">
+        <ng-container *ngTemplateOutlet="shippingFields" />
+      </div>
+    </section>
+  } @else if (section() === 'contact') {
+    <ng-container *ngTemplateOutlet="contactFields" />
+  } @else {
+    <ng-container *ngTemplateOutlet="shippingFields" />
+  }
+
+  <ng-template #contactFields>
+    <div class="form-grid">
       <mat-form-field class="form-grid__wide">
         <mat-label>{{ 'details.email' | transloco }}</mat-label>
         <input matInput type="email" autocomplete="email" formControlName="email" />
@@ -36,11 +55,10 @@
         }
       </mat-form-field>
     </div>
-  </section>
+  </ng-template>
 
-  <section class="panel">
-    <h2 class="panel__header">{{ 'details.shipping_section' | transloco }}</h2>
-    <div class="panel__body form-grid customer-details__shipping-grid">
+  <ng-template #shippingFields>
+    <div class="form-grid customer-details__shipping-grid">
       <div class="form-grid__wide customer-details__mrw-banner">
         <span class="customer-details__mrw-badge">
           <img
@@ -95,9 +113,6 @@
           >
             <mat-icon>close</mat-icon>
           </button>
-          <mat-hint>
-            {{ (selectedState() ? 'details.mrw_agency_hint_filtered' : 'details.mrw_agency_hint') | transloco }}
-          </mat-hint>
           <mat-autocomplete
             #mrwAuto="matAutocomplete"
             (optionSelected)="selectAgency($event.option.value)"
@@ -140,5 +155,5 @@
         <mat-error>{{ 'validation.required' | transloco }}</mat-error>
       </mat-form-field>
     </div>
-  </section>
+  </ng-template>
 </div>

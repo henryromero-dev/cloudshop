@@ -23,7 +23,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { Observable, firstValueFrom } from 'rxjs';
+import { Observable, firstValueFrom, map, merge } from 'rxjs';
 import { AuthStore } from '../../../application/state/auth.store';
 import { CartStore } from '../../../application/state/cart.store';
 import { ReferralStore } from '../../../application/state/referral.store';
@@ -38,8 +38,14 @@ import { ProfileRepository } from '../../../core/ports/profile.repository';
 import { problemOf } from '../../../infrastructure/http/http-error';
 import { CustomerDetailsFormComponent } from '../../shared/components/customer-details-form/customer-details-form.component';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
+import {
+  CheckoutProgressComponent,
+  CheckoutProgressItem,
+  CheckoutStepId,
+} from './checkout-progress/checkout-progress.component';
+import { CheckoutStepComponent, CheckoutStepState } from './checkout-step/checkout-step.component';
+import { CheckoutSummaryComponent } from './checkout-summary/checkout-summary.component';
 import { LocalizedBolivaresPipe } from '../../shared/pipes/localized-bolivares.pipe';
-import { LocalizedCurrencyPipe } from '../../shared/pipes/localized-currency.pipe';
 import { LanguageService } from '../../shared/services/language.service';
 import { NotificationService } from '../../shared/services/notification.service';
 import { createCustomerDetailsForm, toDetailsFormValue } from '../../shared/utils/customer-details.form';
@@ -63,10 +69,12 @@ type PaypalState = 'loading' | 'ready' | 'unavailable' | 'error';
     MatRadioModule,
     MatSelectModule,
     TranslocoPipe,
-    LocalizedCurrencyPipe,
     LocalizedBolivaresPipe,
     LoadingOverlayComponent,
     CustomerDetailsFormComponent,
+    CheckoutProgressComponent,
+    CheckoutStepComponent,
+    CheckoutSummaryComponent,
   ],
   templateUrl: './checkout.component.html',
   styleUrl: './checkout.component.scss',
@@ -105,6 +113,7 @@ export class CheckoutComponent {
   private readonly document = inject(DOCUMENT);
 
   public readonly method = signal<PaymentMethod>(PaymentMethod.PayPal);
+  public readonly activeStep = signal<CheckoutStepId>(1);
   public readonly isProcessing = signal(false);
   /** The customer has to accept the terms before any payment starts, whichever way they pay. */
   public readonly termsAccepted = signal(false);
@@ -154,6 +163,60 @@ export class CheckoutComponent {
   });
   public readonly canPay = computed(() => this.summary() !== null && !this.isProcessing());
   private readonly detailsState = trackForm(this.details);
+  private readonly detailsSnapshot = toSignal(
+    merge(this.details.valueChanges, this.details.statusChanges).pipe(
+      map(() => ({
+        value: this.details.getRawValue(),
+        contactValid:
+          this.details.controls.email.valid &&
+          this.details.controls.firstName.valid &&
+          this.details.controls.lastName.valid &&
+          this.details.controls.phone.valid &&
+          this.details.controls.documentId.valid,
+        shippingValid:
+          this.details.controls.state.valid &&
+          this.details.controls.address.valid &&
+          this.details.controls.city.valid &&
+          this.details.controls.zip.valid,
+      })),
+    ),
+    {
+      initialValue: {
+        value: this.details.getRawValue(),
+        contactValid: false,
+        shippingValid: false,
+      },
+    },
+  );
+  public readonly contactValid = computed(() => this.detailsSnapshot().contactValid);
+  public readonly shippingValid = computed(() => this.detailsSnapshot().shippingValid);
+  public readonly contactSummary = computed(() => {
+    const v = this.detailsSnapshot().value;
+    return [`${v.firstName} ${v.lastName}`.trim(), v.documentId, v.email, v.phone].filter(Boolean).join(' · ');
+  });
+  public readonly shippingSummary = computed(() => {
+    const v = this.detailsSnapshot().value;
+    return [v.state, v.address].filter(Boolean).join(' · ');
+  });
+  public readonly contactStepState = computed<CheckoutStepState>(() =>
+    this.activeStep() === 1 ? 'active' : this.contactValid() ? 'done' : 'upcoming',
+  );
+  public readonly shippingStepState = computed<CheckoutStepState>(() =>
+    this.activeStep() === 2 ? 'active' : this.shippingValid() ? 'done' : 'upcoming',
+  );
+  public readonly paymentStepState = computed<CheckoutStepState>(() =>
+    this.activeStep() === 3 ? 'active' : 'upcoming',
+  );
+  public readonly progressSteps = computed<readonly CheckoutProgressItem[]>(() => {
+    const active = this.activeStep();
+    const contactOk = this.contactValid();
+    const shippingOk = this.shippingValid();
+    return [
+      { step: 1, labelKey: 'public.checkout.steps.contact_short', done: contactOk, active: active === 1, reachable: true },
+      { step: 2, labelKey: 'public.checkout.steps.shipping_short', done: shippingOk, active: active === 2, reachable: contactOk },
+      { step: 3, labelKey: 'public.checkout.steps.payment_short', done: false, active: active === 3, reachable: contactOk && shippingOk },
+    ];
+  });
   /** What still stands between the customer and paying, in the order they will want to do it. Empty when nothing does. */
   public readonly blockers = computed(() => {
     const missing: string[] = [];
@@ -175,8 +238,9 @@ export class CheckoutComponent {
     return s !== null && s.total <= 0;
   });
   public readonly isFreeShipping = computed(() => (this.summary()?.shippingCost ?? 0) === 0);
+  public readonly freeShippingThreshold = computed(() => this.config.value()?.freeShippingThreshold ?? 0);
   public readonly freeShippingRemaining = computed(() => {
-    const threshold = this.config.value()?.freeShippingThreshold ?? 0;
+    const threshold = this.freeShippingThreshold();
     const quoted = this.summary();
     const netItems = (quoted?.itemTotal ?? 0) - (quoted?.promoDiscount ?? 0);
     return Math.max(0, threshold - netItems);
@@ -227,13 +291,14 @@ export class CheckoutComponent {
       } else if (!this.user() && this.isUsingProfile()) {
         this.details.reset(EMPTY_PROFILE);
         this.isUsingProfile.set(false);
+        this.activeStep.set(1);
       }
     });
 
     effect((onCleanup) => {
       const host = this.paypalHost()?.nativeElement;
       const config = this.config.value();
-      if (!host || !config || this.isEmpty()) {
+      if (this.activeStep() !== 3 || !host || !config || this.isEmpty()) {
         return;
       }
       if (!config.paypalClientId) {
@@ -425,6 +490,57 @@ export class CheckoutComponent {
       });
   }
 
+  public continueFromContact(): void {
+    if (!this.contactValid()) {
+      this.touchContact();
+      return;
+    }
+    this.activeStep.set(2);
+  }
+
+  public continueFromShipping(): void {
+    if (!this.shippingValid()) {
+      this.touchShipping();
+      return;
+    }
+    this.activeStep.set(3);
+  }
+
+  public goToStep(step: CheckoutStepId): void {
+    if (step === 1) {
+      this.activeStep.set(1);
+      return;
+    }
+    if (!this.contactValid()) {
+      this.touchContact();
+      this.activeStep.set(1);
+      return;
+    }
+    if (step === 2) {
+      this.activeStep.set(2);
+      return;
+    }
+    if (!this.shippingValid()) {
+      this.touchShipping();
+      this.activeStep.set(2);
+      return;
+    }
+    this.activeStep.set(3);
+  }
+
+  private touchContact(): void {
+    this.details.controls.email.markAsTouched();
+    this.details.controls.firstName.markAsTouched();
+    this.details.controls.lastName.markAsTouched();
+    this.details.controls.phone.markAsTouched();
+    this.details.controls.documentId.markAsTouched();
+  }
+
+  private touchShipping(): void {
+    this.details.controls.state.markAsTouched();
+    this.details.controls.address.markAsTouched();
+  }
+
   private validate(): boolean {
     if (this.summary() === null) {
       this.notifications.error(this.quoteErrorKey() ?? 'public.checkout.quote_pending');
@@ -432,6 +548,7 @@ export class CheckoutComponent {
     }
     if (!this.details.valid) {
       this.details.markAllAsTouched();
+      this.activeStep.set(this.contactValid() ? 2 : 1);
       this.notifications.error('public.checkout.fill_details');
       return false;
     }

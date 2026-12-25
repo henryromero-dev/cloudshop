@@ -7,16 +7,20 @@ import {
   inject,
   input,
   output,
+  signal,
   viewChild,
 } from '@angular/core';
 
 const SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+const FLEXIBLE_MIN_WIDTH_PX = 300;
 
 interface TurnstileApi {
   render(
     container: HTMLElement,
     options: {
       sitekey: string;
+      theme?: 'light' | 'dark' | 'auto';
+      size?: 'normal' | 'flexible' | 'compact';
       callback: (token: string) => void;
       'expired-callback': () => void;
       'error-callback': () => void;
@@ -64,14 +68,35 @@ function loadTurnstile(): Promise<TurnstileApi> {
   selector: 'cs-turnstile',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  template: '<div #host class="turnstile"></div>',
-  styles: ':host { display: flex; justify-content: center; min-height: 65px; }',
+  template: '<div #host class="turnstile" [class.turnstile--compact]="isCompact()"></div>',
+  styles: `
+    :host {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .turnstile {
+      display: block;
+      width: 100%;
+      min-height: 65px;
+    }
+
+    .turnstile--compact {
+      display: flex;
+      justify-content: center;
+      min-height: 140px;
+    }
+  `,
 })
 export class TurnstileComponent {
   public readonly siteKey = input.required<string>();
   public readonly tokenChange = output<string | null>();
   /** The script could not be loaded (blocked or offline), or the challenge itself errored. */
   public readonly loadFailed = output<void>();
+
+  public readonly isCompact = signal(false);
 
   private readonly host = viewChild.required<ElementRef<HTMLElement>>('host');
   private api: TurnstileApi | null = null;
@@ -102,9 +127,16 @@ export class TurnstileComponent {
       if (this.destroyed) {
         return;
       }
+      const element = this.host().nativeElement;
+      const availableWidth = element.getBoundingClientRect().width;
+      const compact = availableWidth > 0 && availableWidth < FLEXIBLE_MIN_WIDTH_PX;
+      this.isCompact.set(compact);
+
       this.api = api;
-      this.widgetId = api.render(this.host().nativeElement, {
+      this.widgetId = api.render(element, {
         sitekey: this.siteKey(),
+        theme: 'light',
+        size: compact ? 'compact' : 'flexible',
         callback: (token) => this.tokenChange.emit(token),
         'expired-callback': () => this.tokenChange.emit(null),
         // Cloudflare could not run the challenge (network, outage): the page may offer another way in.

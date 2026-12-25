@@ -51,6 +51,23 @@
   width: 100%;
 }
 
+/* Radio options that wrap multi-line descriptions inside narrow mobile cards without clipping. */
+.radio-card {
+  .mdc-form-field {
+    width: 100%;
+    max-width: 100%;
+    align-items: flex-start;
+  }
+
+  .mdc-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-top: $spacing-xs;
+    padding-bottom: $spacing-xs;
+    white-space: normal;
+  }
+}
+
 /*
  * Mega menu of the storefront navbar: every category, in columns that read top to bottom.
  * Flat on purpose (a border instead of a shadow), like the rest of the storefront.

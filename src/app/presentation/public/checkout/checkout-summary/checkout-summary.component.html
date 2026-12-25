@@ -1,0 +1,199 @@
+<aside class="panel checkout-summary">
+  <button
+    type="button"
+    class="checkout-summary__mobile-toggle"
+    [attr.aria-expanded]="mobileExpanded()"
+    (click)="toggleMobile()"
+  >
+    <span class="checkout-summary__mobile-left">
+      <mat-icon class="checkout-summary__mobile-bag" aria-hidden="true">shopping_bag</mat-icon>
+      <span class="checkout-summary__mobile-label">
+        {{
+          (mobileExpanded() ? 'public.checkout.hide_summary' : 'public.checkout.show_summary')
+            | transloco: { count: itemCount() }
+        }}
+      </span>
+      <mat-icon
+        class="checkout-summary__mobile-chevron"
+        [class.checkout-summary__mobile-chevron--open]="mobileExpanded()"
+        aria-hidden="true"
+      >
+        expand_more
+      </mat-icon>
+    </span>
+    @if (summary(); as quoted) {
+      <strong class="checkout-summary__mobile-total">{{ quoted.total | localizedCurrency: lang() }}</strong>
+    }
+  </button>
+
+  <h2 class="panel__header checkout-summary__desktop-header">
+    {{ 'public.checkout.summary' | transloco }}
+    <span class="checkout-summary__count">{{ itemCount() }}</span>
+  </h2>
+
+  <div class="panel__body checkout-summary__content" [class.checkout-summary__content--open]="mobileExpanded()">
+    @if (showShippingProgress()) {
+      <div
+        class="checkout-summary__shipping-bar"
+        [class.checkout-summary__shipping-bar--unlocked]="isFreeShipping()"
+      >
+        <div class="checkout-summary__shipping-head">
+          <mat-icon class="checkout-summary__shipping-icon" aria-hidden="true">
+            {{ isFreeShipping() ? 'check_circle' : 'local_shipping' }}
+          </mat-icon>
+          @if (isFreeShipping()) {
+            <span class="checkout-summary__shipping-text">
+              {{ 'public.checkout.free_shipping_unlocked' | transloco }}
+            </span>
+          } @else {
+            <span class="checkout-summary__shipping-text">
+              {{
+                'public.checkout.free_shipping_hint'
+                  | transloco: { amount: (freeShippingRemaining() | localizedCurrency: lang()) }
+              }}
+            </span>
+          }
+        </div>
+        <div class="checkout-summary__progress-track" aria-hidden="true">
+          <div
+            class="checkout-summary__progress-fill"
+            [style.width.%]="shippingProgressPercent()"
+          ></div>
+        </div>
+      </div>
+    }
+
+    <ul class="checkout-summary__items">
+      @for (row of rows(); track row.line.variantId) {
+        <li class="checkout-summary__item">
+          <div class="checkout-summary__thumb">
+            <img class="checkout-summary__item-image" [src]="row.line.image" [alt]="row.line.name" />
+            <span class="checkout-summary__qty" aria-hidden="true">{{ row.line.quantity }}</span>
+          </div>
+          <div class="checkout-summary__item-details">
+            <p class="checkout-summary__item-name">{{ row.line.name }}</p>
+            <p class="checkout-summary__item-meta">
+              {{ row.line.quantity }} × {{ row.line.unitPrice | localizedCurrency: lang() }}
+            </p>
+          </div>
+          <span class="checkout-summary__item-total">{{ row.total | localizedCurrency: lang() }}</span>
+          <button
+            type="button"
+            mat-icon-button
+            class="checkout-summary__item-remove"
+            [attr.aria-label]="'common.remove' | transloco"
+            (click)="removeLine.emit(row.line.variantId)"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </li>
+      }
+    </ul>
+
+    <div class="checkout-summary__promo">
+      @if (appliedPromoCode(); as code) {
+        <div class="checkout-summary__promo-applied">
+          <div class="checkout-summary__promo-info">
+            <span class="checkout-summary__promo-badge">
+              <mat-icon aria-hidden="true">local_offer</mat-icon>
+              {{ code }}
+            </span>
+            @if (summary()?.promo?.description; as description) {
+              <p class="checkout-summary__promo-desc">{{ description }}</p>
+            }
+            @if (autoAppliedFromLink()) {
+              <span class="hint checkout-summary__promo-auto">
+                {{ 'public.checkout.promo_auto_applied' | transloco }}
+              </span>
+            }
+          </div>
+          <button
+            type="button"
+            mat-icon-button
+            class="checkout-summary__promo-remove"
+            [attr.aria-label]="'public.checkout.promo_remove' | transloco"
+            (click)="removePromo.emit()"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      } @else {
+        <div class="checkout-summary__promo-row">
+          <mat-form-field class="compact-field checkout-summary__promo-field" subscriptSizing="dynamic">
+            <mat-label>{{ 'public.checkout.promo_label' | transloco }}</mat-label>
+            <input
+              matInput
+              type="text"
+              autocomplete="off"
+              maxlength="32"
+              [formControl]="promoInput()"
+              (keydown.enter)="$event.preventDefault(); applyPromo.emit()"
+            />
+          </mat-form-field>
+          <button
+            type="button"
+            mat-stroked-button
+            class="checkout-summary__promo-apply"
+            [disabled]="!canApplyPromo()"
+            (click)="applyPromo.emit()"
+          >
+            {{ 'public.checkout.promo_apply' | transloco }}
+          </button>
+        </div>
+      }
+      @if (promoErrorKey(); as errorKey) {
+        <p class="checkout-summary__promo-error" role="alert">{{ errorKey | transloco }}</p>
+      }
+    </div>
+
+    @if (summary(); as quoted) {
+      <dl class="checkout-summary__totals">
+        <dt class="checkout-summary__totals-label">{{ 'public.cart.subtotal' | transloco }}</dt>
+        <dd class="checkout-summary__totals-value">{{ quoted.itemTotal | localizedCurrency: lang() }}</dd>
+        @if (quoted.promo && quoted.promoDiscount > 0) {
+          <dt class="checkout-summary__totals-label checkout-summary__totals-label--saving">
+            {{ 'public.checkout.promo_discount' | transloco: { code: quoted.promo.code } }}
+          </dt>
+          <dd class="checkout-summary__totals-value checkout-summary__totals-value--saving">
+            -{{ quoted.promoDiscount | localizedCurrency: lang() }}
+          </dd>
+        }
+        <dt class="checkout-summary__totals-label">{{ 'public.checkout.shipping' | transloco }}</dt>
+        <dd class="checkout-summary__totals-value">
+          {{
+            isFreeShipping()
+              ? ('public.checkout.shipping_free' | transloco)
+              : (quoted.shippingCost | localizedCurrency: lang())
+          }}
+        </dd>
+        <dt class="checkout-summary__totals-label checkout-summary__totals-label--final">
+          {{ 'backoffice.orders.total' | transloco }}
+        </dt>
+        <dd class="checkout-summary__totals-value checkout-summary__totals-value--final">
+          {{ quoted.total | localizedCurrency: lang() }}
+        </dd>
+      </dl>
+    } @else if (quoteErrorKey(); as errorKey) {
+      <p class="checkout-summary__status checkout-summary__status--error" role="alert">
+        {{ errorKey | transloco }}
+      </p>
+    } @else {
+      <p class="checkout-summary__status" role="status">{{ 'public.checkout.quote_pending' | transloco }}</p>
+    }
+
+    <ul class="checkout-summary__trust" [attr.aria-label]="'public.checkout.trust.label' | transloco">
+      <li class="checkout-summary__trust-item">
+        <mat-icon aria-hidden="true">lock</mat-icon>
+        <span>{{ 'public.checkout.trust.secure' | transloco }}</span>
+      </li>
+      <li class="checkout-summary__trust-item">
+        <mat-icon aria-hidden="true">local_shipping</mat-icon>
+        <span>{{ 'public.checkout.trust.mrw' | transloco }}</span>
+      </li>
+      <li class="checkout-summary__trust-item">
+        <mat-icon aria-hidden="true">support_agent</mat-icon>
+        <span>{{ 'public.checkout.trust.support' | transloco }}</span>
+      </li>
+    </ul>
+  </div>
+</aside>

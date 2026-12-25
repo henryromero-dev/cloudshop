@@ -1,0 +1,35 @@
+<nav class="checkout-progress" [attr.aria-label]="'public.checkout.steps.nav_label' | transloco">
+  <ol class="checkout-progress__list">
+    @for (item of steps(); track item.step; let last = $last) {
+      <li
+        class="checkout-progress__item"
+        [class.checkout-progress__item--active]="item.active"
+        [class.checkout-progress__item--done]="item.done"
+      >
+        <button
+          type="button"
+          class="checkout-progress__trigger"
+          [disabled]="!item.reachable && !item.active"
+          [attr.aria-current]="item.active ? 'step' : null"
+          (click)="selectStep.emit(item.step)"
+        >
+          <span class="checkout-progress__dot" aria-hidden="true">
+            @if (item.done && !item.active) {
+              <mat-icon>check</mat-icon>
+            } @else {
+              {{ item.step }}
+            }
+          </span>
+          <span class="checkout-progress__label">{{ item.labelKey | transloco }}</span>
+        </button>
+        @if (!last) {
+          <span
+            class="checkout-progress__line"
+            [class.checkout-progress__line--filled]="item.done"
+            aria-hidden="true"
+          ></span>
+        }
+      </li>
+    }
+  </ol>
+</nav>

@@ -1,0 +1,132 @@
+@use 'styles/index' as *;
+
+.checkout-progress {
+  margin-bottom: $spacing-xl;
+
+  @include respond-below($breakpoint-md) {
+    margin-bottom: $spacing-lg;
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    min-width: 0;
+
+    &:last-child {
+      flex: 0 0 auto;
+    }
+  }
+
+  &__trigger {
+    @include button-reset;
+    @include flex-row($spacing-xs);
+    flex-shrink: 0;
+    padding: $spacing-2xs $spacing-xs $spacing-2xs 0;
+    color: $color-text-light;
+    transition: color 0.15s ease;
+
+    &:not(:disabled) {
+      cursor: pointer;
+
+      &:hover {
+        color: $color-ink;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
+      border-radius: $radius-sm;
+    }
+  }
+
+  &__dot {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    font-family: $font-family-display;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: $color-text-muted;
+    background: $color-white;
+    border: 2px solid $color-border;
+    border-radius: $radius-round;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+
+    mat-icon {
+      width: 16px;
+      height: 16px;
+      font-size: 16px;
+    }
+  }
+
+  &__label {
+    font-family: $font-family-display;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    white-space: nowrap;
+
+    @include respond-below($breakpoint-sm) {
+      font-size: $font-size-xs;
+    }
+  }
+
+  &__line {
+    flex: 1 1 auto;
+    height: 2px;
+    margin: 0 $spacing-sm 0 $spacing-2xs;
+    background: $color-border;
+    border-radius: $radius-pill;
+    transition: background-color 0.25s ease;
+
+    @include respond-below($breakpoint-sm) {
+      margin: 0 $spacing-xs 0 0;
+    }
+
+    &--filled {
+      background: $color-primary;
+    }
+  }
+
+  &__item--done {
+    .checkout-progress__trigger {
+      color: $color-ink;
+    }
+
+    .checkout-progress__dot {
+      color: $color-white;
+      background: $color-primary;
+      border-color: $color-primary;
+    }
+  }
+
+  &__item--active {
+    .checkout-progress__trigger {
+      color: $color-ink;
+    }
+
+    .checkout-progress__dot {
+      color: $color-white;
+      background: $color-ink;
+      border-color: $color-ink;
+    }
+
+    .checkout-progress__label {
+      font-weight: $font-weight-bold;
+    }
+  }
+}

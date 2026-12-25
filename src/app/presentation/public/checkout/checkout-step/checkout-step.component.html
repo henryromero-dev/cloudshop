@@ -1,0 +1,46 @@
+<section
+  class="checkout-step"
+  [class.checkout-step--active]="state() === 'active'"
+  [class.checkout-step--done]="state() === 'done'"
+  [class.checkout-step--upcoming]="state() === 'upcoming'"
+>
+  @if (state() === 'active') {
+    <header class="checkout-step__header">
+      <span class="checkout-step__badge checkout-step__badge--active" aria-hidden="true">{{ number() }}</span>
+      <div class="checkout-step__titles">
+        <h2 class="checkout-step__title">{{ titleKey() | transloco }}</h2>
+        @if (subtitleKey(); as sub) {
+          <p class="hint checkout-step__subtitle">{{ sub | transloco }}</p>
+        }
+      </div>
+    </header>
+    <div class="checkout-step__body">
+      <ng-content />
+    </div>
+  } @else if (state() === 'done') {
+    <div class="checkout-step__collapsed">
+      <span class="checkout-step__badge checkout-step__badge--done" aria-hidden="true">
+        <mat-icon>check</mat-icon>
+      </span>
+      <div class="checkout-step__summary">
+        <span class="checkout-step__summary-label">{{ (doneLabelKey() ?? titleKey()) | transloco }}</span>
+        @if (summary(); as text) {
+          <p class="checkout-step__summary-text">{{ text }}</p>
+        }
+      </div>
+      <button type="button" mat-button class="checkout-step__edit" (click)="open.emit()">
+        {{ 'public.checkout.steps.change' | transloco }}
+      </button>
+    </div>
+  } @else {
+    <button
+      type="button"
+      class="checkout-step__upcoming"
+      [disabled]="!canOpen()"
+      (click)="open.emit()"
+    >
+      <span class="checkout-step__badge" aria-hidden="true">{{ number() }}</span>
+      <span class="checkout-step__upcoming-title">{{ titleKey() | transloco }}</span>
+    </button>
+  }
+</section>
