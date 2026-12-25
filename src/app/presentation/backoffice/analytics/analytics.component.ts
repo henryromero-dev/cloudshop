@@ -90,4 +90,11 @@ export class AnalyticsComponent {
       width: share(item.visitors, total),
     }));
   });
+
+  protected readonly referralClicks = computed(() =>
+    (this.summary.value()?.referralClicks ?? []).map((item) => ({
+      ...item,
+      conversionRate: item.uniqueVisitors > 0 ? Math.min(100, Math.round((item.conversions / item.uniqueVisitors) * 1000) / 10) : 0,
+    })),
+  );
 }

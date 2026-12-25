@@ -5,6 +5,15 @@ export interface PageHit {
   path: string;
   /** `document.referrer` of the first page of a visit, when it came from another site. */
   referrer?: string;
+  /** Optional `?ref=` promo code present on the landing URL. */
+  referralCode?: string;
+}
+
+export interface ReferralMetric {
+  code: string;
+  clicks: number;
+  uniqueVisitors: number;
+  conversions: number;
 }
 
 export interface DailyTraffic {
@@ -26,4 +35,5 @@ export interface AnalyticsSummary {
   topPages: { path: string; views: number }[];
   topReferrers: { host: string; views: number }[];
   devices: { device: DeviceKind; visitors: number }[];
+  referralClicks?: ReferralMetric[];
 }

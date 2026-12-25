@@ -13,6 +13,7 @@ import { safeResource } from '../../../../application/safe-resource';
 import { PayoutMethod, PromoterInput } from '../../../../core/model/promotion.model';
 import { PromotionRepository } from '../../../../core/ports/promotion.repository';
 import { LoadingOverlayComponent } from '../../../shared/components/loading-overlay/loading-overlay.component';
+import { PaginationComponent } from '../../../shared/components/pagination/pagination.component';
 import { UnsavedChangesDirective } from '../../../shared/directives/unsaved-changes.directive';
 import { LocalizedCurrencyPipe } from '../../../shared/pipes/localized-currency.pipe';
 import { LocalizedDatePipe } from '../../../shared/pipes/localized-date.pipe';
@@ -37,6 +38,7 @@ import { PromoterSettlementComponent } from '../promoter-settlement/promoter-set
     LocalizedCurrencyPipe,
     LocalizedDatePipe,
     LoadingOverlayComponent,
+    PaginationComponent,
     UnsavedChangesDirective,
     PromoterSettlementComponent,
   ],
@@ -67,6 +69,8 @@ export class PromoterFormComponent {
   });
 
   public readonly isSaving = signal(false);
+  public readonly payoutsPage = signal(1);
+  public readonly payoutsPageSize = signal(10);
   private readonly settled = signal(false);
 
   public readonly promoter = safeResource({
@@ -75,14 +79,19 @@ export class PromoterFormComponent {
   });
 
   public readonly payouts = safeResource({
-    params: () => this.id(),
-    stream: ({ params }) =>
-      params ? this.repository.listPayouts({ page: 1, pageSize: 20, promoterId: params }) : of(null),
+    params: () => {
+      const promoterId = this.id();
+      return promoterId
+        ? { page: this.payoutsPage(), pageSize: this.payoutsPageSize(), promoterId }
+        : undefined;
+    },
+    stream: ({ params }) => this.repository.listPayouts(params),
   });
 
   public readonly isEditing = computed(() => !!this.id());
   public readonly current = computed(() => this.promoter.value() ?? null);
   public readonly payoutRows = computed(() => this.payouts.value()?.items ?? []);
+  public readonly payoutsTotal = computed(() => this.payouts.value()?.total ?? 0);
   public readonly isBusy = computed(() => this.promoter.isLoading() || this.isSaving());
 
   private readonly formState = trackForm(this.form);
@@ -154,8 +163,14 @@ export class PromoterFormComponent {
       });
   }
 
+  public changePayoutsPageSize(size: number): void {
+    this.payoutsPageSize.set(size);
+    this.payoutsPage.set(1);
+  }
+
   public onPayoutSettled(): void {
     this.promoter.reload();
+    this.payoutsPage.set(1);
     this.payouts.reload();
   }
 }

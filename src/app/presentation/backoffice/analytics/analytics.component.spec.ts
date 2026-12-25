@@ -101,4 +101,19 @@ describe('AnalyticsComponent', () => {
     expect(fixture.nativeElement.querySelector('.analytics__chart')).toBeNull();
     expect(fixture.nativeElement.textContent).toContain('backoffice.analytics.empty');
   });
+
+  it('renders referral click metrics and conversion rate', async () => {
+    getSummary.mockReturnValue(
+      of(
+        summary({
+          referralClicks: [{ code: 'MARIA10', clicks: 20, uniqueVisitors: 10, conversions: 2 }],
+        }),
+      ),
+    );
+    const fixture = await open();
+    const text = fixture.nativeElement.textContent as string;
+
+    expect(text).toContain('MARIA10');
+    expect(text).toContain('20%');
+  });
 });

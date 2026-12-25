@@ -116,6 +116,48 @@
           </ul>
         </section>
       </div>
+
+      <section class="panel analytics__panel">
+        <h2 class="panel__header">{{ 'backoffice.analytics.referrals_title' | transloco }}</h2>
+        @if (referralClicks().length) {
+          <div class="data-table__wrapper">
+            <table class="data-table__table">
+              <thead>
+                <tr>
+                  <th class="data-table__head">{{ 'promotions.code' | transloco }}</th>
+                  <th class="data-table__head">{{ 'backoffice.analytics.referral_clicks' | transloco }}</th>
+                  <th class="data-table__head">{{ 'backoffice.analytics.visitors' | transloco }}</th>
+                  <th class="data-table__head">{{ 'backoffice.analytics.referral_conversions' | transloco }}</th>
+                  <th class="data-table__head">{{ 'backoffice.analytics.referral_rate' | transloco }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of referralClicks(); track item.code) {
+                  <tr class="data-table__row">
+                    <td [attr.data-label]="'promotions.code' | transloco" class="data-table__cell">
+                      <strong>{{ item.code }}</strong>
+                    </td>
+                    <td [attr.data-label]="'backoffice.analytics.referral_clicks' | transloco" class="data-table__cell">
+                      {{ item.clicks | number }}
+                    </td>
+                    <td [attr.data-label]="'backoffice.analytics.visitors' | transloco" class="data-table__cell">
+                      {{ item.uniqueVisitors | number }}
+                    </td>
+                    <td [attr.data-label]="'backoffice.analytics.referral_conversions' | transloco" class="data-table__cell">
+                      {{ item.conversions | number }}
+                    </td>
+                    <td [attr.data-label]="'backoffice.analytics.referral_rate' | transloco" class="data-table__cell">
+                      {{ item.conversionRate | number: '1.0-1' }}%
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="analytics__muted">{{ 'backoffice.analytics.no_referrals' | transloco }}</p>
+        }
+      </section>
     }
   } @else if (summary.isLoading()) {
     <p class="analytics__muted">{{ 'backoffice.analytics.loading' | transloco }}</p>

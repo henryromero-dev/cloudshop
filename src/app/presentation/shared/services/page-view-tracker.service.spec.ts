@@ -135,4 +135,14 @@ describe('PageViewTracker', () => {
 
     expect(trackPageView).toHaveBeenCalledTimes(1);
   });
+
+  it('forwards normalized ?ref= codes and drops invalid ones', async () => {
+    consent.acceptAll();
+    tracker.start();
+    await go('/shop?ref=maria-10');
+    await go('/product/abc?ref=!');
+
+    expect(trackPageView.mock.calls[0][0]).toMatchObject({ path: '/shop', referralCode: 'MARIA-10' });
+    expect(trackPageView.mock.calls[1][0].referralCode).toBeUndefined();
+  });
 });

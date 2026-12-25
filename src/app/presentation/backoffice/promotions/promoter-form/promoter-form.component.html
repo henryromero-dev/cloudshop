@@ -104,10 +104,17 @@
             }
           </tbody>
         </table>
-        @if (payoutRows().length === 0) {
+        @if (payoutRows().length === 0 && !payouts.isLoading()) {
           <p class="data-table__empty">{{ 'public.referrals.no_payouts' | transloco }}</p>
         }
       </div>
+      <cs-pagination
+        [total]="payoutsTotal()"
+        [page]="payoutsPage()"
+        [pageSize]="payoutsPageSize()"
+        (pageChange)="payoutsPage.set($event)"
+        (pageSizeChange)="changePayoutsPageSize($event)"
+      />
     </section>
   }
 </section>

@@ -2,35 +2,291 @@
 
 .redemptions-list {
   &__intro {
-    margin: 0 0 $spacing-md;
+    @include respond-below($breakpoint-md) {
+      flex: 1 1 100%;
+    }
+  }
+
+  &__subtitle {
+    margin: $spacing-xs 0 0;
+  }
+
+  &__kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+
+    @include respond-below($breakpoint-md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-below($breakpoint-sm) {
+      gap: $spacing-sm;
+    }
+  }
+
+  &__kpi {
+    @include flex-column($spacing-2xs);
+    min-width: 0;
+    padding: $spacing-lg;
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: var(--panel-radius, #{$radius-lg});
+    box-shadow: var(--panel-shadow, #{$shadow-sm});
+
+    @include respond-below($breakpoint-sm) {
+      padding: $spacing-md;
+    }
+
+    &--ready {
+      border-color: $color-primary;
+      background: linear-gradient(180deg, $color-white 0%, rgba($color-primary-soft, 0.45) 100%);
+    }
+  }
+
+  &__kpi-icon {
+    box-sizing: content-box;
+    padding: $spacing-xs;
+    margin-bottom: $spacing-xs;
+    color: $color-primary;
+    background: $color-primary-soft;
+    border-radius: $radius-md;
+
+    &--paid {
+      color: $color-success;
+      background: rgba($color-success, 0.12);
+    }
+  }
+
+  &__kpi-value {
+    font-family: $font-family-display;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-black;
+    color: $color-ink;
+    overflow-wrap: anywhere;
+
+    @include respond-below($breakpoint-sm) {
+      font-size: $font-size-xl;
+    }
+  }
+
+  &__kpi-label {
+    font-size: $font-size-sm;
+    color: $color-text-light;
   }
 
   &__filters {
-    display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
     gap: $spacing-sm;
-    margin-bottom: $spacing-md;
+
+    @include respond-below($breakpoint-sm) {
+      padding: $spacing-sm;
+    }
+  }
+
+  &__filter-selects {
+    @include flex-row($spacing-sm);
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  &__clear-code {
+    --mat-icon-button-state-layer-size: 32px;
+    --mat-icon-button-icon-size: 18px;
+    padding: 7px;
+
+    &--hidden {
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+
+  &__option {
+    @include flex-row($spacing-xs);
+    min-width: 0;
+  }
+
+  &__option-meta {
+    overflow: hidden;
+    font-size: $font-size-xs;
+    color: $color-text-light;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__clear {
+    height: 40px;
+
+    @include respond-below($breakpoint-sm) {
+      width: 100%;
+    }
+  }
+
+  &__status-bar {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__status-group {
+    width: max-content;
+    max-width: none;
+  }
+
+  &__promoter {
+    @include flex-row($spacing-xs);
+    min-width: 0;
+    max-width: 100%;
+    font-weight: $font-weight-semibold;
+    color: $color-ink;
+    text-decoration: none;
+
+    @include respond-below($breakpoint-md) {
+      justify-content: flex-end;
+    }
+
+    &:hover .redemptions-list__promoter-name {
+      color: $color-primary;
+    }
+  }
+
+  &__promoter-name {
+    overflow-wrap: anywhere;
+  }
+
+  &__avatar {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    font-family: $font-family-display;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: $color-primary-dark;
+    background: $color-primary-soft;
+    border-radius: $radius-round;
+  }
+
+  &__date {
+    color: $color-text-muted;
+    white-space: nowrap;
   }
 
   &__order-link {
     font-weight: $font-weight-semibold;
-    color: $color-primary-dark;
+    color: $color-ink;
     text-decoration: none;
 
     &:hover {
+      color: $color-primary;
       text-decoration: underline;
     }
   }
 
-  &__payouts {
-    margin-top: $spacing-xl;
+  &__code {
+    display: inline-block;
+    max-width: 100%;
+    padding: 2px $spacing-xs;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.03em;
+    color: $color-ink;
+    background: $color-bg-secondary;
+    border: 1px solid $color-border;
+    border-radius: $radius-xs;
+    overflow-wrap: anywhere;
   }
 
-  &__payouts-intro {
-    margin: $spacing-md $spacing-lg;
+  &__discount {
+    font-weight: $font-weight-semibold;
+    color: $color-success;
+    white-space: nowrap;
+  }
+
+  &__commission {
+    @include flex-row($spacing-2xs);
+    white-space: nowrap;
+  }
+
+  &__commission-amount {
+    font-weight: $font-weight-bold;
+    color: $color-ink;
+  }
+
+  &__commission-rate {
+    padding: 1px 6px;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-muted;
+    background: $color-bg-tertiary;
+    border-radius: $radius-pill;
+  }
+
+  &__muted {
+    font-size: $font-size-sm;
+    color: $color-text-light;
+  }
+
+  &__actions--empty {
+    @include respond-below($breakpoint-md) {
+      display: none;
+    }
+  }
+
+  &__row--cancelled {
+    .redemptions-list__promoter,
+    .redemptions-list__date,
+    .redemptions-list__order-link,
+    .redemptions-list__code,
+    .redemptions-list__discount,
+    .redemptions-list__commission {
+      opacity: 0.55;
+    }
+  }
+
+  &__payouts {
+    margin-top: $spacing-2xl;
+
+    @include respond-below($breakpoint-md) {
+      margin-top: $spacing-xl;
+    }
+  }
+
+  &__section-head {
+    @include flex-column($spacing-2xs);
+    margin-bottom: $spacing-md;
+  }
+
+  &__section-title {
+    @include flex-row($spacing-sm);
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-black;
+    color: $color-ink;
 
     @include respond-below($breakpoint-sm) {
-      margin: $spacing-sm $spacing-md;
+      font-size: $font-size-lg;
     }
+
+    &::before {
+      content: '';
+      flex-shrink: 0;
+      width: 4px;
+      height: 20px;
+      background: $color-primary;
+      border-radius: $radius-pill;
+    }
+  }
+
+  &__payout-amount {
+    font-weight: $font-weight-bold;
+    color: $color-ink;
+    white-space: nowrap;
   }
 }

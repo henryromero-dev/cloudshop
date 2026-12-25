@@ -4,6 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { NavigationEnd, Router } from '@angular/router';
 import { EMPTY, catchError, filter } from 'rxjs';
 import { AuthStore } from '../../../application/state/auth.store';
+import { PROMO_CODE_PATTERN, normalizePromoCode } from '../../../core/model/promotion.model';
 import { AnalyticsRepository } from '../../../core/ports/analytics.repository';
 import { CookieConsentService } from './cookie-consent.service';
 
@@ -67,19 +68,24 @@ export class PageViewTracker {
 
   private track(url: string): void {
     const path = url.split(/[?#]/)[0] || '/';
+    const query = url.includes('?') ? url.split('?')[1].split('#')[0] : '';
+    const rawRef = query ? new URLSearchParams(query).get('ref') : null;
+    const normalizedRef = rawRef ? normalizePromoCode(rawRef) : null;
+    const referralCode = normalizedRef && PROMO_CODE_PATTERN.test(normalizedRef) ? normalizedRef : undefined;
+    const dedupeKey = referralCode ? `${path}?ref=${referralCode}` : path;
     if (
       !this.consent.analyticsAllowed() ||
       this.auth.isAdmin() ||
-      path === this.lastPath ||
+      dedupeKey === this.lastPath ||
       NOT_MEASURED.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))
     ) {
       return;
     }
-    this.lastPath = path;
+    this.lastPath = dedupeKey;
     const referrer = this.firstPage ? this.document.referrer || undefined : undefined;
     this.firstPage = false;
     this.analytics
-      .trackPageView({ path, referrer })
+      .trackPageView({ path, referrer, ...(referralCode ? { referralCode } : {}) })
       .pipe(catchError(() => EMPTY))
       .subscribe();
   }

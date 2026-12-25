@@ -93,7 +93,7 @@
         <h2 class="panel__header">{{ 'public.referrals.history_title' | transloco }}</h2>
         <mat-form-field class="compact-field referrals__filter" subscriptSizing="dynamic">
           <mat-label>{{ 'backoffice.orders.status' | transloco }}</mat-label>
-          <mat-select [value]="selectedStatus()" (valueChange)="selectedStatus.set($event)">
+          <mat-select [value]="selectedStatus()" (valueChange)="setStatusFilter($event)">
             @for (status of statusOptions; track status) {
               <mat-option [value]="status">
                 {{ (status === 'all' ? 'common.all' : 'promotions.redemption_status.' + status) | transloco }}
@@ -133,10 +133,17 @@
             }
           </tbody>
         </table>
-        @if (redemptionRows().length === 0) {
+        @if (redemptionRows().length === 0 && !redemptionsResource.isLoading()) {
           <p class="data-table__empty">{{ 'public.referrals.no_redemptions' | transloco }}</p>
         }
       </div>
+      <cs-pagination
+        [total]="redemptionsTotal()"
+        [page]="redemptionsPage()"
+        [pageSize]="redemptionsPageSize()"
+        (pageChange)="redemptionsPage.set($event)"
+        (pageSizeChange)="changeRedemptionsPageSize($event)"
+      />
     </section>
 
     <section class="panel">
@@ -153,7 +160,7 @@
             </tr>
           </thead>
           <tbody>
-            @for (payout of data.payouts; track payout.id) {
+            @for (payout of payoutRows(); track payout.id) {
               <tr class="data-table__row">
                 <td [attr.data-label]="'backoffice.orders.date' | transloco" class="data-table__cell">{{ payout.paidAt | localizedDate: lang() }}</td>
                 <td [attr.data-label]="'promotions.payout_method' | transloco" class="data-table__cell">{{ 'promotions.method.' + payout.method | transloco }}</td>
@@ -164,10 +171,17 @@
             }
           </tbody>
         </table>
-        @if (data.payouts.length === 0) {
+        @if (payoutRows().length === 0 && !payoutsResource.isLoading()) {
           <p class="data-table__empty">{{ 'public.referrals.no_payouts' | transloco }}</p>
         }
       </div>
+      <cs-pagination
+        [total]="payoutsTotal()"
+        [page]="payoutsPage()"
+        [pageSize]="payoutsPageSize()"
+        (pageChange)="payoutsPage.set($event)"
+        (pageSizeChange)="changePayoutsPageSize($event)"
+      />
     </section>
   } @else if (!isBusy()) {
     <div class="referrals__not-found">

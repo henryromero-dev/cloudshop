@@ -9,6 +9,7 @@ import {
   PromoterDashboard,
   PromoterInput,
   PromoterPayout,
+  PromoterReferralRedemption,
   PromoterSummary,
   RedemptionStatus,
 } from '../model/promotion.model';
@@ -44,4 +45,8 @@ export abstract class PromotionRepository {
 
   abstract getReferralStatus(): Observable<{ isPromoter: boolean }>;
   abstract getMyReferralDashboard(): Observable<PromoterDashboard | null>;
+  abstract listMyReferralRedemptions(
+    query: PageRequest & { status?: RedemptionStatus },
+  ): Observable<Page<PromoterReferralRedemption>>;
+  abstract listMyReferralPayouts(request: PageRequest): Observable<Page<PromoterPayout>>;
 }

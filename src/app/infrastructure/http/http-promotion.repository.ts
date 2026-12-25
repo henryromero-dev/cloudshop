@@ -11,7 +11,9 @@ import {
   PromoterDashboard,
   PromoterInput,
   PromoterPayout,
+  PromoterReferralRedemption,
   PromoterSummary,
+  RedemptionStatus,
 } from '../../core/model/promotion.model';
 import { PayoutQuery, PromotionRepository, RedemptionQuery } from '../../core/ports/promotion.repository';
 import { SKIP_ERROR_NOTIFICATION } from './api-base-url';
@@ -114,5 +116,23 @@ export class HttpPromotionRepository extends PromotionRepository {
 
   public getMyReferralDashboard(): Observable<PromoterDashboard | null> {
     return this.api.get<PromoterDashboard>('/referrals/me').pipe(nullIfNotFound());
+  }
+
+  public listMyReferralRedemptions(
+    query: PageRequest & { status?: RedemptionStatus },
+  ): Observable<Page<PromoterReferralRedemption>> {
+    return this.api.get<Page<PromoterReferralRedemption>>('/referrals/me/redemptions', {
+      params: {
+        page: query.page,
+        pageSize: query.pageSize,
+        ...(query.status ? { status: query.status } : {}),
+      },
+    });
+  }
+
+  public listMyReferralPayouts(request: PageRequest): Observable<Page<PromoterPayout>> {
+    return this.api.get<Page<PromoterPayout>>('/referrals/me/payouts', {
+      params: { page: request.page, pageSize: request.pageSize },
+    });
   }
 }

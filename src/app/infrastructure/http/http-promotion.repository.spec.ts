@@ -101,4 +101,18 @@ describe('HttpPromotionRepository', () => {
     });
     payReq.flush({ id: 'pay-1' });
   });
+
+  it('requests server-paginated promoter redemptions and payouts', () => {
+    repository
+      .listMyReferralRedemptions({ page: 2, pageSize: 10, status: RedemptionStatus.Paid })
+      .subscribe();
+    const redReq = http.expectOne('/api/referrals/me/redemptions?page=2&pageSize=10&status=paid');
+    expect(redReq.request.method).toBe('GET');
+    redReq.flush({ items: [], total: 0, page: 2, pageSize: 10 });
+
+    repository.listMyReferralPayouts({ page: 1, pageSize: 5 }).subscribe();
+    const payReq = http.expectOne('/api/referrals/me/payouts?page=1&pageSize=5');
+    expect(payReq.request.method).toBe('GET');
+    payReq.flush({ items: [], total: 0, page: 1, pageSize: 5 });
+  });
 });
