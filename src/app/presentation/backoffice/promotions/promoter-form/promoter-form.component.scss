@@ -1,0 +1,14 @@
+@use 'styles/index' as *;
+
+.promoter-form {
+  &__grid {
+    row-gap: $spacing-md;
+    align-items: start;
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+  }
+}

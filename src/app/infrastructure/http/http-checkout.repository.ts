@@ -30,10 +30,11 @@ export class HttpCheckoutRepository extends CheckoutRepository {
   /**
    * A quote is requested on every cart change; failures (e.g. out of stock) are shown inline by the checkout page.
    */
-  public quote(items: CartItem[]): Observable<Quote> {
+  public quote(items: CartItem[], promoCode?: string): Observable<Quote> {
+    const trimmed = promoCode?.trim();
     return this.api.post<Quote>(
       '/checkout/quote',
-      { items },
+      trimmed ? { items, promoCode: trimmed } : { items },
       { context: new HttpContext().set(SKIP_ERROR_NOTIFICATION, true) },
     );
   }

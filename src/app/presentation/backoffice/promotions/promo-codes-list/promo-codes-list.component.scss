@@ -1,0 +1,30 @@
+@use 'styles/index' as *;
+
+.promo-codes-list {
+  &__code-cell {
+    @include flex-row($spacing-2xs);
+  }
+
+  &__copy {
+    --mat-icon-button-state-layer-size: 32px;
+    --mat-icon-button-icon-size: 18px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: $color-text-muted;
+
+    &:hover {
+      color: $color-ink;
+    }
+  }
+
+  &__uses-link {
+    font-weight: $font-weight-semibold;
+    color: $color-primary-dark;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,0 +1,66 @@
+@use 'styles/index' as *;
+
+.promoter-settlement {
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $spacing-md;
+    margin-bottom: $spacing-md;
+
+    @include respond-below($breakpoint-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__stat {
+    @include flex-column($spacing-2xs);
+    padding: $spacing-md;
+    background: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+
+    &--ready {
+      background: $color-primary-soft;
+      border-color: $color-primary;
+    }
+  }
+
+  &__stat-label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+  }
+
+  &__stat-value {
+    font-family: $font-family-display;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-black;
+    color: $color-ink;
+  }
+
+  &__details {
+    margin: 0 0 $spacing-md;
+    padding: $spacing-xs $spacing-sm;
+    font-size: $font-size-sm;
+    color: $color-text;
+    background: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+  }
+
+  &__payout {
+    padding-top: $spacing-md;
+    border-top: 1px solid $color-border;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__empty {
+    margin: 0;
+  }
+}

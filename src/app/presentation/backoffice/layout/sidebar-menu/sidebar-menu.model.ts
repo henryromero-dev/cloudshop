@@ -88,6 +88,31 @@ export const MENU_GROUPS: readonly MenuGroup[] = [
     items: [{ labelKey: 'backoffice.menu.list', icon: 'list_alt', route: '/backoffice/reviews', match: ['/backoffice/reviews'] }],
   },
   {
+    id: 'promotions',
+    labelKey: 'backoffice.menu.promotions',
+    icon: 'local_offer',
+    items: [
+      {
+        labelKey: 'backoffice.menu.promoters',
+        icon: 'campaign',
+        route: '/backoffice/promoters',
+        match: ['/backoffice/promoters', '/backoffice/promoter', '/backoffice/promoter/*'],
+      },
+      {
+        labelKey: 'backoffice.menu.promo_codes',
+        icon: 'confirmation_number',
+        route: '/backoffice/promo-codes',
+        match: ['/backoffice/promo-codes', '/backoffice/promo-code', '/backoffice/promo-code/*'],
+      },
+      {
+        labelKey: 'backoffice.menu.promo_redemptions',
+        icon: 'payments',
+        route: '/backoffice/promo-redemptions',
+        match: ['/backoffice/promo-redemptions'],
+      },
+    ],
+  },
+  {
     id: 'users',
     labelKey: 'backoffice.menu.users',
     icon: 'group',

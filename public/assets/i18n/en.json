@@ -56,7 +56,9 @@
       "message": "If you leave now, you will lose the changes you made to this order."
     },
     "scroll_back": "Show previous",
-    "scroll_forward": "Show more"
+    "scroll_forward": "Show more",
+    "active": "Active",
+    "inactive": "Inactive"
   },
   "errors": {
     "unexpected": "Something went wrong. Please try again.",
@@ -102,7 +104,25 @@
       "wishlist_full": "Your wishlist is full (up to 200 products). Remove some to save more.",
       "current_password_incorrect": "The current password is not correct.",
       "password_unchanged": "The new password has to be different from the current one.",
-      "invalid_reset_code": "The code is not correct, or it has expired."
+      "invalid_reset_code": "The code is not correct, or it has expired.",
+      "promo_code_not_found": "That promo code is not valid.",
+      "promo_code_inactive": "That promo code is no longer active.",
+      "promo_code_not_started": "That promo code is not active yet.",
+      "promo_code_expired": "That promo code has expired.",
+      "promo_code_min_order": "Your order does not reach the minimum required for this code.",
+      "promo_code_limit_reached": "This promo code has reached its usage limit.",
+      "promo_code_customer_limit_reached": "You have already used this promo code the maximum number of times.",
+      "promo_self_referral": "You cannot use your own referral code.",
+      "zero_total_not_payable": "Orders with a $0 total cannot be paid with this method. Choose \"Contact me to pay\".",
+      "unknown_user": "No user account was found with that username or email.",
+      "promoter_user_already_linked": "That user account is already linked to another promoter.",
+      "unknown_promoter": "The selected promoter does not exist.",
+      "invalid_promo_code_format": "Use 3 to 32 letters, numbers, hyphens or underscores.",
+      "invalid_discount_value": "Percentage discount cannot exceed 100%.",
+      "invalid_date_range": "The expiration date must be after the start date.",
+      "invalid_redemption_status": "This commission cannot be changed from its current status.",
+      "no_approved_commissions": "There are no approved commissions available to pay.",
+      "invalid_payout_redemptions": "Some selected commissions are no longer eligible for payout."
     },
     "file_too_large": "The picture is too large. Choose a smaller one.",
     "not_found": "That record no longer exists."
@@ -158,7 +178,8 @@
       "account": "Account",
       "register": "Sign up",
       "magazine": "Magazine",
-      "wishlist": "Wishlist"
+      "wishlist": "Wishlist",
+      "referrals": "My referrals"
     },
     "home": {
       "hero_alt": "Baddies new season look",
@@ -301,7 +322,12 @@
       "missing_details": "Fill in your shipping details",
       "missing_payment": "Fill in the payment details",
       "missing_terms": "Accept the terms",
-      "shipping_weight_hint": "The shipping cost depends on the weight of the package."
+      "shipping_weight_hint": "The shipping cost depends on the weight of the package.",
+      "promo_label": "Promo code",
+      "promo_apply": "Apply",
+      "promo_remove": "Remove promo code",
+      "promo_discount": "Promo ({{code}})",
+      "promo_auto_applied": "Applied from referral link"
     },
     "confirmation": {
       "title": "Thank you!",
@@ -448,6 +474,28 @@
       "previous": "Previous page",
       "next": "Next page",
       "page_of": "{{current}} / {{total}}"
+    },
+    "referrals": {
+      "title": "My referrals",
+      "subtitle": "{{name}} · Default commission: {{rate}}%",
+      "pending": "Pending",
+      "approved": "Ready to pay",
+      "paid": "Paid",
+      "total_uses": "Total uses",
+      "codes_title": "My promo codes",
+      "discount_label": "Customer discount",
+      "commission_label": "Commission",
+      "uses_label": "Uses",
+      "copy_code": "Copy code",
+      "copy_link": "Copy link",
+      "code_copied": "Promo code copied.",
+      "link_copied": "Referral link copied.",
+      "no_codes": "You do not have any promo codes assigned yet.",
+      "history_title": "Earnings history",
+      "no_redemptions": "No redeemed orders yet.",
+      "payouts_title": "Payouts received",
+      "no_payouts": "No payouts recorded yet.",
+      "not_promoter": "Your account does not have a promoter profile yet."
     }
   },
   "auth": {
@@ -534,7 +582,11 @@
       "collapse_menu": "Icons only",
       "expand_menu": "Show labels",
       "reviews": "Reviews",
-      "shipping": "Shipping"
+      "shipping": "Shipping",
+      "promotions": "Promotions",
+      "promoters": "Promoters",
+      "promo_codes": "Promo codes",
+      "promo_redemptions": "Commissions"
     },
     "analytics": {
       "title": "Visits",
@@ -1035,6 +1087,99 @@
       "edit_hint": "The stars stay as the customer left them.",
       "save_edit": "Save changes",
       "edit_saved": "Review updated."
+    },
+    "promoters": {
+      "list_title": "Promoters",
+      "add": "Add promoter",
+      "name": "Name",
+      "account": "Account / Email",
+      "rate": "Commission %",
+      "delete_title": "Delete promoter",
+      "delete_message": "Are you sure you want to delete this promoter? Past sales and payouts stay in the records.",
+      "deleted": "Promoter deleted successfully."
+    },
+    "promoter": {
+      "add_title": "Add promoter",
+      "edit_title": "Edit promoter",
+      "details": "Promoter details",
+      "user_login": "Linked user (username or email)",
+      "user_login_hint": "Optional. Links the promoter so they see \"My referrals\" in their account.",
+      "payout_details": "Payout details",
+      "notes": "Notes",
+      "saved": "Promoter saved successfully.",
+      "rate_hint": "Percentage the promoter earns on the net merchandise total of each sale (after discount, excluding shipping).",
+      "settlement_title": "Balances & payout settlement",
+      "register_payout": "Register payout ({{amount}})",
+      "nothing_to_pay": "No approved commissions pending payout.",
+      "payout_registered": "Payout registered successfully."
+    },
+    "promo_codes": {
+      "list_title": "Promo codes",
+      "add": "Add promo code",
+      "store_campaign": "Store campaign (no promoter)",
+      "view_uses": "View redemptions for this code",
+      "delete_title": "Delete promo code",
+      "delete_message": "Are you sure you want to delete this promo code? Past orders keep their record.",
+      "deleted": "Promo code deleted successfully."
+    },
+    "promo_code": {
+      "add_title": "Add promo code",
+      "edit_title": "Edit promo code",
+      "details": "Code configuration",
+      "code_hint": "3 to 32 ASCII characters (letters, numbers, - or _).",
+      "generate": "Generate code automatically",
+      "code_invalid": "Use 3 to 32 letters, numbers, hyphens or underscores.",
+      "discount_type": "Discount type",
+      "discount_type_hint": "Percentage (%) takes a % off products; Fixed amount ($) subtracts a fixed dollar amount.",
+      "discount_value": "Discount value",
+      "discount_value_hint": "Percentage (up to 100%) or USD amount deducted from the product subtotal (never shipping).",
+      "max_discount": "Maximum discount",
+      "max_discount_hint": "Optional USD cap on the discount amount. Leave blank for no cap.",
+      "min_order": "Minimum order amount",
+      "min_order_hint": "Minimum product subtotal in USD (excluding shipping) required to use this code. Leave blank for no minimum.",
+      "commission_override": "Promoter commission %",
+      "commission_override_hint": "Percentage earned by the promoter on net merchandise sales (excluding shipping). Auto-filled from their default rate and editable for this code.",
+      "max_uses": "Maximum total uses",
+      "max_uses_hint": "Maximum total number of times this code can be redeemed. Leave blank for unlimited uses.",
+      "max_uses_per_customer": "Maximum uses per customer",
+      "max_uses_per_customer_hint": "How many times the same customer (by account or email) can use this code. Leave blank for no limit.",
+      "starts_at": "Valid from",
+      "expires_at": "Expires at",
+      "saved": "Promo code saved successfully.",
+      "summary_title": "Summary",
+      "summary": {
+        "lead_code": "The code \"{{code}}\" will apply a {{discount}} discount on the product subtotal.",
+        "lead_code_cap": "The code \"{{code}}\" will apply a {{discount}} discount (up to {{cap}}) on the product subtotal.",
+        "lead_unnamed": "This code will apply a {{discount}} discount on the product subtotal.",
+        "lead_unnamed_cap": "This code will apply a {{discount}} discount (up to {{cap}}) on the product subtotal.",
+        "dates_between": "Valid from {{start}} to {{end}}.",
+        "dates_from": "Valid starting {{start}} (no expiration date).",
+        "dates_until": "Valid until {{end}}.",
+        "dates_always": "No date restrictions.",
+        "min_order": "Requires a minimum purchase of {{amount}} (excluding shipping).",
+        "no_min_order": "No minimum purchase required.",
+        "uses_both": "Up to {{total}} total uses and {{perCustomer}} per customer.",
+        "uses_total": "Up to {{total}} total uses (unlimited per customer).",
+        "uses_per_customer": "Unlimited total uses, maximum {{perCustomer}} per customer.",
+        "uses_unlimited": "Unlimited uses.",
+        "promoter": "Promoter: {{name}}, earning {{rate}}% commission on net sales (excluding shipping).",
+        "store_campaign": "Store campaign (generates no promoter commission).",
+        "status_active": "Status: Active (can be redeemed at checkout).",
+        "status_inactive": "Status: Inactive (cannot be redeemed until activated)."
+      }
+    },
+    "redemptions": {
+      "list_title": "Commissions & redemptions",
+      "intro": "Every order that used a promo code. Commissions become approved automatically when the order is delivered.",
+      "settle": "Balances & payout settlement",
+      "approve": "Approve commission",
+      "cancel": "Cancel commission",
+      "approved": "Commission approved.",
+      "cancelled": "Commission cancelled.",
+      "cancel_title": "Cancel commission",
+      "cancel_message": "Are you sure you want to cancel this commission? It will not be paid to the promoter.",
+      "payouts_title": "Payout history",
+      "payouts_intro": "Batch settlements already transferred to promoters."
     }
   },
   "details": {
@@ -1139,5 +1284,32 @@
   "password": {
     "show": "Show password",
     "hide": "Hide password"
+  },
+  "promotions": {
+    "code": "Code",
+    "promoter": "Promoter",
+    "sale_amount": "Eligible sale",
+    "commission": "Commission",
+    "payout_method": "Payout method",
+    "payout_reference": "Reference",
+    "redemptions_count": "Sales",
+    "amount": "Amount",
+    "discount_type": {
+      "percentage": "Percentage (%)",
+      "fixed": "Fixed amount ($)"
+    },
+    "method": {
+      "pago_movil": "Pago Móvil",
+      "binance": "Binance",
+      "paypal": "PayPal",
+      "other": "Other"
+    },
+    "redemption_status": {
+      "none": "No commission",
+      "pending": "Pending",
+      "approved": "Approved",
+      "paid": "Paid",
+      "cancelled": "Cancelled"
+    }
   }
 }

@@ -1,0 +1,19 @@
+<h2 mat-dialog-title class="settlement-dialog__title">
+  {{ 'backoffice.promoter.settlement_title' | transloco }}{{ titleName() ? ' · ' + titleName() : '' }}
+</h2>
+<mat-dialog-content class="settlement-dialog__content">
+  @if (promoter.isLoading()) {
+    <div class="settlement-dialog__loading">
+      <mat-progress-spinner mode="indeterminate" diameter="36" />
+    </div>
+  } @else if (current(); as loaded) {
+    <cs-promoter-settlement [promoter]="loaded" (settled)="onSettled()" />
+  } @else {
+    <p class="hint">{{ 'errors.not_found' | transloco }}</p>
+  }
+</mat-dialog-content>
+<mat-dialog-actions class="settlement-dialog__actions" align="end">
+  <button type="button" mat-stroked-button [mat-dialog-close]="false">
+    {{ 'common.close' | transloco }}
+  </button>
+</mat-dialog-actions>

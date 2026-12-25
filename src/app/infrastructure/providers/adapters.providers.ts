@@ -16,7 +16,9 @@ import { OrderRepository } from '../../core/ports/order.repository';
 import { PaymentGateway } from '../../core/ports/payment.gateway';
 import { ProductRepository } from '../../core/ports/product.repository';
 import { ProfileRepository } from '../../core/ports/profile.repository';
+import { PromotionRepository } from '../../core/ports/promotion.repository';
 import { ReferenceDataRepository } from '../../core/ports/reference-data.repository';
+import { ReferralStoragePort } from '../../core/ports/referral-storage.port';
 import { WishlistRepository } from '../../core/ports/wishlist.repository';
 import { HttpWishlistRepository } from '../http/http-wishlist.repository';
 import { SessionStoragePort } from '../../core/ports/token-storage.port';
@@ -35,12 +37,14 @@ import { HttpMediaRepository } from '../http/http-media.repository';
 import { HttpOrderRepository } from '../http/http-order.repository';
 import { HttpProductRepository } from '../http/http-product.repository';
 import { HttpProfileRepository } from '../http/http-profile.repository';
+import { HttpPromotionRepository } from '../http/http-promotion.repository';
 import { HttpReferenceDataRepository } from '../http/http-reference-data.repository';
 import { HttpSettingsRepository } from '../http/http-settings.repository';
 import { PaypalPaymentGateway } from '../payments/paypal.payment-gateway';
 import { LocalCartStorage } from '../storage/local-cart.storage';
 import { HttpOrderChatRepository } from '../http/http-order-chat.repository';
 import { LocalMenuPreferencesStorage } from '../storage/local-menu-preferences.storage';
+import { LocalReferralStorage } from '../storage/local-referral.storage';
 import { ReviewRepository } from '../../core/ports/review.repository';
 import { HttpReviewRepository } from '../http/http-review.repository';
 import { LocalSessionStorage } from '../storage/local-session.storage';
@@ -70,7 +74,9 @@ export function provideAdapters(apiUrl: string): Provider[] {
     { provide: OrderChatRepository, useClass: HttpOrderChatRepository },
     { provide: ReviewRepository, useClass: HttpReviewRepository },
     { provide: WishlistRepository, useClass: HttpWishlistRepository },
+    { provide: PromotionRepository, useClass: HttpPromotionRepository },
     { provide: CartStoragePort, useClass: LocalCartStorage },
+    { provide: ReferralStoragePort, useClass: LocalReferralStorage },
     { provide: SessionStoragePort, useClass: LocalSessionStorage },
     { provide: MenuPreferencesStoragePort, useClass: LocalMenuPreferencesStorage },
   ];

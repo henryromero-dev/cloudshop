@@ -1,0 +1,36 @@
+@use 'styles/index' as *;
+
+.promo-code-form {
+  &__grid {
+    row-gap: $spacing-md;
+    align-items: start;
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+  }
+
+  &__summary-body {
+    @include flex-column($spacing-sm);
+    background: $color-bg;
+  }
+
+  &__summary-lead {
+    margin: 0;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    line-height: 1.5;
+    color: $color-ink;
+  }
+
+  &__summary-list {
+    @include flex-column($spacing-2xs);
+    margin: 0;
+    padding-left: $spacing-lg;
+    font-size: $font-size-sm;
+    line-height: 1.5;
+    color: $color-text-muted;
+  }
+}

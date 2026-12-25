@@ -14,7 +14,7 @@ import { Order } from '../model/sales.model';
 
 export abstract class CheckoutRepository {
   abstract getConfig(): Observable<CheckoutConfig>;
-  abstract quote(items: CartItem[]): Observable<Quote>;
+  abstract quote(items: CartItem[], promoCode?: string): Observable<Quote>;
   abstract placeContactOrder(command: ContactOrderCommand): Observable<Order>;
   abstract placePagoMovilOrder(command: PagoMovilOrderCommand): Observable<Order>;
   abstract createPaypalPayment(command: PaypalPaymentCommand): Observable<PaypalPayment>;

@@ -64,8 +64,12 @@ export class OrderEditor {
     this.items().map((item, index) => ({ item, index, total: calculateItemTotal(item), issues: itemIssues(item) })),
   );
   public readonly totals = computed(() => calculateOrderTotals(this.items()));
+  public readonly promoCode = computed(() => this.current()?.promo?.code ?? null);
+  public readonly promoDiscount = computed(() => this.current()?.promo?.discount ?? 0);
   public readonly shippingCost = computed(() => this.current()?.shipping?.cost ?? 0);
-  public readonly grandTotal = computed(() => Math.round((this.totals().total + this.shippingCost()) * 100) / 100);
+  public readonly grandTotal = computed(
+    () => Math.max(0, Math.round((this.totals().total - this.promoDiscount() + this.shippingCost()) * 100) / 100),
+  );
   public readonly unitCount = computed(() => this.items().reduce((sum, item) => sum + item.quantity, 0));
 
   /** The articles cannot be edited once the order has moved on from pending: the API refuses it. */

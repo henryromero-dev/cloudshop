@@ -48,21 +48,23 @@
               [attr.aria-label]="'public.checkout.payment_section' | transloco"
               (change)="method.set($event.value)"
             >
-              <mat-radio-button class="checkout__method" [value]="methods.PayPal">
-                <span class="checkout__method-title">{{ 'public.checkout.method_paypal' | transloco }}</span>
-                <span class="hint checkout__method-hint">{{ 'public.checkout.method_paypal_hint' | transloco }}</span>
-              </mat-radio-button>
-              @if (binanceEnabled()) {
-                <mat-radio-button class="checkout__method" [value]="methods.Binance">
-                  <span class="checkout__method-title">{{ 'public.checkout.method_binance' | transloco }}</span>
-                  <span class="checkout__method-hint">{{ 'public.checkout.method_binance_hint' | transloco }}</span>
+              @if (!isZeroTotal()) {
+                <mat-radio-button class="checkout__method" [value]="methods.PayPal">
+                  <span class="checkout__method-title">{{ 'public.checkout.method_paypal' | transloco }}</span>
+                  <span class="hint checkout__method-hint">{{ 'public.checkout.method_paypal_hint' | transloco }}</span>
                 </mat-radio-button>
-              }
-              @if (pagoMovil()) {
-                <mat-radio-button class="checkout__method" [value]="methods.PagoMovil">
-                  <span class="checkout__method-title">{{ 'public.checkout.method_pago_movil' | transloco }}</span>
-                  <span class="checkout__method-hint">{{ 'public.checkout.method_pago_movil_hint' | transloco }}</span>
-                </mat-radio-button>
+                @if (binanceEnabled()) {
+                  <mat-radio-button class="checkout__method" [value]="methods.Binance">
+                    <span class="checkout__method-title">{{ 'public.checkout.method_binance' | transloco }}</span>
+                    <span class="checkout__method-hint">{{ 'public.checkout.method_binance_hint' | transloco }}</span>
+                  </mat-radio-button>
+                }
+                @if (pagoMovil()) {
+                  <mat-radio-button class="checkout__method" [value]="methods.PagoMovil">
+                    <span class="checkout__method-title">{{ 'public.checkout.method_pago_movil' | transloco }}</span>
+                    <span class="checkout__method-hint">{{ 'public.checkout.method_pago_movil_hint' | transloco }}</span>
+                  </mat-radio-button>
+                }
               }
               <mat-radio-button class="checkout__method" [value]="methods.Contact">
                 <span class="checkout__method-title">{{ 'public.checkout.method_contact' | transloco }}</span>
@@ -248,10 +250,72 @@
             }
           </ul>
 
+          <div class="checkout__promo">
+            @if (appliedPromoCode(); as code) {
+              <div class="checkout__promo-applied">
+                <div class="checkout__promo-info">
+                  <span class="checkout__promo-badge">
+                    <mat-icon aria-hidden="true">local_offer</mat-icon>
+                    {{ code }}
+                  </span>
+                  @if (summary()?.promo?.description; as description) {
+                    <p class="checkout__promo-desc">{{ description }}</p>
+                  }
+                  @if (autoAppliedFromLink()) {
+                    <span class="hint checkout__promo-auto">{{ 'public.checkout.promo_auto_applied' | transloco }}</span>
+                  }
+                </div>
+                <button
+                  type="button"
+                  mat-icon-button
+                  class="checkout__promo-remove"
+                  [attr.aria-label]="'public.checkout.promo_remove' | transloco"
+                  (click)="removePromoCode()"
+                >
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+            } @else {
+              <div class="checkout__promo-row">
+                <mat-form-field class="compact-field checkout__promo-field" subscriptSizing="dynamic">
+                  <mat-label>{{ 'public.checkout.promo_label' | transloco }}</mat-label>
+                  <input
+                    matInput
+                    type="text"
+                    autocomplete="off"
+                    maxlength="32"
+                    [formControl]="promoInput"
+                    (keydown.enter)="$event.preventDefault(); applyPromoCode()"
+                  />
+                </mat-form-field>
+                <button
+                  type="button"
+                  mat-stroked-button
+                  class="checkout__promo-apply"
+                  [disabled]="!canApplyPromo()"
+                  (click)="applyPromoCode()"
+                >
+                  {{ 'public.checkout.promo_apply' | transloco }}
+                </button>
+              </div>
+            }
+            @if (promoErrorKey(); as errorKey) {
+              <p class="checkout__promo-error" role="alert">{{ errorKey | transloco }}</p>
+            }
+          </div>
+
           @if (summary(); as quoted) {
             <dl class="checkout__totals">
               <dt class="checkout__totals-label">{{ 'public.cart.subtotal' | transloco }}</dt>
               <dd class="checkout__totals-value">{{ quoted.itemTotal | localizedCurrency: lang() }}</dd>
+              @if (quoted.promo && quoted.promoDiscount > 0) {
+                <dt class="checkout__totals-label checkout__totals-label--saving">
+                  {{ 'public.checkout.promo_discount' | transloco: { code: quoted.promo.code } }}
+                </dt>
+                <dd class="checkout__totals-value checkout__totals-value--saving">
+                  -{{ quoted.promoDiscount | localizedCurrency: lang() }}
+                </dd>
+              }
               <dt class="checkout__totals-label">{{ 'public.checkout.shipping' | transloco }}</dt>
               <dd class="checkout__totals-value">
                 {{ isFreeShipping() ? ('public.checkout.shipping_free' | transloco) : (quoted.shippingCost | localizedCurrency: lang()) }}

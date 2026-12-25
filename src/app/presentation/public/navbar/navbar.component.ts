@@ -14,6 +14,7 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { safeResource } from '../../../application/safe-resource';
 import { AuthStore } from '../../../application/state/auth.store';
+import { ReferralStore } from '../../../application/state/referral.store';
 import { WishlistStore } from '../../../application/state/wishlist.store';
 import { CategoryRepository } from '../../../core/ports/category.repository';
 import { BrandLogoComponent } from '../../shared/components/brand-logo/brand-logo.component';
@@ -48,6 +49,7 @@ export class NavbarComponent {
   private readonly categoryRepository = inject(CategoryRepository);
   private readonly dialog = inject(MatDialog);
   private readonly wishlist = inject(WishlistStore);
+  private readonly referral = inject(ReferralStore);
 
   /** Categories are fetched the first time the menu opens, not on every page that draws the navbar. */
   protected readonly categoriesRequested = signal(false);
@@ -76,6 +78,7 @@ export class NavbarComponent {
   /** The number on the heart, which stops at 99 so it always fits: "+99" says there are more. */
   public readonly wishlistBadge = computed(() => (this.wishlistCount() > MAX_BADGE ? `+${MAX_BADGE}` : String(this.wishlistCount())));
   public readonly isAdmin = computed(() => this.alive() && this.auth.isAdmin());
+  public readonly isPromoter = computed(() => this.alive() && this.referral.isPromoter());
   public readonly initial = computed(() =>
     (this.user()?.displayName ?? '').charAt(0).toUpperCase(),
   );

@@ -89,6 +89,10 @@
           <dt>{{ 'public.orders.discount' | transloco }}</dt>
           <dd>-{{ order.discount | localizedCurrency: lang() }}</dd>
         }
+        @if (order.promo; as promo) {
+          <dt>{{ 'public.checkout.promo_discount' | transloco: { code: promo.code } }}</dt>
+          <dd>-{{ promo.discount | localizedCurrency: lang() }}</dd>
+        }
         @if (order.tax > 0) {
           <dt>{{ 'public.orders.tax' | transloco }}</dt>
           <dd>{{ order.tax | localizedCurrency: lang() }}</dd>

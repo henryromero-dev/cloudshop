@@ -1,0 +1,113 @@
+<section class="page promoter-form">
+  <cs-loading-overlay [visible]="isBusy()" />
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate [csUnsavedChanges]="hasUnsaved()">
+    <header class="page__header page__header--sticky">
+      <h1 class="page__title">
+        {{ (isEditing() ? 'backoffice.promoter.edit_title' : 'backoffice.promoter.add_title') | transloco }}
+      </h1>
+      <span class="page__spacer"></span>
+      <a mat-stroked-button routerLink="/backoffice/promoters">{{ 'common.cancel' | transloco }}</a>
+      <button type="submit" mat-flat-button [disabled]="!canSave()">{{ 'common.save_changes' | transloco }}</button>
+    </header>
+
+    <section class="panel">
+      <h2 class="panel__header">{{ 'backoffice.promoter.details' | transloco }}</h2>
+      <div class="panel__body form-grid promoter-form__grid">
+        <mat-form-field>
+          <mat-label>{{ 'backoffice.promoters.name' | transloco }}</mat-label>
+          <input matInput type="text" formControlName="name" />
+          <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>{{ 'backoffice.customers.email' | transloco }}</mat-label>
+          <input matInput type="email" formControlName="email" />
+          @if (form.controls.email.hasError('required')) {
+            <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+          } @else {
+            <mat-error>{{ 'validation.email' | transloco }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field subscriptSizing="dynamic">
+          <mat-label>{{ 'backoffice.promoter.user_login' | transloco }}</mat-label>
+          <input matInput type="text" autocomplete="off" formControlName="userLogin" />
+          <mat-hint>{{ 'backoffice.promoter.user_login_hint' | transloco }}</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field subscriptSizing="dynamic">
+          <mat-label>{{ 'backoffice.promoters.rate' | transloco }}</mat-label>
+          <input matInput type="number" min="0" max="100" step="0.5" formControlName="defaultCommissionRate" />
+          <span matTextSuffix>%</span>
+          <mat-hint>{{ 'backoffice.promoter.rate_hint' | transloco }}</mat-hint>
+          <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>{{ 'promotions.payout_method' | transloco }}</mat-label>
+          <mat-select formControlName="payoutMethod">
+            <mat-option [value]="null">{{ 'common.none' | transloco }}</mat-option>
+            @for (method of payoutMethods; track method) {
+              <mat-option [value]="method">{{ 'promotions.method.' + method | transloco }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <div class="promoter-form__toggle">
+          <mat-slide-toggle formControlName="active">{{ 'common.active' | transloco }}</mat-slide-toggle>
+        </div>
+
+        <mat-form-field class="form-grid__wide">
+          <mat-label>{{ 'backoffice.promoter.payout_details' | transloco }}</mat-label>
+          <textarea matInput rows="2" formControlName="payoutDetails"></textarea>
+        </mat-form-field>
+
+        <mat-form-field class="form-grid__wide">
+          <mat-label>{{ 'backoffice.promoter.notes' | transloco }}</mat-label>
+          <textarea matInput rows="2" formControlName="notes"></textarea>
+        </mat-form-field>
+      </div>
+    </section>
+  </form>
+
+  @if (current(); as loaded) {
+    <section class="panel">
+      <h2 class="panel__header">{{ 'backoffice.promoter.settlement_title' | transloco }}</h2>
+      <div class="panel__body">
+        <cs-promoter-settlement [promoter]="loaded" (settled)="onPayoutSettled()" />
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel__header">{{ 'public.referrals.payouts_title' | transloco }}</h2>
+      <div class="data-table__wrapper">
+        <table class="data-table__table">
+          <thead>
+            <tr>
+              <th class="data-table__head">{{ 'backoffice.orders.date' | transloco }}</th>
+              <th class="data-table__head">{{ 'promotions.payout_method' | transloco }}</th>
+              <th class="data-table__head">{{ 'promotions.payout_reference' | transloco }}</th>
+              <th class="data-table__head">{{ 'promotions.redemptions_count' | transloco }}</th>
+              <th class="data-table__head">{{ 'promotions.amount' | transloco }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (payout of payoutRows(); track payout.id) {
+              <tr class="data-table__row">
+                <td [attr.data-label]="'backoffice.orders.date' | transloco" class="data-table__cell">{{ payout.paidAt | localizedDate: lang() }}</td>
+                <td [attr.data-label]="'promotions.payout_method' | transloco" class="data-table__cell">{{ 'promotions.method.' + payout.method | transloco }}</td>
+                <td [attr.data-label]="'promotions.payout_reference' | transloco" class="data-table__cell">{{ payout.reference || '—' }}</td>
+                <td [attr.data-label]="'promotions.redemptions_count' | transloco" class="data-table__cell">{{ payout.redemptionsCount }}</td>
+                <td [attr.data-label]="'promotions.amount' | transloco" class="data-table__cell">{{ payout.amount | localizedCurrency: lang() }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (payoutRows().length === 0) {
+          <p class="data-table__empty">{{ 'public.referrals.no_payouts' | transloco }}</p>
+        }
+      </div>
+    </section>
+  }
+</section>

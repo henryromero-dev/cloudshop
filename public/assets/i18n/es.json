@@ -56,7 +56,9 @@
       "message": "Si sales ahora, perderás los cambios que hiciste en este pedido."
     },
     "scroll_back": "Ver anteriores",
-    "scroll_forward": "Ver más"
+    "scroll_forward": "Ver más",
+    "active": "Activo",
+    "inactive": "Inactivo"
   },
   "errors": {
     "unexpected": "Algo salió mal. Inténtalo de nuevo.",
@@ -102,7 +104,25 @@
       "wishlist_full": "Tu lista de deseos está llena (hasta 200 productos). Quita alguno para guardar más.",
       "current_password_incorrect": "La contraseña actual no es correcta.",
       "password_unchanged": "La nueva contraseña tiene que ser distinta de la actual.",
-      "invalid_reset_code": "El código no es correcto o ya venció."
+      "invalid_reset_code": "El código no es correcto o ya venció.",
+      "promo_code_not_found": "Ese código promocional no es válido.",
+      "promo_code_inactive": "Ese código promocional ya no está activo.",
+      "promo_code_not_started": "Ese código promocional aún no está vigente.",
+      "promo_code_expired": "Ese código promocional ha expirado.",
+      "promo_code_min_order": "Tu compra no alcanza el monto mínimo para usar este código.",
+      "promo_code_limit_reached": "Este código promocional alcanzó su límite de usos.",
+      "promo_code_customer_limit_reached": "Ya alcanzaste el límite de usos para este código.",
+      "promo_self_referral": "No puedes usar tu propio código de referido.",
+      "zero_total_not_payable": "Los pedidos con total $0 no se pueden pagar con este método. Elige \"Contáctame para pagar\".",
+      "unknown_user": "No existe ninguna cuenta con ese usuario o correo.",
+      "promoter_user_already_linked": "Esa cuenta de usuario ya está vinculada a otro promotor.",
+      "unknown_promoter": "El promotor seleccionado no existe.",
+      "invalid_promo_code_format": "Usa de 3 a 32 letras, números, guiones o guiones bajos.",
+      "invalid_discount_value": "El porcentaje de descuento no puede superar el 100%.",
+      "invalid_date_range": "La fecha de expiración debe ser posterior a la fecha de inicio.",
+      "invalid_redemption_status": "Esta comisión no puede cambiar desde su estado actual.",
+      "no_approved_commissions": "No hay comisiones aprobadas disponibles para pagar.",
+      "invalid_payout_redemptions": "Algunas comisiones seleccionadas ya no están disponibles para pago."
     },
     "file_too_large": "La imagen es demasiado grande. Elige una más pequeña.",
     "not_found": "Ese registro ya no existe."
@@ -158,7 +178,8 @@
       "account": "Cuenta",
       "register": "Registrarse",
       "magazine": "Revista",
-      "wishlist": "Lista de deseos"
+      "wishlist": "Lista de deseos",
+      "referrals": "Mis referidos"
     },
     "home": {
       "hero_alt": "Look de la nueva temporada de Baddies",
@@ -301,7 +322,12 @@
       "missing_details": "Completa tus datos de envío",
       "missing_payment": "Completa los datos del pago",
       "missing_terms": "Acepta los términos",
-      "shipping_weight_hint": "El costo de envío dependerá del peso del paquete."
+      "shipping_weight_hint": "El costo de envío dependerá del peso del paquete.",
+      "promo_label": "Código promocional",
+      "promo_apply": "Aplicar",
+      "promo_remove": "Quitar código promocional",
+      "promo_discount": "Código ({{code}})",
+      "promo_auto_applied": "Aplicado desde enlace de referido"
     },
     "confirmation": {
       "title": "¡Gracias!",
@@ -448,6 +474,28 @@
       "previous": "Página anterior",
       "next": "Página siguiente",
       "page_of": "{{current}} / {{total}}"
+    },
+    "referrals": {
+      "title": "Mis referidos",
+      "subtitle": "{{name}} · Comisión base: {{rate}}%",
+      "pending": "Pendiente",
+      "approved": "Por cobrar",
+      "paid": "Cobrado",
+      "total_uses": "Usos totales",
+      "codes_title": "Mis códigos promocionales",
+      "discount_label": "Descuento al cliente",
+      "commission_label": "Comisión",
+      "uses_label": "Usos",
+      "copy_code": "Copiar código",
+      "copy_link": "Copiar enlace",
+      "code_copied": "Código copiado.",
+      "link_copied": "Enlace de referido copiado.",
+      "no_codes": "Aún no tienes códigos promocionales asignados.",
+      "history_title": "Historial de ganancias",
+      "no_redemptions": "Todavía no hay compras con tus códigos.",
+      "payouts_title": "Pagos recibidos",
+      "no_payouts": "Todavía no tienes pagos registrados.",
+      "not_promoter": "Tu cuenta todavía no tiene un perfil de promotor."
     }
   },
   "auth": {
@@ -534,7 +582,11 @@
       "collapse_menu": "Solo iconos",
       "expand_menu": "Mostrar nombres",
       "reviews": "Reseñas",
-      "shipping": "Envíos"
+      "shipping": "Envíos",
+      "promotions": "Promociones",
+      "promoters": "Promotores",
+      "promo_codes": "Códigos",
+      "promo_redemptions": "Comisiones"
     },
     "analytics": {
       "title": "Visitas",
@@ -1035,6 +1087,99 @@
       "edit_hint": "Las estrellas quedan como las dejó el cliente.",
       "save_edit": "Guardar cambios",
       "edit_saved": "Reseña actualizada."
+    },
+    "promoters": {
+      "list_title": "Promotores",
+      "add": "Agregar promotor",
+      "name": "Nombre",
+      "account": "Cuenta / Correo",
+      "rate": "Comisión %",
+      "delete_title": "Eliminar promotor",
+      "delete_message": "¿Seguro que deseas eliminar este promotor? Las ventas y pagos pasados se conservan en el historial.",
+      "deleted": "Promotor eliminado correctamente."
+    },
+    "promoter": {
+      "add_title": "Agregar promotor",
+      "edit_title": "Editar promotor",
+      "details": "Datos del promotor",
+      "user_login": "Usuario vinculado (usuario o correo)",
+      "user_login_hint": "Opcional. Vincula la cuenta para que vea \"Mis referidos\" en la tienda.",
+      "payout_details": "Datos para pagos",
+      "notes": "Notas",
+      "saved": "Promotor guardado correctamente.",
+      "rate_hint": "Porcentaje que gana el promotor sobre el monto neto de los productos en cada venta (después del descuento, sin incluir envío).",
+      "settlement_title": "Saldos y liquidación de pagos",
+      "register_payout": "Registrar pago ({{amount}})",
+      "nothing_to_pay": "No hay comisiones aprobadas pendientes por pagar.",
+      "payout_registered": "Pago registrado correctamente."
+    },
+    "promo_codes": {
+      "list_title": "Códigos promocionales",
+      "add": "Agregar código",
+      "store_campaign": "Campaña de tienda (sin promotor)",
+      "view_uses": "Ver usos de este código",
+      "delete_title": "Eliminar código promocional",
+      "delete_message": "¿Seguro que deseas eliminar este código? Los pedidos anteriores conservan su registro.",
+      "deleted": "Código promocional eliminado correctamente."
+    },
+    "promo_code": {
+      "add_title": "Agregar código promocional",
+      "edit_title": "Editar código promocional",
+      "details": "Configuración del código",
+      "code_hint": "De 3 a 32 caracteres ASCII (letras, números, - o _).",
+      "generate": "Generar código automáticamente",
+      "code_invalid": "Usa de 3 a 32 letras, números, guiones o guiones bajos.",
+      "discount_type": "Tipo de descuento",
+      "discount_type_hint": "Porcentaje (%) descuenta un % de los productos; Monto fijo ($) resta una cantidad exacta en USD.",
+      "discount_value": "Valor del descuento",
+      "discount_value_hint": "Porcentaje (hasta 100%) o monto en USD que se descuenta del subtotal de productos (sin envío).",
+      "max_discount": "Descuento máximo",
+      "max_discount_hint": "Tope máximo en USD que puede descontar este código. Déjalo vacío para no poner tope.",
+      "min_order": "Compra mínima",
+      "min_order_hint": "Subtotal mínimo en USD (sin envío) que debe tener el carrito para aplicar el código. Déjalo vacío si no hay mínimo.",
+      "commission_override": "Comisión del promotor %",
+      "commission_override_hint": "Porcentaje que gana el promotor sobre el neto de la venta (sin envío). Se rellena con su comisión base y puedes ajustarlo para este código.",
+      "max_uses": "Límite total de usos",
+      "max_uses_hint": "Cantidad máxima de veces que se puede usar este código en total. Déjalo vacío para usos ilimitados.",
+      "max_uses_per_customer": "Límite de usos por cliente",
+      "max_uses_per_customer_hint": "Cuántas veces puede usar este código un mismo cliente (por cuenta o correo). Déjalo vacío para no poner límite.",
+      "starts_at": "Válido desde",
+      "expires_at": "Expira el",
+      "saved": "Código promocional guardado correctamente.",
+      "summary_title": "Resumen",
+      "summary": {
+        "lead_code": "El código \"{{code}}\" aplicará un descuento de {{discount}} sobre el subtotal de productos.",
+        "lead_code_cap": "El código \"{{code}}\" aplicará un descuento de {{discount}} (con tope de {{cap}}) sobre el subtotal de productos.",
+        "lead_unnamed": "Este código aplicará un descuento de {{discount}} sobre el subtotal de productos.",
+        "lead_unnamed_cap": "Este código aplicará un descuento de {{discount}} (con tope de {{cap}}) sobre el subtotal de productos.",
+        "dates_between": "Válido desde el {{start}} hasta el {{end}}.",
+        "dates_from": "Válido a partir del {{start}} (sin fecha de expiración).",
+        "dates_until": "Válido hasta el {{end}}.",
+        "dates_always": "Sin restricción de fechas.",
+        "min_order": "Requiere una compra mínima de {{amount}} (sin incluir envío).",
+        "no_min_order": "Sin compra mínima requerida.",
+        "uses_both": "Hasta {{total}} usos totales y máximo {{perCustomer}} por cliente.",
+        "uses_total": "Hasta {{total}} usos totales (sin límite por cliente).",
+        "uses_per_customer": "Sin límite total, máximo {{perCustomer}} usos por cliente.",
+        "uses_unlimited": "Usos ilimitados.",
+        "promoter": "Promotor: {{name}}, con una comisión del {{rate}}% sobre la venta neta (sin envío).",
+        "store_campaign": "Campaña de tienda (no genera comisión de promotor).",
+        "status_active": "Estado: Activo (disponible para canjear en el checkout).",
+        "status_inactive": "Estado: Inactivo (no se podrá canjear hasta activarlo)."
+      }
+    },
+    "redemptions": {
+      "list_title": "Comisiones y redenciones",
+      "intro": "Detalle de cada compra que usó un código promocional. Las comisiones pasan a Aprobada automáticamente al entregarse el pedido.",
+      "settle": "Saldos y liquidación de pagos",
+      "approve": "Aprobar comisión",
+      "cancel": "Anular comisión",
+      "approved": "Comisión aprobada.",
+      "cancelled": "Comisión anulada.",
+      "cancel_title": "Anular comisión",
+      "cancel_message": "¿Seguro que deseas anular esta comisión? No se pagará al promotor.",
+      "payouts_title": "Historial de pagos",
+      "payouts_intro": "Pagos agrupados que ya le transferiste a tus promotores."
     }
   },
   "details": {
@@ -1139,5 +1284,32 @@
   "password": {
     "show": "Mostrar contraseña",
     "hide": "Ocultar contraseña"
+  },
+  "promotions": {
+    "code": "Código",
+    "promoter": "Promotor",
+    "sale_amount": "Venta elegible",
+    "commission": "Comisión",
+    "payout_method": "Método de pago",
+    "payout_reference": "Referencia",
+    "redemptions_count": "Ventas",
+    "amount": "Monto",
+    "discount_type": {
+      "percentage": "Porcentaje (%)",
+      "fixed": "Monto fijo ($)"
+    },
+    "method": {
+      "pago_movil": "Pago Móvil",
+      "binance": "Binance",
+      "paypal": "PayPal",
+      "other": "Otro"
+    },
+    "redemption_status": {
+      "none": "Sin comisión",
+      "pending": "Pendiente",
+      "approved": "Aprobada",
+      "paid": "Pagada",
+      "cancelled": "Anulada"
+    }
   }
 }

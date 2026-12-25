@@ -2,14 +2,16 @@ import { HttpErrorResponse } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   computed,
   effect,
   inject,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
+import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { DOCUMENT } from '@angular/common';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -24,7 +26,9 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { Observable, firstValueFrom } from 'rxjs';
 import { AuthStore } from '../../../application/state/auth.store';
 import { CartStore } from '../../../application/state/cart.store';
+import { ReferralStore } from '../../../application/state/referral.store';
 import { CartItem } from '../../../core/model/checkout';
+import { normalizePromoCode } from '../../../core/model/promotion.model';
 import { EMPTY_PROFILE } from '../../../core/model/profile.model';
 import { ContactChannel, Order, PaymentMethod } from '../../../core/model/sales.model';
 import { VENEZUELA_BANKS, VENEZUELA_MOBILE_PHONE } from '../../../core/model/venezuela.model';
@@ -76,6 +80,8 @@ export class CheckoutComponent {
   private readonly formBuilder = inject(FormBuilder);
   private readonly auth = inject(AuthStore);
   private readonly profiles = inject(ProfileRepository);
+  private readonly referral = inject(ReferralStore);
+  private readonly destroyRef = inject(DestroyRef);
 
   public readonly lang = inject(LanguageService).active;
   public readonly methods = PaymentMethod;
@@ -85,6 +91,16 @@ export class CheckoutComponent {
   public readonly contactChannel = new FormControl<ContactChannel>(ContactChannel.Email, {
     nonNullable: true,
   });
+  public readonly promoInput = new FormControl('', { nonNullable: true });
+  private readonly promoDraft = toSignal(this.promoInput.valueChanges, { initialValue: '' });
+  public readonly appliedPromoCode = signal<string | null>(null);
+  public readonly promoApplying = signal(false);
+  public readonly promoErrorKey = signal<string | null>(null);
+  public readonly autoAppliedFromLink = signal(false);
+  public readonly canApplyPromo = computed(
+    () => !this.promoApplying() && this.promoDraft().trim().length > 0,
+  );
+  private readonly promoDismissed = signal(false);
 
   private readonly document = inject(DOCUMENT);
 
@@ -115,8 +131,11 @@ export class CheckoutComponent {
    * The cart priced by the server. Totals shown here are exactly what PayPal will charge.
    */
   public readonly quote = rxResource({
-    params: () => (this.isEmpty() ? undefined : this.items()),
-    stream: ({ params }) => this.checkout.quote(params),
+    params: () =>
+      this.isEmpty()
+        ? undefined
+        : { items: this.items(), promoCode: this.appliedPromoCode() ?? undefined },
+    stream: ({ params }) => this.checkout.quote(params.items, params.promoCode),
   });
 
   /** Lines come from the server's quote when there is one, so each line agrees with the total PayPal will charge. */
@@ -151,21 +170,53 @@ export class CheckoutComponent {
   });
   /** The buttons that pay stay off until there is nothing left to fill in, instead of failing when pressed. */
   public readonly canSubmit = computed(() => this.canPay() && this.blockers().length === 0);
+  public readonly isZeroTotal = computed(() => {
+    const s = this.summary();
+    return s !== null && s.total <= 0;
+  });
   public readonly isFreeShipping = computed(() => (this.summary()?.shippingCost ?? 0) === 0);
   public readonly freeShippingRemaining = computed(() => {
     const threshold = this.config.value()?.freeShippingThreshold ?? 0;
-    return Math.max(0, threshold - (this.summary()?.itemTotal ?? 0));
+    const quoted = this.summary();
+    const netItems = (quoted?.itemTotal ?? 0) - (quoted?.promoDiscount ?? 0);
+    return Math.max(0, threshold - netItems);
   });
 
   constructor() {
     // The bag may be days old: reprice it and drop what can no longer be bought before asking for a quote.
     this.cart.refresh();
 
-    // Without a configured PayPal, start on the option that works instead of on an error message.
+    // Without a configured PayPal, or when a 100% promo reduces total to zero, fall back to contact-to-pay.
     effect(() => {
-      if (this.paypalState() === 'unavailable') {
+      if (this.paypalState() === 'unavailable' || this.isZeroTotal()) {
         this.method.set(PaymentMethod.Contact);
       }
+    });
+
+    // If a cart change invalidates an already-applied promo (e.g. drops below minimum), drop the promo so checkout recovers.
+    effect(() => {
+      const error = this.quote.error();
+      const activeCode = untracked(() => this.appliedPromoCode());
+      if (activeCode && error instanceof HttpErrorResponse) {
+        const code = problemOf(error)?.code;
+        if (code?.startsWith('promo_')) {
+          untracked(() => {
+            this.appliedPromoCode.set(null);
+            this.autoAppliedFromLink.set(false);
+            this.promoErrorKey.set(`errors.code.${code}`);
+          });
+        }
+      }
+    });
+
+    // Auto-apply a referral code captured from `?ref=CODE` once the bag is non-empty.
+    effect(() => {
+      const refCode = this.referral.code();
+      const empty = this.isEmpty();
+      if (!refCode || empty || untracked(() => this.appliedPromoCode() || this.promoDismissed() || this.promoApplying())) {
+        return;
+      }
+      untracked(() => this.validateAndApplyPromo(refCode, true));
     });
 
     effect(() => {
@@ -205,6 +256,7 @@ export class CheckoutComponent {
                 this.checkout.createPaypalPayment({
                   items: this.items(),
                   shipping: this.details.getRawValue(),
+                  ...(this.appliedPromoCode() ? { promoCode: this.appliedPromoCode()! } : {}),
                 }),
               );
               return payment.providerOrderId;
@@ -286,6 +338,7 @@ export class CheckoutComponent {
         items: this.items(),
         shipping: this.details.getRawValue(),
         ...this.pagoMovilForm.getRawValue(),
+        ...(this.appliedPromoCode() ? { promoCode: this.appliedPromoCode()! } : {}),
       }),
     );
   }
@@ -300,7 +353,11 @@ export class CheckoutComponent {
     }
     this.isProcessing.set(true);
     this.checkout
-      .createBinancePayment({ items: this.items(), shipping: this.details.getRawValue() })
+      .createBinancePayment({
+        items: this.items(),
+        shipping: this.details.getRawValue(),
+        ...(this.appliedPromoCode() ? { promoCode: this.appliedPromoCode()! } : {}),
+      })
       .subscribe({
         next: (payment) => this.document.location.assign(payment.checkoutUrl),
         error: () => this.isProcessing.set(false),
@@ -309,6 +366,23 @@ export class CheckoutComponent {
 
   public removeLine(variantId: string): void {
     this.cart.remove(variantId);
+  }
+
+  public applyPromoCode(): void {
+    const normalized = normalizePromoCode(this.promoInput.value);
+    if (!normalized || this.promoApplying() || this.isEmpty()) {
+      return;
+    }
+    this.validateAndApplyPromo(normalized, false);
+  }
+
+  public removePromoCode(): void {
+    this.promoDismissed.set(true);
+    this.appliedPromoCode.set(null);
+    this.autoAppliedFromLink.set(false);
+    this.promoErrorKey.set(null);
+    this.promoInput.setValue('');
+    this.referral.clearCode();
   }
 
   public submitContactOrder(): void {
@@ -320,8 +394,35 @@ export class CheckoutComponent {
         items: this.items(),
         shipping: this.details.getRawValue(),
         contactChannel: this.contactChannel.value,
+        ...(this.appliedPromoCode() ? { promoCode: this.appliedPromoCode()! } : {}),
       }),
     );
+  }
+
+  private validateAndApplyPromo(code: string, fromLink: boolean): void {
+    this.promoApplying.set(true);
+    this.promoErrorKey.set(null);
+    this.checkout
+      .quote(this.items(), code)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (quoted) => {
+          this.promoApplying.set(false);
+          const applied = quoted.promo?.code ?? code;
+          this.appliedPromoCode.set(applied);
+          this.promoInput.setValue(applied);
+          this.autoAppliedFromLink.set(fromLink);
+        },
+        error: (err: unknown) => {
+          this.promoApplying.set(false);
+          if (fromLink) {
+            this.promoDismissed.set(true);
+            this.referral.clearCode();
+          }
+          const apiCode = err instanceof HttpErrorResponse ? problemOf(err)?.code : undefined;
+          this.promoErrorKey.set(apiCode ? `errors.code.${apiCode}` : 'errors.unexpected');
+        },
+      });
   }
 
   private validate(): boolean {
@@ -358,6 +459,7 @@ export class CheckoutComponent {
     order$.subscribe({
       next: (order) => {
         this.cart.clear();
+        this.referral.clearCode();
         this.router
           .navigate(['/checkout/confirmation', order.id])
           .catch(() => undefined)

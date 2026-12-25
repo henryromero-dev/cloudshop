@@ -1,0 +1,138 @@
+<form class="page promo-code-form" [formGroup]="form" (ngSubmit)="save()" novalidate [csUnsavedChanges]="hasUnsaved()">
+  <cs-loading-overlay [visible]="isBusy()" />
+
+  <header class="page__header page__header--sticky">
+    <h1 class="page__title">
+      {{ (isEditing() ? 'backoffice.promo_code.edit_title' : 'backoffice.promo_code.add_title') | transloco }}
+    </h1>
+    <span class="page__spacer"></span>
+    <a mat-stroked-button routerLink="/backoffice/promo-codes">{{ 'common.cancel' | transloco }}</a>
+    <button type="submit" mat-flat-button [disabled]="!canSave()">{{ 'common.save_changes' | transloco }}</button>
+  </header>
+
+  <section class="panel">
+    <h2 class="panel__header">{{ 'backoffice.promo_code.details' | transloco }}</h2>
+    <div class="panel__body form-grid promo-code-form__grid">
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'promotions.code' | transloco }}</mat-label>
+        <input matInput type="text" maxlength="32" formControlName="code" />
+        <button
+          type="button"
+          mat-icon-button
+          matSuffix
+          [attr.aria-label]="'backoffice.promo_code.generate' | transloco"
+          [attr.title]="'backoffice.promo_code.generate' | transloco"
+          (click)="generateCode()"
+        >
+          <mat-icon>auto_awesome</mat-icon>
+        </button>
+        <mat-hint>{{ 'backoffice.promo_code.code_hint' | transloco }}</mat-hint>
+        @if (form.controls.code.hasError('required')) {
+          <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+        } @else {
+          <mat-error>{{ 'backoffice.promo_code.code_invalid' | transloco }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>{{ 'promotions.promoter' | transloco }}</mat-label>
+        <mat-select formControlName="promoterId" (selectionChange)="onPromoterChange($event.value)">
+          <mat-option [value]="null">{{ 'backoffice.promo_codes.store_campaign' | transloco }}</mat-option>
+          @for (promoter of promoterOptions(); track promoter.id) {
+            <mat-option [value]="promoter.id">{{ promoter.name }} ({{ promoter.defaultCommissionRate }}%)</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="form-grid__wide">
+        <mat-label>{{ 'backoffice.categories.description' | transloco }}</mat-label>
+        <input matInput type="text" maxlength="200" formControlName="description" />
+      </mat-form-field>
+
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'backoffice.promo_code.discount_type' | transloco }}</mat-label>
+        <mat-select formControlName="discountType">
+          @for (type of discountTypes; track type) {
+            <mat-option [value]="type">{{ 'promotions.discount_type.' + type | transloco }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>{{ 'backoffice.promo_code.discount_type_hint' | transloco }}</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'backoffice.promo_code.discount_value' | transloco }}</mat-label>
+        <input matInput type="number" min="0.01" step="0.01" formControlName="discountValue" />
+        @if (isPercentage()) {
+          <span matTextSuffix>%</span>
+        } @else {
+          <span matTextPrefix>$</span>
+        }
+        <mat-hint>{{ 'backoffice.promo_code.discount_value_hint' | transloco }}</mat-hint>
+        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+      </mat-form-field>
+
+      @if (isPercentage()) {
+        <mat-form-field subscriptSizing="dynamic">
+          <mat-label>{{ 'backoffice.promo_code.max_discount' | transloco }}</mat-label>
+          <input matInput type="number" min="0.01" step="0.01" formControlName="maxDiscount" />
+          <span matTextPrefix>$</span>
+          <mat-hint>{{ 'backoffice.promo_code.max_discount_hint' | transloco }}</mat-hint>
+        </mat-form-field>
+      }
+
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'backoffice.promo_code.min_order' | transloco }}</mat-label>
+        <input matInput type="number" min="0" step="0.01" formControlName="minOrderAmount" />
+        <span matTextPrefix>$</span>
+        <mat-hint>{{ 'backoffice.promo_code.min_order_hint' | transloco }}</mat-hint>
+      </mat-form-field>
+
+      @if (hasPromoter()) {
+        <mat-form-field subscriptSizing="dynamic">
+          <mat-label>{{ 'backoffice.promo_code.commission_override' | transloco }}</mat-label>
+          <input matInput type="number" min="0" max="100" step="0.5" formControlName="commissionRate" />
+          <span matTextSuffix>%</span>
+          <mat-hint>{{ 'backoffice.promo_code.commission_override_hint' | transloco }}</mat-hint>
+        </mat-form-field>
+      }
+
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'backoffice.promo_code.max_uses' | transloco }}</mat-label>
+        <input matInput type="number" min="1" step="1" formControlName="maxUses" />
+        <mat-hint>{{ 'backoffice.promo_code.max_uses_hint' | transloco }}</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ 'backoffice.promo_code.max_uses_per_customer' | transloco }}</mat-label>
+        <input matInput type="number" min="1" step="1" formControlName="maxUsesPerCustomer" />
+        <mat-hint>{{ 'backoffice.promo_code.max_uses_per_customer_hint' | transloco }}</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>{{ 'backoffice.promo_code.starts_at' | transloco }}</mat-label>
+        <input matInput type="date" formControlName="startsAt" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>{{ 'backoffice.promo_code.expires_at' | transloco }}</mat-label>
+        <input matInput type="date" formControlName="expiresAt" />
+      </mat-form-field>
+
+      <div class="promo-code-form__toggle">
+        <mat-slide-toggle formControlName="active">{{ 'common.active' | transloco }}</mat-slide-toggle>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel promo-code-form__summary" aria-live="polite">
+    <h2 class="panel__header">{{ 'backoffice.promo_code.summary_title' | transloco }}</h2>
+    <div class="panel__body promo-code-form__summary-body">
+      <p class="promo-code-form__summary-lead">{{ summary().lead.key | transloco: summary().lead.params }}</p>
+      <ul class="promo-code-form__summary-list">
+        @for (item of summary().details; track item.key) {
+          <li class="promo-code-form__summary-item">{{ item.key | transloco: item.params }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+</form>

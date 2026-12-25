@@ -206,6 +206,59 @@ export const routes: Routes = [
             (m) => m.CustomerFormComponent,
           ),
       },
+      {
+        path: 'promoters',
+        loadComponent: () =>
+          import('../presentation/backoffice/promotions/promoters-list/promoters-list.component').then(
+            (m) => m.PromotersListComponent,
+          ),
+      },
+      {
+        path: 'promoter',
+        canDeactivate: [unsavedChangesGuard],
+        loadComponent: () =>
+          import('../presentation/backoffice/promotions/promoter-form/promoter-form.component').then(
+            (m) => m.PromoterFormComponent,
+          ),
+      },
+      {
+        path: 'promoter/:id',
+        canDeactivate: [unsavedChangesGuard],
+        loadComponent: () =>
+          import('../presentation/backoffice/promotions/promoter-form/promoter-form.component').then(
+            (m) => m.PromoterFormComponent,
+          ),
+      },
+      {
+        path: 'promo-codes',
+        loadComponent: () =>
+          import('../presentation/backoffice/promotions/promo-codes-list/promo-codes-list.component').then(
+            (m) => m.PromoCodesListComponent,
+          ),
+      },
+      {
+        path: 'promo-code',
+        canDeactivate: [unsavedChangesGuard],
+        loadComponent: () =>
+          import('../presentation/backoffice/promotions/promo-code-form/promo-code-form.component').then(
+            (m) => m.PromoCodeFormComponent,
+          ),
+      },
+      {
+        path: 'promo-code/:id',
+        canDeactivate: [unsavedChangesGuard],
+        loadComponent: () =>
+          import('../presentation/backoffice/promotions/promo-code-form/promo-code-form.component').then(
+            (m) => m.PromoCodeFormComponent,
+          ),
+      },
+      {
+        path: 'promo-redemptions',
+        loadComponent: () =>
+          import('../presentation/backoffice/promotions/redemptions-list/redemptions-list.component').then(
+            (m) => m.RedemptionsListComponent,
+          ),
+      },
     ]),
   },
   {
@@ -256,6 +309,14 @@ export const routes: Routes = [
         loadComponent: () =>
           import('../presentation/public/my-order-detail/my-order-detail.component').then(
             (m) => m.MyOrderDetailComponent,
+          ),
+      },
+      {
+        path: 'referrals',
+        canActivate: [accountGuard],
+        loadComponent: () =>
+          import('../presentation/public/referrals/referrals.component').then(
+            (m) => m.ReferralsComponent,
           ),
       },
       {

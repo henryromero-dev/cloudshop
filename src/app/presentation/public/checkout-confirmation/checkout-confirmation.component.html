@@ -50,6 +50,11 @@
           </dd>
         }
 
+        @if (order.promo; as promo) {
+          <dt class="confirmation__term">{{ 'public.checkout.promo_discount' | transloco: { code: promo.code } }}</dt>
+          <dd class="confirmation__value">-{{ promo.discount | localizedCurrency: lang() }}</dd>
+        }
+
         <dt class="confirmation__term">{{ 'backoffice.orders.total' | transloco }}</dt>
         <dd class="confirmation__value confirmation__value--total">{{ order.total | localizedCurrency: lang() }}</dd>
       </dl>

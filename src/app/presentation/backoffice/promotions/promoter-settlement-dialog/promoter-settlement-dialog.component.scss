@@ -1,0 +1,18 @@
+@use 'styles/index' as *;
+
+.settlement-dialog {
+  &__title {
+    margin: 0;
+  }
+
+  &__content {
+    min-width: min(600px, 82vw);
+    padding-top: $spacing-sm;
+  }
+
+  &__loading {
+    display: flex;
+    justify-content: center;
+    padding: $spacing-xl 0;
+  }
+}

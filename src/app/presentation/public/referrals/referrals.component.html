@@ -1,0 +1,178 @@
+<section class="referrals">
+  <cs-loading-overlay [visible]="isBusy()" />
+
+  @if (dashboard(); as data) {
+    <header class="referrals__header">
+      <div>
+        <h1 class="referrals__title">{{ 'public.referrals.title' | transloco }}</h1>
+        <p class="referrals__subtitle">
+          {{ 'public.referrals.subtitle' | transloco: { name: data.promoter.name, rate: data.promoter.defaultCommissionRate } }}
+        </p>
+      </div>
+      <a mat-stroked-button routerLink="/shop">
+        <mat-icon>storefront</mat-icon>
+        {{ 'public.checkout.back_to_shop' | transloco }}
+      </a>
+    </header>
+
+    <div class="referrals__kpis">
+      <article class="referrals__kpi">
+        <span class="referrals__kpi-label">{{ 'public.referrals.pending' | transloco }}</span>
+        <strong class="referrals__kpi-value">{{ data.stats.pendingAmount | localizedCurrency: lang() }}</strong>
+      </article>
+      <article class="referrals__kpi referrals__kpi--highlight">
+        <span class="referrals__kpi-label">{{ 'public.referrals.approved' | transloco }}</span>
+        <strong class="referrals__kpi-value">{{ data.stats.approvedAmount | localizedCurrency: lang() }}</strong>
+      </article>
+      <article class="referrals__kpi">
+        <span class="referrals__kpi-label">{{ 'public.referrals.paid' | transloco }}</span>
+        <strong class="referrals__kpi-value">{{ data.stats.paidAmount | localizedCurrency: lang() }}</strong>
+      </article>
+      <article class="referrals__kpi">
+        <span class="referrals__kpi-label">{{ 'public.referrals.total_uses' | transloco }}</span>
+        <strong class="referrals__kpi-value">{{ data.stats.totalRedemptions }}</strong>
+      </article>
+    </div>
+
+    <section class="panel">
+      <h2 class="panel__header">{{ 'public.referrals.codes_title' | transloco }}</h2>
+      <div class="panel__body">
+        @if (codeCards().length) {
+          <div class="referrals__codes">
+            @for (code of codeCards(); track code.id) {
+              <article class="referrals__code-card">
+                <div class="referrals__code-top">
+                  <strong class="referrals__code-value">{{ code.code }}</strong>
+                  <span [class]="code.active ? 'badge badge--success' : 'badge badge--danger'">
+                    {{ (code.active ? 'common.active' : 'common.inactive') | transloco }}
+                  </span>
+                </div>
+                @if (code.description) {
+                  <p class="referrals__code-desc">{{ code.description }}</p>
+                }
+                <p class="referrals__code-meta">
+                  {{ 'public.referrals.discount_label' | transloco }}:
+                  @if (code.isPercent) {
+                    {{ code.discountValue }}%
+                  } @else {
+                    {{ code.discountValue | localizedCurrency: lang() }}
+                  }
+                  · {{ 'public.referrals.commission_label' | transloco }}: {{ code.effectiveCommissionRate }}%
+                  · {{ 'public.referrals.uses_label' | transloco }}: {{ code.usesCount }}{{ code.maxUses ? ' / ' + code.maxUses : '' }}
+                </p>
+                <div class="referrals__code-actions">
+                  <button
+                    type="button"
+                    mat-stroked-button
+                    (click)="copyText(code.code, 'public.referrals.code_copied')"
+                  >
+                    <mat-icon>content_copy</mat-icon>
+                    {{ 'public.referrals.copy_code' | transloco }}
+                  </button>
+                  <button
+                    type="button"
+                    mat-flat-button
+                    class="tone--dark"
+                    (click)="copyText(code.shareUrl, 'public.referrals.link_copied')"
+                  >
+                    <mat-icon>link</mat-icon>
+                    {{ 'public.referrals.copy_link' | transloco }}
+                  </button>
+                </div>
+              </article>
+            }
+          </div>
+        } @else {
+          <p class="referrals__empty">{{ 'public.referrals.no_codes' | transloco }}</p>
+        }
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="referrals__section-header">
+        <h2 class="panel__header">{{ 'public.referrals.history_title' | transloco }}</h2>
+        <mat-form-field class="compact-field referrals__filter" subscriptSizing="dynamic">
+          <mat-label>{{ 'backoffice.orders.status' | transloco }}</mat-label>
+          <mat-select [value]="selectedStatus()" (valueChange)="selectedStatus.set($event)">
+            @for (status of statusOptions; track status) {
+              <mat-option [value]="status">
+                {{ (status === 'all' ? 'common.all' : 'promotions.redemption_status.' + status) | transloco }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="data-table__wrapper">
+        <table class="data-table__table">
+          <thead>
+            <tr>
+              <th class="data-table__head">{{ 'backoffice.orders.date' | transloco }}</th>
+              <th class="data-table__head">{{ 'backoffice.orders.number' | transloco }}</th>
+              <th class="data-table__head">{{ 'promotions.code' | transloco }}</th>
+              <th class="data-table__head">{{ 'promotions.sale_amount' | transloco }}</th>
+              <th class="data-table__head">{{ 'promotions.commission' | transloco }}</th>
+              <th class="data-table__head">{{ 'backoffice.orders.status' | transloco }}</th>
+              <th class="data-table__head">{{ 'promotions.payout_reference' | transloco }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of redemptionRows(); track row.id) {
+              <tr class="data-table__row">
+                <td [attr.data-label]="'backoffice.orders.date' | transloco" class="data-table__cell">{{ row.createdAt | localizedDate: lang() }}</td>
+                <td [attr.data-label]="'backoffice.orders.number' | transloco" class="data-table__cell">{{ row.orderNumber }}</td>
+                <td [attr.data-label]="'promotions.code' | transloco" class="data-table__cell">{{ row.code }}</td>
+                <td [attr.data-label]="'promotions.sale_amount' | transloco" class="data-table__cell">{{ row.commissionableAmount | localizedCurrency: lang() }}</td>
+                <td [attr.data-label]="'promotions.commission' | transloco" class="data-table__cell">
+                  {{ row.commissionAmount | localizedCurrency: lang() }} ({{ row.commissionRate }}%)
+                </td>
+                <td [attr.data-label]="'backoffice.orders.status' | transloco" class="data-table__cell">
+                  <span [class]="row.badgeClass">{{ 'promotions.redemption_status.' + row.status | transloco }}</span>
+                </td>
+                <td [attr.data-label]="'promotions.payout_reference' | transloco" class="data-table__cell">{{ row.payoutReference || '—' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (redemptionRows().length === 0) {
+          <p class="data-table__empty">{{ 'public.referrals.no_redemptions' | transloco }}</p>
+        }
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel__header">{{ 'public.referrals.payouts_title' | transloco }}</h2>
+      <div class="data-table__wrapper">
+        <table class="data-table__table">
+          <thead>
+            <tr>
+              <th class="data-table__head">{{ 'backoffice.orders.date' | transloco }}</th>
+              <th class="data-table__head">{{ 'promotions.payout_method' | transloco }}</th>
+              <th class="data-table__head">{{ 'promotions.payout_reference' | transloco }}</th>
+              <th class="data-table__head">{{ 'promotions.redemptions_count' | transloco }}</th>
+              <th class="data-table__head">{{ 'promotions.amount' | transloco }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (payout of data.payouts; track payout.id) {
+              <tr class="data-table__row">
+                <td [attr.data-label]="'backoffice.orders.date' | transloco" class="data-table__cell">{{ payout.paidAt | localizedDate: lang() }}</td>
+                <td [attr.data-label]="'promotions.payout_method' | transloco" class="data-table__cell">{{ 'promotions.method.' + payout.method | transloco }}</td>
+                <td [attr.data-label]="'promotions.payout_reference' | transloco" class="data-table__cell">{{ payout.reference || '—' }}</td>
+                <td [attr.data-label]="'promotions.redemptions_count' | transloco" class="data-table__cell">{{ payout.redemptionsCount }}</td>
+                <td [attr.data-label]="'promotions.amount' | transloco" class="data-table__cell">{{ payout.amount | localizedCurrency: lang() }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (data.payouts.length === 0) {
+          <p class="data-table__empty">{{ 'public.referrals.no_payouts' | transloco }}</p>
+        }
+      </div>
+    </section>
+  } @else if (!isBusy()) {
+    <div class="referrals__not-found">
+      <p>{{ 'public.referrals.not_promoter' | transloco }}</p>
+      <a mat-flat-button class="tone--dark" routerLink="/shop">{{ 'public.cart.continue' | transloco }}</a>
+    </div>
+  }
+</section>

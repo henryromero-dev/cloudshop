@@ -15,12 +15,22 @@ export interface QuoteLine {
   quantity: number;
 }
 
+export interface QuotePromo {
+  code: string;
+  description?: string;
+  discountType: 'percentage' | 'fixed';
+  discountValue: number;
+  discountAmount: number;
+}
+
 /**
  * A cart priced by the server. Prices, shipping and totals are never computed in the browser.
  */
 export interface Quote {
   lines: QuoteLine[];
   itemTotal: number;
+  promoDiscount: number;
+  promo: QuotePromo | null;
   shippingCost: number;
   total: number;
   currency: string;
@@ -54,6 +64,7 @@ export interface PagoMovilOrderCommand {
   reference: string;
   bankCode: string;
   phone: string;
+  promoCode?: string;
 }
 
 export interface BinancePayment {
@@ -75,6 +86,7 @@ export interface ContactOrderCommand {
   items: CartItem[];
   shipping: ShippingDetails;
   contactChannel: ContactChannel;
+  promoCode?: string;
 }
 
 export type BinancePaymentCommand = PaypalPaymentCommand;
@@ -82,4 +94,5 @@ export type BinancePaymentCommand = PaypalPaymentCommand;
 export interface PaypalPaymentCommand {
   items: CartItem[];
   shipping: ShippingDetails;
+  promoCode?: string;
 }

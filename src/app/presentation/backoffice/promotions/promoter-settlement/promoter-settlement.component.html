@@ -1,0 +1,55 @@
+<div class="promoter-settlement">
+  <div class="promoter-settlement__stats">
+    <div class="promoter-settlement__stat">
+      <span class="promoter-settlement__stat-label">{{ 'public.referrals.pending' | transloco }}</span>
+      <strong class="promoter-settlement__stat-value">{{ promoter().stats.pendingAmount | localizedCurrency: lang() }}</strong>
+    </div>
+    <div class="promoter-settlement__stat promoter-settlement__stat--ready">
+      <span class="promoter-settlement__stat-label">{{ 'public.referrals.approved' | transloco }}</span>
+      <strong class="promoter-settlement__stat-value">{{ promoter().stats.approvedAmount | localizedCurrency: lang() }}</strong>
+    </div>
+    <div class="promoter-settlement__stat">
+      <span class="promoter-settlement__stat-label">{{ 'public.referrals.paid' | transloco }}</span>
+      <strong class="promoter-settlement__stat-value">{{ promoter().stats.paidAmount | localizedCurrency: lang() }}</strong>
+    </div>
+  </div>
+
+  @if (promoter().payoutDetails) {
+    <p class="promoter-settlement__details">
+      <strong>{{ 'backoffice.promoter.payout_details' | transloco }}:</strong>
+      {{ promoter().payoutDetails }}
+    </p>
+  }
+
+  @if (promoter().stats.approvedAmount > 0) {
+    <form class="form-grid promoter-settlement__payout" [formGroup]="payoutForm" (ngSubmit)="submitPayout()" novalidate>
+      <mat-form-field>
+        <mat-label>{{ 'promotions.payout_method' | transloco }}</mat-label>
+        <mat-select formControlName="method">
+          @for (method of payoutMethods; track method) {
+            <mat-option [value]="method">{{ 'promotions.method.' + method | transloco }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>{{ 'promotions.payout_reference' | transloco }}</mat-label>
+        <input matInput type="text" formControlName="reference" />
+      </mat-form-field>
+
+      <mat-form-field class="form-grid__wide">
+        <mat-label>{{ 'backoffice.promoter.notes' | transloco }}</mat-label>
+        <input matInput type="text" formControlName="notes" />
+      </mat-form-field>
+
+      <div class="form-grid__wide promoter-settlement__actions">
+        <button type="submit" mat-flat-button class="tone--dark" [disabled]="!canSettle()">
+          <mat-icon>payments</mat-icon>
+          {{ 'backoffice.promoter.register_payout' | transloco: { amount: (promoter().stats.approvedAmount | localizedCurrency: lang()) } }}
+        </button>
+      </div>
+    </form>
+  } @else {
+    <p class="hint promoter-settlement__empty">{{ 'backoffice.promoter.nothing_to_pay' | transloco }}</p>
+  }
+</div>

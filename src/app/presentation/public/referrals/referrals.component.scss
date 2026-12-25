@@ -1,0 +1,142 @@
+@use 'styles/index' as *;
+
+.referrals {
+  max-width: $content-max-width;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: $spacing-xl $spacing-md;
+
+  &__header {
+    @include flex-row($spacing-md);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: $spacing-xl;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $font-family-display;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-black;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: $color-ink;
+
+    @include respond-below($breakpoint-md) {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__subtitle {
+    margin: $spacing-2xs 0 0;
+    color: $color-text-muted;
+  }
+
+  &__kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $spacing-md;
+    margin-bottom: $spacing-xl;
+
+    @include respond-below($breakpoint-md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__kpi {
+    @include flex-column($spacing-2xs);
+    padding: $spacing-md;
+    background: $color-bg-card;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+
+    &--highlight {
+      background: $color-primary-soft;
+      border-color: $color-primary;
+    }
+  }
+
+  &__kpi-label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+  }
+
+  &__kpi-value {
+    font-family: $font-family-display;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-black;
+    color: $color-ink;
+  }
+
+  &__codes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: $spacing-md;
+  }
+
+  &__code-card {
+    @include flex-column($spacing-xs);
+    padding: $spacing-md;
+    background: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+  }
+
+  &__code-top {
+    @include flex-row($spacing-sm);
+    justify-content: space-between;
+  }
+
+  &__code-value {
+    font-family: $font-family-display;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-black;
+    color: $color-ink;
+  }
+
+  &__code-desc {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__code-meta {
+    margin: 0;
+    font-size: $font-size-xs;
+    color: $color-text-light;
+  }
+
+  &__code-actions {
+    @include flex-row($spacing-xs);
+    flex-wrap: wrap;
+    margin-top: $spacing-xs;
+  }
+
+  &__section-header {
+    @include flex-row($spacing-md);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-right: $spacing-lg;
+    border-bottom: 1px solid $color-border;
+
+    @include respond-below($breakpoint-sm) {
+      padding-right: $spacing-md;
+    }
+  }
+
+  &__filter {
+    width: 200px;
+    padding: $spacing-xs 0;
+  }
+
+  &__empty,
+  &__not-found {
+    @include flex-column($spacing-md);
+    align-items: center;
+    padding: $spacing-xl 0;
+    color: $color-text-muted;
+  }
+}

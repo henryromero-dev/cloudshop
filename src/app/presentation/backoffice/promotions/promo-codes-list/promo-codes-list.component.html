@@ -1,0 +1,120 @@
+<section class="page">
+  <cs-loading-overlay [visible]="isBusy()" />
+  <header class="page__header">
+    <h1 class="page__title">{{ 'backoffice.promo_codes.list_title' | transloco }}</h1>
+    <span class="page__spacer"></span>
+    <a mat-flat-button routerLink="/backoffice/promo-code">
+      <mat-icon>add</mat-icon>
+      {{ 'backoffice.promo_codes.add' | transloco }}
+    </a>
+  </header>
+
+  <div class="data-table__wrapper">
+    <table class="data-table__table">
+      <thead>
+        <tr>
+          <th class="data-table__head">{{ 'promotions.code' | transloco }}</th>
+          <th class="data-table__head">{{ 'promotions.promoter' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.order.discount' | transloco }}</th>
+          <th class="data-table__head">{{ 'promotions.commission' | transloco }}</th>
+          <th class="data-table__head">{{ 'public.referrals.uses_label' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.orders.status' | transloco }}</th>
+          <th class="data-table__head">{{ 'common.actions' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.item.id) {
+          <tr class="data-table__row" (dblclick)="edit(row.item)">
+            <td [attr.data-label]="'promotions.code' | transloco" class="data-table__cell">
+              <div class="promo-codes-list__code-cell">
+                <strong>{{ row.item.code }}</strong>
+                <button
+                  type="button"
+                  mat-icon-button
+                  class="promo-codes-list__copy"
+                  [attr.aria-label]="'public.referrals.copy_code' | transloco"
+                  [attr.title]="'public.referrals.copy_code' | transloco"
+                  (click)="$event.stopPropagation(); copyCode(row.item.code)"
+                  (dblclick)="$event.stopPropagation()"
+                >
+                  <mat-icon>content_copy</mat-icon>
+                </button>
+                <button
+                  type="button"
+                  mat-icon-button
+                  class="promo-codes-list__copy"
+                  [attr.aria-label]="'public.referrals.copy_link' | transloco"
+                  [attr.title]="'public.referrals.copy_link' | transloco"
+                  (click)="$event.stopPropagation(); copyLink(row.item.code)"
+                  (dblclick)="$event.stopPropagation()"
+                >
+                  <mat-icon>link</mat-icon>
+                </button>
+              </div>
+            </td>
+            <td [attr.data-label]="'promotions.promoter' | transloco" class="data-table__cell">
+              {{ row.item.promoterName || ('backoffice.promo_codes.store_campaign' | transloco) }}
+            </td>
+            <td [attr.data-label]="'backoffice.order.discount' | transloco" class="data-table__cell">
+              @if (row.isPercent) {
+                {{ row.item.discountValue }}%
+              } @else {
+                {{ row.item.discountValue | localizedCurrency: lang() }}
+              }
+            </td>
+            <td [attr.data-label]="'promotions.commission' | transloco" class="data-table__cell">
+              {{ row.item.promoterId ? row.item.effectiveCommissionRate + '%' : '—' }}
+            </td>
+            <td [attr.data-label]="'public.referrals.uses_label' | transloco" class="data-table__cell">
+              <a
+                class="promo-codes-list__uses-link"
+                routerLink="/backoffice/promo-redemptions"
+                [queryParams]="{ promoCodeId: row.item.id }"
+                [attr.title]="'backoffice.promo_codes.view_uses' | transloco"
+                (click)="$event.stopPropagation()"
+              >
+                {{ row.usesLabel }}
+              </a>
+            </td>
+            <td [attr.data-label]="'backoffice.orders.status' | transloco" class="data-table__cell">
+              <span [class]="row.item.active ? 'badge badge--success' : 'badge badge--danger'">
+                {{ (row.item.active ? 'common.active' : 'common.inactive') | transloco }}
+              </span>
+            </td>
+            <td class="data-table__cell data-table__cell--actions">
+              <button
+                type="button"
+                mat-icon-button
+                class="tone--info"
+                [attr.aria-label]="'common.edit' | transloco"
+                (click)="edit(row.item)"
+              >
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                type="button"
+                mat-icon-button
+                class="tone--danger"
+                [attr.aria-label]="'common.delete' | transloco"
+                (click)="remove(row.item)"
+              >
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (rows().length === 0 && !promoCodes.isLoading()) {
+      <p class="data-table__empty">{{ 'common.no_results' | transloco }}</p>
+    }
+  </div>
+
+  <cs-pagination
+    [total]="total()"
+    [page]="page()"
+    [pageSize]="pageSize()"
+    (pageChange)="page.set($event)"
+    (pageSizeChange)="changePageSize($event)"
+  />
+</section>

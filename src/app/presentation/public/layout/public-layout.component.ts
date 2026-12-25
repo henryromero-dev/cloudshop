@@ -1,18 +1,11 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  afterNextRender,
-  computed,
-  effect,
-  inject,
-  signal,
-  untracked,
-} from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { DestroyRef, ChangeDetectionStrategy, Component, afterNextRender, computed, effect, inject, signal, untracked } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AuthStore } from '../../../application/state/auth.store';
 import { CartStore } from '../../../application/state/cart.store';
 import { ContentStore } from '../../../application/state/content.store';
+import { ReferralStore } from '../../../application/state/referral.store';
 import { CookieBannerComponent } from '../../shared/components/cookie-banner/cookie-banner.component';
 import { NotificationService } from '../../shared/services/notification.service';
 import { FooterComponent } from '../footer/footer.component';
@@ -38,7 +31,15 @@ export class PublicLayoutComponent {
   );
 
   constructor() {
-    afterNextRender(() => this.alive.set(true));
+    const route = inject(ActivatedRoute);
+    const referral = inject(ReferralStore);
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      this.alive.set(true);
+      route.queryParamMap
+        .pipe(takeUntilDestroyed(destroyRef))
+        .subscribe((params) => referral.captureFromUrl(params.get('ref')));
+    });
     const cart = inject(CartStore);
     const notifications = inject(NotificationService);
     // The store drops lines that were retired or sold out: tell the customer instead of letting items vanish silently.

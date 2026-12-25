@@ -1,0 +1,196 @@
+<section class="page redemptions-list">
+  <cs-loading-overlay [visible]="isBusy()" />
+
+  <header class="page__header">
+    <h1 class="page__title">{{ 'backoffice.redemptions.list_title' | transloco }}</h1>
+    <span class="page__spacer"></span>
+    <a mat-stroked-button routerLink="/backoffice/promoters">
+      <mat-icon>campaign</mat-icon>
+      {{ 'backoffice.menu.promoters' | transloco }}
+    </a>
+  </header>
+
+  <p class="hint redemptions-list__intro">{{ 'backoffice.redemptions.intro' | transloco }}</p>
+
+  <div class="filters redemptions-list__filters">
+    <mat-form-field class="compact-field" subscriptSizing="dynamic">
+      <mat-label>{{ 'promotions.promoter' | transloco }}</mat-label>
+      <mat-select [value]="selectedPromoterId()" (valueChange)="setPromoterFilter($event)">
+        <mat-option value="">{{ 'common.all' | transloco }}</mat-option>
+        @for (promoter of promoterOptions(); track promoter.id) {
+          <mat-option [value]="promoter.id">{{ promoter.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="compact-field" subscriptSizing="dynamic">
+      <mat-label>{{ 'promotions.code' | transloco }}</mat-label>
+      <mat-select [value]="selectedPromoCodeId()" (valueChange)="setPromoCodeFilter($event)">
+        <mat-option value="">{{ 'common.all' | transloco }}</mat-option>
+        @for (code of promoCodeOptions(); track code.id) {
+          <mat-option [value]="code.id">{{ code.code }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="compact-field" subscriptSizing="dynamic">
+      <mat-label>{{ 'backoffice.orders.status' | transloco }}</mat-label>
+      <mat-select [value]="selectedStatus()" (valueChange)="setStatusFilter($event)">
+        @for (status of statusOptions; track status) {
+          <mat-option [value]="status">
+            {{ (status ? 'promotions.redemption_status.' + status : 'common.all') | transloco }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="data-table__wrapper">
+    <table class="data-table__table">
+      <thead>
+        <tr>
+          <th class="data-table__head">{{ 'promotions.promoter' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.orders.date' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.orders.number' | transloco }}</th>
+          <th class="data-table__head">{{ 'promotions.code' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.order.discount' | transloco }}</th>
+          <th class="data-table__head">{{ 'promotions.commission' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.orders.status' | transloco }}</th>
+          <th class="data-table__head">{{ 'common.actions' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.item.id) {
+          <tr class="data-table__row">
+            <td [attr.data-label]="'promotions.promoter' | transloco" class="data-table__cell">
+              @if (row.item.promoterId) {
+                <a class="redemptions-list__order-link" [routerLink]="['/backoffice/promoter', row.item.promoterId]">
+                  {{ row.item.promoterName }}
+                </a>
+              } @else {
+                —
+              }
+            </td>
+            <td [attr.data-label]="'backoffice.orders.date' | transloco" class="data-table__cell">
+              {{ row.item.createdAt | localizedDate: lang() }}
+            </td>
+            <td [attr.data-label]="'backoffice.orders.number' | transloco" class="data-table__cell">
+              <a class="redemptions-list__order-link" [routerLink]="['/backoffice/order', row.item.orderId]">
+                {{ row.item.orderNumber }}
+              </a>
+            </td>
+            <td [attr.data-label]="'promotions.code' | transloco" class="data-table__cell">
+              <strong>{{ row.item.codeSnapshot }}</strong>
+            </td>
+            <td [attr.data-label]="'backoffice.order.discount' | transloco" class="data-table__cell">
+              -{{ row.item.discountAmount | localizedCurrency: lang() }}
+            </td>
+            <td [attr.data-label]="'promotions.commission' | transloco" class="data-table__cell">
+              @if (row.item.promoterId) {
+                {{ row.item.commissionAmount | localizedCurrency: lang() }} ({{ row.item.commissionRate }}%)
+              } @else {
+                —
+              }
+            </td>
+            <td [attr.data-label]="'backoffice.orders.status' | transloco" class="data-table__cell">
+              <span [class]="row.badgeClass">{{ 'promotions.redemption_status.' + row.item.status | transloco }}</span>
+            </td>
+            <td class="data-table__cell data-table__cell--actions">
+              @if (row.item.promoterId; as promoterId) {
+                <button
+                  type="button"
+                  mat-icon-button
+                  class="tone--dark"
+                  [attr.aria-label]="'backoffice.redemptions.settle' | transloco"
+                  [attr.title]="'backoffice.redemptions.settle' | transloco"
+                  (click)="openSettlement(promoterId, row.item.promoterName)"
+                >
+                  <mat-icon>payments</mat-icon>
+                </button>
+              }
+              @if (row.canApprove) {
+                <button
+                  type="button"
+                  mat-icon-button
+                  class="tone--info"
+                  [attr.aria-label]="'backoffice.redemptions.approve' | transloco"
+                  [attr.title]="'backoffice.redemptions.approve' | transloco"
+                  (click)="approve(row.item)"
+                >
+                  <mat-icon>check_circle_outline</mat-icon>
+                </button>
+              }
+              @if (row.canCancel) {
+                <button
+                  type="button"
+                  mat-icon-button
+                  class="tone--danger"
+                  [attr.aria-label]="'backoffice.redemptions.cancel' | transloco"
+                  [attr.title]="'backoffice.redemptions.cancel' | transloco"
+                  (click)="cancel(row.item)"
+                >
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (rows().length === 0 && !redemptions.isLoading()) {
+      <p class="data-table__empty">{{ 'common.no_results' | transloco }}</p>
+    }
+  </div>
+
+  <cs-pagination
+    [total]="total()"
+    [page]="page()"
+    [pageSize]="pageSize()"
+    (pageChange)="page.set($event)"
+    (pageSizeChange)="changePageSize($event)"
+  />
+
+  <section class="panel redemptions-list__payouts">
+    <h2 class="panel__header">{{ 'backoffice.redemptions.payouts_title' | transloco }}</h2>
+    <p class="hint redemptions-list__payouts-intro">{{ 'backoffice.redemptions.payouts_intro' | transloco }}</p>
+    <div class="data-table__wrapper">
+      <table class="data-table__table">
+        <thead>
+          <tr>
+            <th class="data-table__head">{{ 'backoffice.orders.date' | transloco }}</th>
+            <th class="data-table__head">{{ 'promotions.promoter' | transloco }}</th>
+            <th class="data-table__head">{{ 'promotions.payout_method' | transloco }}</th>
+            <th class="data-table__head">{{ 'promotions.payout_reference' | transloco }}</th>
+            <th class="data-table__head">{{ 'promotions.redemptions_count' | transloco }}</th>
+            <th class="data-table__head">{{ 'promotions.amount' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (payout of payoutRows(); track payout.id) {
+            <tr class="data-table__row">
+              <td [attr.data-label]="'backoffice.orders.date' | transloco" class="data-table__cell">{{ payout.paidAt | localizedDate: lang() }}</td>
+              <td [attr.data-label]="'promotions.promoter' | transloco" class="data-table__cell">
+                <a class="redemptions-list__order-link" [routerLink]="['/backoffice/promoter', payout.promoterId]">
+                  {{ payout.promoterName }}
+                </a>
+              </td>
+              <td [attr.data-label]="'promotions.payout_method' | transloco" class="data-table__cell">{{ 'promotions.method.' + payout.method | transloco }}</td>
+              <td [attr.data-label]="'promotions.payout_reference' | transloco" class="data-table__cell">{{ payout.reference || '—' }}</td>
+              <td [attr.data-label]="'promotions.redemptions_count' | transloco" class="data-table__cell">{{ payout.redemptionsCount }}</td>
+              <td [attr.data-label]="'promotions.amount' | transloco" class="data-table__cell">{{ payout.amount | localizedCurrency: lang() }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      @if (payoutRows().length === 0 && !payouts.isLoading()) {
+        <p class="data-table__empty">{{ 'public.referrals.no_payouts' | transloco }}</p>
+      }
+    </div>
+    <cs-pagination
+      [total]="payoutsTotal()"
+      [page]="payoutsPage()"
+      [pageSize]="10"
+      (pageChange)="payoutsPage.set($event)"
+    />
+  </section>
+</section>

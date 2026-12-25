@@ -12,6 +12,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'profile', renderMode: RenderMode.Client },
   { path: 'orders', renderMode: RenderMode.Client },
   { path: 'orders/**', renderMode: RenderMode.Client },
+  { path: 'referrals', renderMode: RenderMode.Client },
   { path: 'checkout', renderMode: RenderMode.Client },
   { path: 'checkout/**', renderMode: RenderMode.Client },
   { path: 'backoffice', renderMode: RenderMode.Client },

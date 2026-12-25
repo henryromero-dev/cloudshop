@@ -87,6 +87,12 @@ export interface OrderPayment {
   pagoMovil?: PagoMovilPayment;
 }
 
+export interface OrderPromo {
+  codeId: string | null;
+  code: string;
+  discount: number;
+}
+
 export interface OrderTotals {
   subtotal: number;
   discount: number;
@@ -102,6 +108,7 @@ export interface Order extends AuditInfo, OrderTotals {
   userId?: string | null;
   status: OrderStatus;
   items: OrderItem[];
+  promo?: OrderPromo;
   shipping?: OrderShipping;
   payment?: OrderPayment;
   /** True while the order holds units of stock. "Contact to pay" orders only do once the admin takes them. */

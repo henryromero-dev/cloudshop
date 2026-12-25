@@ -109,6 +109,12 @@
           <mat-icon>receipt_long</mat-icon>
           <span>{{ 'public.navbar.orders' | transloco }}</span>
         </a>
+        @if (isPromoter()) {
+          <a mat-menu-item routerLink="/referrals">
+            <mat-icon>campaign</mat-icon>
+            <span>{{ 'public.navbar.referrals' | transloco }}</span>
+          </a>
+        }
         @if (isAdmin()) {
           <a mat-menu-item routerLink="/backoffice/dashboard">
             <mat-icon>dashboard</mat-icon>

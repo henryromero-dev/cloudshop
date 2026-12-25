@@ -1,0 +1,36 @@
+@use 'styles/index' as *;
+
+.redemptions-list {
+  &__intro {
+    margin: 0 0 $spacing-md;
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+  }
+
+  &__order-link {
+    font-weight: $font-weight-semibold;
+    color: $color-primary-dark;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__payouts {
+    margin-top: $spacing-xl;
+  }
+
+  &__payouts-intro {
+    margin: $spacing-md $spacing-lg;
+
+    @include respond-below($breakpoint-sm) {
+      margin: $spacing-sm $spacing-md;
+    }
+  }
+}

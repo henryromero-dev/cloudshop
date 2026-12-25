@@ -9,6 +9,12 @@
     <dd class="order-dl__value" [class.order-dl__value--saving]="editor.totals().discount > 0">
       {{ editor.totals().discount > 0 ? '-' : '' }}{{ editor.totals().discount | localizedCurrency: lang() }}
     </dd>
+    @if (editor.promoCode(); as code) {
+      <dt class="order-dl__term">{{ 'public.checkout.promo_discount' | transloco: { code } }}</dt>
+      <dd class="order-dl__value order-dl__value--saving">
+        -{{ editor.promoDiscount() | localizedCurrency: lang() }}
+      </dd>
+    }
     <dt class="order-dl__term">{{ 'backoffice.order.tax' | transloco }}</dt>
     <dd class="order-dl__value">{{ editor.totals().tax | localizedCurrency: lang() }}</dd>
     @if (editor.current()?.shipping) {
