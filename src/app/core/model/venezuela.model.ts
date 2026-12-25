@@ -61,3 +61,27 @@ export const VENEZUELA_BANKS = [
 ] as const;
 
 export const VENEZUELA_MOBILE_PHONE = /^04\d{9}$/;
+
+export const VENEZUELA_DOCUMENT = /^[VEJGPvejgp]?-?\d{5,10}$/;
+
+export interface MrwAgency {
+  id: number;
+  code: string;
+  name: string;
+  address: string;
+  state: string;
+}
+
+const MRW_ADDRESS_MAX_LENGTH = 200;
+
+export const formatMrwAgencyLabel = (agency: Pick<MrwAgency, 'name' | 'code'>): string =>
+  `${agency.name} (${agency.code})`;
+
+export const formatMrwCity = (name: string): string =>
+  name
+    .toLocaleLowerCase('es')
+    .replace(/(^|[\s/-])(\p{L})/gu, (_, sep: string, char: string) => `${sep}${char.toLocaleUpperCase('es')}`)
+    .trim();
+
+export const formatMrwAddress = (agency: Pick<MrwAgency, 'name' | 'code' | 'address'>): string =>
+  `Agencia MRW ${agency.name} (${agency.code}) - ${agency.address}`.slice(0, MRW_ADDRESS_MAX_LENGTH).trim();

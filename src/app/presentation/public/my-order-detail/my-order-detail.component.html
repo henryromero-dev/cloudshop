@@ -118,8 +118,12 @@
           <h2 class="detail__heading">{{ 'public.confirmation.ship_to' | transloco }}</h2>
           <address class="detail__address">
             {{ shipping.details.firstName }} {{ shipping.details.lastName }}<br />
+            @if (shipping.details.documentId) {
+              {{ shipping.details.documentId }}<br />
+            }
             {{ shipping.details.address }}<br />
-            {{ shipping.details.city }}{{ shipping.details.state ? ', ' + shipping.details.state : '' }} {{ shipping.details.zip }}<br />
+            {{ shipping.details.city }}{{ shipping.details.city && shipping.details.state ? ', ' : ''
+            }}{{ shipping.details.state }}{{ shipping.details.zip ? ' ' + shipping.details.zip : '' }}<br />
             {{ shipping.details.phone }}
           </address>
         </div>

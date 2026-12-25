@@ -13,6 +13,8 @@
       <dl class="order-dl">
         <dt class="order-dl__term">{{ 'backoffice.customers.email' | transloco }}</dt>
         <dd class="order-dl__value">{{ customer.email }}</dd>
+        <dt class="order-dl__term">{{ 'backoffice.customers.document_id' | transloco }}</dt>
+        <dd class="order-dl__value">{{ customer.documentId || '—' }}</dd>
         <dt class="order-dl__term">{{ 'backoffice.customers.phone' | transloco }}</dt>
         <dd class="order-dl__value">{{ customer.phone }}</dd>
         <dt class="order-dl__term">{{ 'backoffice.customers.address' | transloco }}</dt>

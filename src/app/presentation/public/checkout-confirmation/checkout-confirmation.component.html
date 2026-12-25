@@ -45,8 +45,10 @@
         @if (order.shipping; as shipping) {
           <dt class="confirmation__term">{{ 'public.confirmation.ship_to' | transloco }}</dt>
           <dd class="confirmation__value">
-            {{ shipping.details.firstName }} {{ shipping.details.lastName }}, {{ shipping.details.address }},
-            {{ shipping.details.city }}{{ shipping.details.state ? ', ' + shipping.details.state : '' }} {{ shipping.details.zip }}
+            {{ shipping.details.firstName }} {{ shipping.details.lastName }}, {{ shipping.details.address
+            }}{{ shipping.details.city ? ', ' + shipping.details.city : ''
+            }}{{ shipping.details.state ? ', ' + shipping.details.state : ''
+            }}{{ shipping.details.zip ? ' ' + shipping.details.zip : '' }}
           </dd>
         }
 

@@ -6,7 +6,7 @@ import { CustomerRepository } from '../../../../core/ports/customer.repository';
 import { FormScreen, configureFormScreen, typeInto } from '../../backoffice-form.testing';
 import { CustomerFormComponent } from './customer-form.component';
 
-const customer = { id: 'c-1', firstName: 'Bea', lastName: 'Buyer', email: 'bea@example.com', phone: '0414', address: 'Calle 1', loyaltyPoints: 0 } as Customer;
+const customer = { id: 'c-1', firstName: 'Bea', lastName: 'Buyer', email: 'bea@example.com', phone: '0414', documentId: 'V12345678', address: 'Calle 1', loyaltyPoints: 0 } as Customer;
 
 describe('CustomerFormComponent', () => {
   let screen: FormScreen;
@@ -107,6 +107,9 @@ describe('CustomerFormComponent', () => {
       expect(saveButton(fixture).disabled).toBe(true);
 
       type(fixture, 'email', 'ada@example.com');
+      expect(saveButton(fixture).disabled).toBe(true);
+
+      type(fixture, 'documentId', 'V12345678');
       expect(saveButton(fixture).disabled).toBe(false);
     });
 
@@ -115,6 +118,7 @@ describe('CustomerFormComponent', () => {
       type(fixture, 'firstName', 'Ada');
       type(fixture, 'lastName', 'Lovelace');
       type(fixture, 'email', 'ada@example.com');
+      type(fixture, 'documentId', 'V12345678');
       expect(screen.unsaved.hasUnsaved()).toBe(true);
 
       saveButton(fixture).click();

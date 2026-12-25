@@ -788,6 +788,7 @@
       "last_name": "Apellido",
       "email": "Correo electrónico",
       "phone": "Teléfono",
+      "document_id": "Cédula",
       "address": "Dirección",
       "delete_title": "Eliminar cliente",
       "delete_message": "¿Seguro que quieres eliminar este cliente? Desaparecerá de las listas y de la tienda. Los pedidos anteriores conservan su información.",
@@ -1198,10 +1199,20 @@
     "first_name": "Nombre",
     "last_name": "Apellido",
     "phone": "Teléfono",
+    "document_id": "Número de cédula",
+    "document_id_invalid": "Usa una cédula como V12345678.",
     "address": "Dirección",
     "city": "Ciudad",
     "state": "Estado",
-    "zip": "Código postal"
+    "zip": "Código postal",
+    "mrw_banner_title": "Envíos nacionales por MRW",
+    "mrw_banner_desc": "Elige una agencia MRW para autocompletar tu destino o escribe una dirección personalizada.",
+    "mrw_agency": "Agencia MRW",
+    "mrw_agency_placeholder": "Buscar por nombre, código o dirección...",
+    "mrw_agency_hint": "Puedes buscar en todo el país o elegir un estado primero.",
+    "mrw_agency_hint_filtered": "Mostrando agencias del estado seleccionado.",
+    "mrw_agency_code_label": "Código de sede MRW",
+    "mrw_agency_clear": "Limpiar agencia MRW"
   },
   "chat": {
     "title": {

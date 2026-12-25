@@ -6,6 +6,7 @@ export interface Customer extends AuditInfo {
   lastName: string;
   email: string;
   phone: string;
+  documentId: string;
   address: string;
   loyaltyPoints: number;
 }
@@ -56,6 +57,7 @@ export interface ShippingDetails {
   firstName: string;
   lastName: string;
   phone: string;
+  documentId: string;
   address: string;
   city: string;
   /** One of the states of Venezuela. Empty only on records from before the field existed. */

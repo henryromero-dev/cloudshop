@@ -16,6 +16,7 @@
           <th class="data-table__head">{{ 'backoffice.customers.first_name' | transloco }}</th>
           <th class="data-table__head">{{ 'backoffice.customers.last_name' | transloco }}</th>
           <th class="data-table__head">{{ 'backoffice.customers.email' | transloco }}</th>
+          <th class="data-table__head">{{ 'backoffice.customers.document_id' | transloco }}</th>
           <th class="data-table__head">{{ 'backoffice.customers.phone' | transloco }}</th>
           <th class="data-table__head">{{ 'common.actions' | transloco }}</th>
         </tr>
@@ -26,6 +27,7 @@
             <td [attr.data-label]="'backoffice.customers.first_name' | transloco" class="data-table__cell">{{ customer.firstName }}</td>
             <td [attr.data-label]="'backoffice.customers.last_name' | transloco" class="data-table__cell">{{ customer.lastName }}</td>
             <td [attr.data-label]="'backoffice.customers.email' | transloco" class="data-table__cell">{{ customer.email }}</td>
+            <td [attr.data-label]="'backoffice.customers.document_id' | transloco" class="data-table__cell">{{ customer.documentId || '—' }}</td>
             <td [attr.data-label]="'backoffice.customers.phone' | transloco" class="data-table__cell">{{ customer.phone }}</td>
             <td class="data-table__cell data-table__cell--actions">
               <button type="button" mat-icon-button class="tone--info" [attr.aria-label]="'common.edit' | transloco" (click)="edit(customer)">

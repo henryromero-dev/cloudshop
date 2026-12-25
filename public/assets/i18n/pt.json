@@ -788,6 +788,7 @@
       "last_name": "Sobrenome",
       "email": "E-mail",
       "phone": "Telefone",
+      "document_id": "Documento",
       "address": "Endereço",
       "delete_title": "Excluir cliente",
       "delete_message": "Tem certeza de que deseja excluir este cliente? Ele sairá das listas e da loja. Os pedidos anteriores mantêm suas informações.",
@@ -1198,10 +1199,20 @@
     "first_name": "Nome",
     "last_name": "Sobrenome",
     "phone": "Telefone",
+    "document_id": "Número de documento",
+    "document_id_invalid": "Use um número como V12345678.",
     "address": "Endereço",
     "city": "Cidade",
     "state": "Estado",
-    "zip": "CEP / Código postal"
+    "zip": "CEP / Código postal",
+    "mrw_banner_title": "Envios nacionais pela MRW",
+    "mrw_banner_desc": "Escolha uma agência MRW para preencher automaticamente ou informe um endereço personalizado.",
+    "mrw_agency": "Agência MRW",
+    "mrw_agency_placeholder": "Buscar por nome, código ou endereço...",
+    "mrw_agency_hint": "Busque em todo o país ou selecione um estado primeiro.",
+    "mrw_agency_hint_filtered": "Exibindo agências do estado selecionado.",
+    "mrw_agency_code_label": "Código da agência MRW",
+    "mrw_agency_clear": "Limpar agência MRW"
   },
   "chat": {
     "title": {

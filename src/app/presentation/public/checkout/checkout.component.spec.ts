@@ -22,6 +22,7 @@ const details: ShippingDetails = {
   firstName: 'Ana',
   lastName: 'Lopez',
   phone: '0412 555 1234',
+  documentId: 'V12345678',
   address: 'Av. Principal 1',
   city: 'Caracas',
   state: 'Distrito Capital',

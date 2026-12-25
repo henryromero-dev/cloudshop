@@ -17,6 +17,7 @@ const typed: Profile = {
   firstName: 'Ana',
   lastName: 'Lopez',
   phone: '555 1234',
+  documentId: 'V12345678',
   address: 'Av. Principal 1',
   city: 'Caracas',
   state: 'Distrito Capital',
@@ -70,6 +71,17 @@ describe('ProfileComponent', () => {
   it('needs a state before it can be saved', async () => {
     const fixture = await open();
     fixture.componentInstance.details.setValue({ ...typed, state: '' });
+    fixture.detectChanges();
+
+    (fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it('needs a valid documentId before it can be saved', async () => {
+    const fixture = await open();
+    fixture.componentInstance.details.setValue({ ...typed, documentId: '' });
     fixture.detectChanges();
 
     (fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement).click();

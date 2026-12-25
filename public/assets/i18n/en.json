@@ -788,6 +788,7 @@
       "last_name": "Last name",
       "email": "Email",
       "phone": "Phone",
+      "document_id": "ID number",
       "address": "Address",
       "delete_title": "Delete customer",
       "delete_message": "Are you sure you want to delete this customer? It will disappear from the lists and the shop. Past orders keep their information.",
@@ -1198,10 +1199,20 @@
     "first_name": "First name",
     "last_name": "Last name",
     "phone": "Phone",
+    "document_id": "ID number (Cédula)",
+    "document_id_invalid": "Use an ID like V12345678.",
     "address": "Address",
     "city": "City",
     "state": "State",
-    "zip": "Postal code"
+    "zip": "Postal code",
+    "mrw_banner_title": "Nationwide shipping via MRW",
+    "mrw_banner_desc": "Pick an MRW agency to autofill your destination or enter a custom address.",
+    "mrw_agency": "MRW agency",
+    "mrw_agency_placeholder": "Search by name, code or address...",
+    "mrw_agency_hint": "Search nationwide or pick a state first.",
+    "mrw_agency_hint_filtered": "Showing agencies in the selected state.",
+    "mrw_agency_code_label": "MRW branch code",
+    "mrw_agency_clear": "Clear MRW agency"
   },
   "chat": {
     "title": {

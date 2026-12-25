@@ -21,21 +21,46 @@
         <input matInput type="text" autocomplete="family-name" formControlName="lastName" />
         <mat-error>{{ 'validation.required' | transloco }}</mat-error>
       </mat-form-field>
-      <mat-form-field class="form-grid__wide">
+      <mat-form-field>
         <mat-label>{{ 'details.phone' | transloco }}</mat-label>
         <input matInput type="tel" autocomplete="tel" formControlName="phone" />
         <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'details.document_id' | transloco }}</mat-label>
+        <input matInput type="text" autocomplete="off" placeholder="V12345678" formControlName="documentId" />
+        @if (group().controls.documentId.hasError('required')) {
+          <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+        } @else {
+          <mat-error>{{ 'details.document_id_invalid' | transloco }}</mat-error>
+        }
       </mat-form-field>
     </div>
   </section>
 
   <section class="panel">
     <h2 class="panel__header">{{ 'details.shipping_section' | transloco }}</h2>
-    <div class="panel__body form-grid">
-      @if (shippingHintKey(); as hintKey) {
-        <p class="hint form-grid__wide customer-details__hint">{{ hintKey | transloco }}</p>
-      }
-      <mat-form-field>
+    <div class="panel__body form-grid customer-details__shipping-grid">
+      <div class="form-grid__wide customer-details__mrw-banner">
+        <span class="customer-details__mrw-badge">
+          <img
+            class="customer-details__mrw-logo"
+            src="assets/public/img/mrw.png"
+            alt="MRW Venezuela"
+            width="80"
+            height="24"
+          />
+        </span>
+        <div class="customer-details__mrw-copy">
+          <strong class="customer-details__mrw-title">{{ 'details.mrw_banner_title' | transloco }}</strong>
+          <p class="hint">{{ 'details.mrw_banner_desc' | transloco }}</p>
+          @if (shippingHintKey(); as hintKey) {
+            <p class="hint customer-details__mrw-weight">{{ hintKey | transloco }}</p>
+          }
+        </div>
+      </div>
+
+      <mat-form-field [class.form-grid__wide]="!hasAgencies()">
         <mat-label>{{ 'details.state' | transloco }}</mat-label>
         <mat-select formControlName="state">
           @for (state of states; track state) {
@@ -44,19 +69,74 @@
         </mat-select>
         <mat-error>{{ 'validation.required' | transloco }}</mat-error>
       </mat-form-field>
-      <mat-form-field>
-        <mat-label>{{ 'details.city' | transloco }}</mat-label>
-        <input matInput type="text" autocomplete="address-level2" formControlName="city" />
-        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
-      </mat-form-field>
+
+      @if (hasAgencies()) {
+        <mat-form-field subscriptSizing="dynamic">
+          <mat-label>{{ 'details.mrw_agency' | transloco }}</mat-label>
+          <input
+            matInput
+            type="text"
+            autocomplete="off"
+            [placeholder]="'details.mrw_agency_placeholder' | transloco"
+            [value]="agencyQuery()"
+            [matAutocomplete]="mrwAuto"
+            (input)="onAgencyInput($event)"
+          />
+          <button
+            type="button"
+            mat-icon-button
+            matSuffix
+            class="customer-details__clear"
+            [class.customer-details__clear--hidden]="!agencyQuery()"
+            [tabIndex]="agencyQuery() ? 0 : -1"
+            [attr.aria-hidden]="agencyQuery() ? null : 'true'"
+            [attr.aria-label]="'details.mrw_agency_clear' | transloco"
+            (click)="clearAgency()"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+          <mat-hint>
+            {{ (selectedState() ? 'details.mrw_agency_hint_filtered' : 'details.mrw_agency_hint') | transloco }}
+          </mat-hint>
+          <mat-autocomplete
+            #mrwAuto="matAutocomplete"
+            (optionSelected)="selectAgency($event.option.value)"
+            (closed)="syncAgencyInput()"
+          >
+            @for (option of filteredAgencies(); track option.agency.id) {
+              <mat-option [value]="option.label">
+                <div class="customer-details__agency-option">
+                  <div class="customer-details__agency-head">
+                    <span class="customer-details__agency-name">{{ option.agency.name }}</span>
+                    <span class="customer-details__agency-code">{{ option.agency.code }}</span>
+                  </div>
+                  <span class="customer-details__agency-address">
+                    @if (option.showState) {
+                      {{ option.agency.state }} ·
+                    }
+                    {{ option.agency.address }}
+                  </span>
+                </div>
+              </mat-option>
+            } @empty {
+              <mat-option disabled>{{ 'common.no_results' | transloco }}</mat-option>
+            }
+          </mat-autocomplete>
+        </mat-form-field>
+      }
+
+      @if (selectedAgency(); as chosen) {
+        <div class="form-grid__wide customer-details__agency-selected" role="status">
+          <mat-icon class="customer-details__agency-selected-icon" aria-hidden="true">storefront</mat-icon>
+          <span class="customer-details__agency-selected-label">{{ 'details.mrw_agency_code_label' | transloco }}:</span>
+          <span class="customer-details__agency-code">{{ chosen.code }}</span>
+          <span class="customer-details__agency-selected-name">{{ chosen.name }}</span>
+        </div>
+      }
+
       <mat-form-field class="form-grid__wide">
         <mat-label>{{ 'details.address' | transloco }}</mat-label>
         <input matInput type="text" autocomplete="street-address" formControlName="address" />
-        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label>{{ 'details.zip' | transloco }}</mat-label>
-        <input matInput type="text" autocomplete="postal-code" formControlName="zip" />
         <mat-error>{{ 'validation.required' | transloco }}</mat-error>
       </mat-form-field>
     </div>

@@ -13,6 +13,7 @@ export const EMPTY_PROFILE: Profile = {
   firstName: '',
   lastName: '',
   phone: '',
+  documentId: '',
   address: '',
   city: '',
   state: '',

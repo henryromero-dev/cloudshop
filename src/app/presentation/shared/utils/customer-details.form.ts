@@ -1,6 +1,6 @@
 import { FormBuilder, Validators } from '@angular/forms';
 import { DEFAULT_COUNTRY, Profile } from '../../../core/model/profile.model';
-import { STORE_COUNTRY } from '../../../core/model/venezuela.model';
+import { STORE_COUNTRY, VENEZUELA_DOCUMENT } from '../../../core/model/venezuela.model';
 
 /**
  * Typed form shared by the checkout and the profile page. Its value matches `ShippingDetails`.
@@ -11,10 +11,11 @@ export function createCustomerDetailsForm(formBuilder: FormBuilder) {
     firstName: ['', [Validators.required, Validators.maxLength(80)]],
     lastName: ['', [Validators.required, Validators.maxLength(80)]],
     phone: ['', [Validators.required, Validators.maxLength(40)]],
+    documentId: ['', [Validators.required, Validators.pattern(VENEZUELA_DOCUMENT), Validators.maxLength(20)]],
     address: ['', [Validators.required, Validators.maxLength(200)]],
-    city: ['', [Validators.required, Validators.maxLength(80)]],
+    city: ['', [Validators.maxLength(80)]],
     state: ['', Validators.required],
-    zip: ['', [Validators.required, Validators.maxLength(20)]],
+    zip: ['', [Validators.maxLength(20)]],
     // The store only ships within Venezuela: the country is not asked, it is always this one.
     country: [DEFAULT_COUNTRY, Validators.required],
   });

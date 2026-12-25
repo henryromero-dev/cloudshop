@@ -8,6 +8,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { of } from 'rxjs';
 import { CustomerInput } from '../../../../core/model/sales.model';
+import { VENEZUELA_DOCUMENT } from '../../../../core/model/venezuela.model';
 import { CustomerRepository } from '../../../../core/ports/customer.repository';
 import { LoadingOverlayComponent } from '../../../shared/components/loading-overlay/loading-overlay.component';
 import { UnsavedChangesDirective } from '../../../shared/directives/unsaved-changes.directive';
@@ -36,6 +37,7 @@ export class CustomerFormComponent {
     lastName: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     phone: [''],
+    documentId: ['', [Validators.required, Validators.pattern(VENEZUELA_DOCUMENT), Validators.maxLength(20)]],
     address: [''],
   });
 
@@ -72,6 +74,7 @@ export class CustomerFormComponent {
           lastName: loaded.lastName,
           email: loaded.email,
           phone: loaded.phone,
+          documentId: loaded.documentId,
           address: loaded.address,
         });
       }

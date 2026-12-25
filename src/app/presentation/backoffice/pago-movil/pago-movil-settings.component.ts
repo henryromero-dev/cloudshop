@@ -7,7 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { safeResource } from '../../../application/safe-resource';
-import { VENEZUELA_BANKS, VENEZUELA_MOBILE_PHONE } from '../../../core/model/venezuela.model';
+import { VENEZUELA_BANKS, VENEZUELA_DOCUMENT, VENEZUELA_MOBILE_PHONE } from '../../../core/model/venezuela.model';
 import { SettingsRepository } from '../../../core/ports/settings.repository';
 import { LoadingOverlayComponent } from '../../shared/components/loading-overlay/loading-overlay.component';
 import { UnsavedChangesDirective } from '../../shared/directives/unsaved-changes.directive';
@@ -43,7 +43,7 @@ export class PagoMovilSettingsComponent {
   public readonly form = this.formBuilder.nonNullable.group({
     bankCode: [''],
     phone: ['', [Validators.pattern(VENEZUELA_MOBILE_PHONE)]],
-    document: ['', [Validators.pattern(/^[VEJGPvejgp]?-?\d{5,10}$/)]],
+    document: ['', [Validators.pattern(VENEZUELA_DOCUMENT)]],
   });
   public readonly isSaving = signal(false);
 

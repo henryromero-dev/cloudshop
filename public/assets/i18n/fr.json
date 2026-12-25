@@ -788,6 +788,7 @@
       "last_name": "Nom",
       "email": "E-mail",
       "phone": "Téléphone",
+      "document_id": "N° d'identité",
       "address": "Adresse",
       "delete_title": "Supprimer le client",
       "delete_message": "Voulez-vous vraiment supprimer ce client ? Il disparaîtra des listes et de la boutique. Les commandes passées conservent leurs informations.",
@@ -1198,10 +1199,20 @@
     "first_name": "Prénom",
     "last_name": "Nom",
     "phone": "Téléphone",
+    "document_id": "Numéro d'identité",
+    "document_id_invalid": "Utilisez un numéro comme V12345678.",
     "address": "Adresse",
     "city": "Ville",
     "state": "État",
-    "zip": "Code postal"
+    "zip": "Code postal",
+    "mrw_banner_title": "Livraison nationale via MRW",
+    "mrw_banner_desc": "Choisissez une agence MRW pour remplir automatiquement ou saisissez une adresse personnalisée.",
+    "mrw_agency": "Agence MRW",
+    "mrw_agency_placeholder": "Rechercher par nom, code ou adresse...",
+    "mrw_agency_hint": "Recherchez partout ou choisissez d'abord un État.",
+    "mrw_agency_hint_filtered": "Agences de l'État sélectionné.",
+    "mrw_agency_code_label": "Code d'agence MRW",
+    "mrw_agency_clear": "Effacer l'agence MRW"
   },
   "chat": {
     "title": {
