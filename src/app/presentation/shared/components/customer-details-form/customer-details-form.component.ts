@@ -20,6 +20,10 @@ import {
 import { ReferenceDataRepository } from '../../../../core/ports/reference-data.repository';
 import { CustomerDetailsForm } from '../../utils/customer-details.form';
 
+const LARA_STATE = 'Lara';
+const LARA_CITY = 'Barquisimeto';
+const LARA_DELIVERY_ADDRESS = 'Entrega en Barquisimeto - coordinar por WhatsApp';
+
 const normalizeSearch = (value: string): string =>
   value
     .normalize('NFD')
@@ -57,11 +61,14 @@ export class CustomerDetailsFormComponent {
   public readonly group = input.required<CustomerDetailsForm>();
   public readonly section = input<'all' | 'contact' | 'shipping'>('all');
   public readonly shippingHintKey = input<string>();
+  public readonly localLaraNotice = input(false);
   public readonly states = VENEZUELA_STATES;
 
   public readonly selectedState = signal('');
+  public readonly customerPhone = signal('');
   public readonly agencyQuery = signal('');
   public readonly selectedAgencyId = signal<number | null>(null);
+  private savedNonLara: { address: string; city: string; zip: string } | null = null;
 
   public readonly agenciesResource = safeResource({
     stream: () => this.referenceData?.listMrwAgencies() ?? of([]),
@@ -71,6 +78,10 @@ export class CustomerDetailsFormComponent {
   public readonly hasAgencies = computed(
     () => this.allAgencies().length > 0 || this.agenciesResource.isLoading(),
   );
+  public readonly isLaraLocal = computed(
+    () => this.localLaraNotice() && this.selectedState() === LARA_STATE,
+  );
+  public readonly showMrwFields = computed(() => !this.isLaraLocal() && this.hasAgencies());
 
   public readonly selectedAgency = computed(() => {
     const id = this.selectedAgencyId();
@@ -108,18 +119,44 @@ export class CustomerDetailsFormComponent {
 
   constructor() {
     effect((onCleanup) => {
-      const stateControl = this.group().controls.state;
-      this.selectedState.set(stateControl.value);
-      const sub = stateControl.valueChanges.subscribe((value) => {
+      const form = this.group();
+      const applyState = (value: string) => {
         this.selectedState.set(value);
+        if (this.localLaraNotice() && value === LARA_STATE) {
+          this.selectedAgencyId.set(null);
+          this.agencyQuery.set('');
+          const current = form.getRawValue();
+          if (current.address && current.address !== LARA_DELIVERY_ADDRESS) {
+            this.savedNonLara = { address: current.address, city: current.city, zip: current.zip };
+          }
+          if (current.address !== LARA_DELIVERY_ADDRESS || current.city !== LARA_CITY || current.zip !== '') {
+            form.patchValue({ city: LARA_CITY, zip: '', address: LARA_DELIVERY_ADDRESS });
+          }
+          return;
+        }
+        if (form.controls.address.value === LARA_DELIVERY_ADDRESS) {
+          form.patchValue(this.savedNonLara ?? { address: '', city: '', zip: '' });
+          this.savedNonLara = null;
+        }
         const chosen = this.selectedAgency();
         if (chosen && value && chosen.state !== value) {
           this.selectedAgencyId.set(null);
           this.agencyQuery.set('');
-          this.group().patchValue({ city: '', zip: '' });
+          form.patchValue({ city: '', zip: '' });
         }
+      };
+
+      applyState(form.controls.state.value);
+      this.customerPhone.set(form.controls.phone.value.trim());
+
+      const stateSub = form.controls.state.valueChanges.subscribe(applyState);
+      const phoneSub = form.controls.phone.valueChanges.subscribe((phone) =>
+        this.customerPhone.set(phone.trim()),
+      );
+      onCleanup(() => {
+        stateSub.unsubscribe();
+        phoneSub.unsubscribe();
       });
-      onCleanup(() => sub.unsubscribe());
     });
 
     effect(() => {

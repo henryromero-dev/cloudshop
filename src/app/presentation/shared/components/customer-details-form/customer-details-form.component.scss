@@ -134,4 +134,47 @@
   &__agency-selected-name {
     color: $color-text-muted;
   }
+
+  &__lara-notice {
+    @include flex-row($spacing-sm, flex-start);
+    padding: $spacing-md;
+    background: rgba($color-success, 0.08);
+    border: 1px solid rgba($color-success, 0.25);
+    border-radius: var(--panel-radius, #{$radius-md});
+  }
+
+  &__lara-icon {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: $color-success;
+    background: $color-white;
+    border-radius: $radius-round;
+
+    mat-icon {
+      width: 20px;
+      height: 20px;
+      font-size: 20px;
+    }
+  }
+
+  &__lara-copy {
+    @include flex-column(2px);
+    min-width: 0;
+  }
+
+  &__lara-title {
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $color-ink;
+  }
+
+  &__lara-text {
+    margin: 0;
+    font-size: $font-size-sm;
+    line-height: 1.5;
+    color: $color-text;
+  }
 }

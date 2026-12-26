@@ -1236,7 +1236,10 @@
     "mrw_agency": "MRW agency",
     "mrw_agency_placeholder": "Search by name, code or address...",
     "mrw_agency_code_label": "MRW branch code",
-    "mrw_agency_clear": "Clear MRW agency"
+    "mrw_agency_clear": "Clear MRW agency",
+    "lara_title": "Local delivery in Barquisimeto",
+    "lara_whatsapp_notice": "Our headquarters are in Barquisimeto. We will contact you via WhatsApp at {{phone}} to coordinate delivery.",
+    "lara_whatsapp_notice_generic": "Our headquarters are in Barquisimeto. We will contact you via WhatsApp to coordinate delivery."
   },
   "chat": {
     "title": {

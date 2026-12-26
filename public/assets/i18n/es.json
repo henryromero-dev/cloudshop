@@ -1236,7 +1236,10 @@
     "mrw_agency": "Agencia MRW",
     "mrw_agency_placeholder": "Buscar por nombre, código o dirección...",
     "mrw_agency_code_label": "Código de sede MRW",
-    "mrw_agency_clear": "Limpiar agencia MRW"
+    "mrw_agency_clear": "Limpiar agencia MRW",
+    "lara_title": "Entrega directa en Barquisimeto",
+    "lara_whatsapp_notice": "Nuestra sede está en Barquisimeto. Nos comunicaremos contigo por WhatsApp al {{phone}} para coordinar la entrega.",
+    "lara_whatsapp_notice_generic": "Nuestra sede está en Barquisimeto. Nos comunicaremos contigo por WhatsApp para coordinar la entrega."
   },
   "chat": {
     "title": {

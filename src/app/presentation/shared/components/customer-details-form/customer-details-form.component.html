@@ -59,26 +59,28 @@
 
   <ng-template #shippingFields>
     <div class="form-grid customer-details__shipping-grid">
-      <div class="form-grid__wide customer-details__mrw-banner">
-        <span class="customer-details__mrw-badge">
-          <img
-            class="customer-details__mrw-logo"
-            src="assets/public/img/mrw.png"
-            alt="MRW Venezuela"
-            width="80"
-            height="24"
-          />
-        </span>
-        <div class="customer-details__mrw-copy">
-          <strong class="customer-details__mrw-title">{{ 'details.mrw_banner_title' | transloco }}</strong>
-          <p class="hint">{{ 'details.mrw_banner_desc' | transloco }}</p>
-          @if (shippingHintKey(); as hintKey) {
-            <p class="hint customer-details__mrw-weight">{{ hintKey | transloco }}</p>
-          }
+      @if (!isLaraLocal()) {
+        <div class="form-grid__wide customer-details__mrw-banner">
+          <span class="customer-details__mrw-badge">
+            <img
+              class="customer-details__mrw-logo"
+              src="assets/public/img/mrw.png"
+              alt="MRW Venezuela"
+              width="80"
+              height="24"
+            />
+          </span>
+          <div class="customer-details__mrw-copy">
+            <strong class="customer-details__mrw-title">{{ 'details.mrw_banner_title' | transloco }}</strong>
+            <p class="hint">{{ 'details.mrw_banner_desc' | transloco }}</p>
+            @if (shippingHintKey(); as hintKey) {
+              <p class="hint customer-details__mrw-weight">{{ hintKey | transloco }}</p>
+            }
+          </div>
         </div>
-      </div>
+      }
 
-      <mat-form-field [class.form-grid__wide]="!hasAgencies()">
+      <mat-form-field [class.form-grid__wide]="!showMrwFields()">
         <mat-label>{{ 'details.state' | transloco }}</mat-label>
         <mat-select formControlName="state">
           @for (state of states; track state) {
@@ -88,7 +90,7 @@
         <mat-error>{{ 'validation.required' | transloco }}</mat-error>
       </mat-form-field>
 
-      @if (hasAgencies()) {
+      @if (showMrwFields()) {
         <mat-form-field subscriptSizing="dynamic">
           <mat-label>{{ 'details.mrw_agency' | transloco }}</mat-label>
           <input
@@ -140,20 +142,40 @@
         </mat-form-field>
       }
 
-      @if (selectedAgency(); as chosen) {
-        <div class="form-grid__wide customer-details__agency-selected" role="status">
-          <mat-icon class="customer-details__agency-selected-icon" aria-hidden="true">storefront</mat-icon>
-          <span class="customer-details__agency-selected-label">{{ 'details.mrw_agency_code_label' | transloco }}:</span>
-          <span class="customer-details__agency-code">{{ chosen.code }}</span>
-          <span class="customer-details__agency-selected-name">{{ chosen.name }}</span>
+      @if (isLaraLocal()) {
+        <div class="form-grid__wide customer-details__lara-notice" role="status">
+          <span class="customer-details__lara-icon" aria-hidden="true">
+            <mat-icon>chat</mat-icon>
+          </span>
+          <div class="customer-details__lara-copy">
+            <strong class="customer-details__lara-title">{{ 'details.lara_title' | transloco }}</strong>
+            @if (customerPhone(); as phone) {
+              <p class="customer-details__lara-text">
+                {{ 'details.lara_whatsapp_notice' | transloco: { phone } }}
+              </p>
+            } @else {
+              <p class="customer-details__lara-text">
+                {{ 'details.lara_whatsapp_notice_generic' | transloco }}
+              </p>
+            }
+          </div>
         </div>
-      }
+      } @else {
+        @if (selectedAgency(); as chosen) {
+          <div class="form-grid__wide customer-details__agency-selected" role="status">
+            <mat-icon class="customer-details__agency-selected-icon" aria-hidden="true">storefront</mat-icon>
+            <span class="customer-details__agency-selected-label">{{ 'details.mrw_agency_code_label' | transloco }}:</span>
+            <span class="customer-details__agency-code">{{ chosen.code }}</span>
+            <span class="customer-details__agency-selected-name">{{ chosen.name }}</span>
+          </div>
+        }
 
-      <mat-form-field class="form-grid__wide">
-        <mat-label>{{ 'details.address' | transloco }}</mat-label>
-        <input matInput type="text" autocomplete="street-address" formControlName="address" />
-        <mat-error>{{ 'validation.required' | transloco }}</mat-error>
-      </mat-form-field>
+        <mat-form-field class="form-grid__wide">
+          <mat-label>{{ 'details.address' | transloco }}</mat-label>
+          <input matInput type="text" autocomplete="street-address" formControlName="address" />
+          <mat-error>{{ 'validation.required' | transloco }}</mat-error>
+        </mat-form-field>
+      }
     </div>
   </ng-template>
 </div>
